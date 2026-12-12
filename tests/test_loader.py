@@ -70,3 +70,35 @@ def test_load_all_reviews_sample():
     for r in reviews:
         assert r.review_id is not None
         assert len(r.df) > 0
+
+
+def _rows(group, number, **values):
+    base = {
+        "Analysis.group": group, "Analysis.number": number, "Study": "S",
+        "Experimental.cases": 0, "Experimental.N": 50,
+        "Control.cases": 0, "Control.N": 50,
+        "Experimental.mean": 0.0, "Experimental.SD": 0.0,
+        "Control.mean": 0.0, "Control.SD": 0.0,
+        "GIV.Mean": 0.0, "GIV.SE": 0.0,
+    }
+    base.update(values)
+    return pd.DataFrame([base, base])
+
+
+def test_comparisons_are_not_merged():
+    df = pd.concat([_rows(1, 1, **{"Experimental.cases": 5}),
+                    _rows(2, 1, **{"Experimental.cases": 7})])
+    groups = split_by_analysis(df, "R")
+    assert [g.ma_id for g in groups] == ["R__G1A1", "R__G2A1"]
+    assert [g.k for g in groups] == [2, 2]
+
+
+@pytest.mark.parametrize("values,expected", [
+    ({"Experimental.mean": 207.5, "Experimental.SD": 147.5,
+      "Control.mean": 419.5, "Control.SD": 200.0}, DataType.CONTINUOUS),
+    ({"GIV.Mean": -0.2, "GIV.SE": 0.1}, DataType.GIV),
+    ({"Experimental.cases": 5, "GIV.SE": 0.3}, DataType.BINARY),
+    ({}, DataType.BINARY),
+])
+def test_zero_filled_columns_do_not_decide_the_type(values, expected):
+    assert detect_data_type(_rows(1, 1, **values)) == expected

@@ -27,26 +27,38 @@ GIV_COLS = {"GIV.Mean", "GIV.SE"}
 
 
 def detect_data_type(df: pd.DataFrame) -> DataType:
+    """Data type of ONE analysis, judged by values, not by which cells are filled.
+
+    Pairwise70 stores 0 (not NaN) in the columns an analysis does not use, and
+    fills GIV.SE (with GIV.Mean 0) on many binary and continuous rows.
+    """
     cols = set(df.columns)
-    has_binary = BINARY_COLS.issubset(cols) and df["Experimental.cases"].notna().any()
-    has_continuous = CONTINUOUS_COLS.issubset(cols) and df["Experimental.mean"].notna().any()
-    has_giv = GIV_COLS.issubset(cols) and df["GIV.Mean"].notna().any()
-    if has_binary:
-        return DataType.BINARY
-    if has_continuous:
-        return DataType.CONTINUOUS
-    if has_giv:
+
+    def values(name: str) -> pd.Series:
+        if name not in cols:
+            return pd.Series(float("nan"), index=df.index)
+        return pd.to_numeric(df[name], errors="coerce")
+
+    giv_se = values("GIV.SE")
+    if ((values("GIV.Mean").fillna(0) != 0) & (giv_se > 0)).any():
         return DataType.GIV
-    if BINARY_COLS.issubset(cols):
+    if (values("Experimental.cases") > 0).any() or (values("Control.cases") > 0).any():
         return DataType.BINARY
-    if CONTINUOUS_COLS.issubset(cols):
+    if (values("Experimental.SD") > 0).any() or (values("Control.SD") > 0).any():
+        return DataType.CONTINUOUS
+    if (giv_se > 0).any():
+        return DataType.GIV
+    # No events, no SDs, no standard errors: a binary analysis with zero events.
+    if BINARY_COLS.issubset(cols) and (values("Experimental.N") > 0).any():
+        return DataType.BINARY
+    if CONTINUOUS_COLS.issubset(cols) and not BINARY_COLS.issubset(cols):
         return DataType.CONTINUOUS
     return DataType.GIV
 
 
 @dataclass
 class AnalysisGroup:
-    """One meta-analysis within a review (one Analysis.number)."""
+    """One meta-analysis within a review (one Analysis.group + Analysis.number)."""
     df: pd.DataFrame
     analysis_number: int
     data_type: DataType
@@ -55,6 +67,7 @@ class AnalysisGroup:
     review_title: Optional[str] = None
     outcome: Optional[str] = None
     comparison: Optional[str] = None
+    analysis_group: int = 1
 
     @property
     def k(self) -> int:
@@ -62,7 +75,7 @@ class AnalysisGroup:
 
     @property
     def ma_id(self) -> str:
-        return f"{self.review_id}__A{self.analysis_number}"
+        return f"{self.review_id}__G{self.analysis_group}A{self.analysis_number}"
 
 
 @dataclass
@@ -95,7 +108,13 @@ def split_by_analysis(df: pd.DataFrame, review_id: str = "",
         ))
         return groups
 
-    for ana_num, sub_df in df.groupby("Analysis.number"):
+    # Analysis.number restarts in every comparison (Analysis.group), so both
+    # are needed: number alone pools different comparisons together.
+    keys = ["Analysis.number"]
+    if "Analysis.group" in df.columns:
+        keys = ["Analysis.group", "Analysis.number"]
+    for key, sub_df in df.groupby(keys):
+        ana_group, ana_num = key if len(keys) == 2 else (1, key[0])
         sub_df = sub_df.reset_index(drop=True)
         dtype = detect_data_type(sub_df)
         outcome = sub_df["Outcome"].iloc[0] if "Outcome" in sub_df.columns else None  # sentinel:skip-line P1-empty-dataframe-access
@@ -104,9 +123,9 @@ def split_by_analysis(df: pd.DataFrame, review_id: str = "",
             df=sub_df, analysis_number=int(ana_num), data_type=dtype,
             review_id=review_id, review_doi=review_doi,
             review_title=review_title, outcome=outcome,
-            comparison=comparison,
+            comparison=comparison, analysis_group=int(ana_group),
         ))
-    return sorted(groups, key=lambda g: g.analysis_number)
+    return sorted(groups, key=lambda g: (g.analysis_group, g.analysis_number))
 
 
 def load_rda_file(path: str | Path) -> ReviewData:
