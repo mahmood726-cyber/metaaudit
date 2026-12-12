@@ -5,7 +5,7 @@ import json, re, sys, time, unicodedata, urllib.request, urllib.parse
 from pathlib import Path
 P = Path(__file__).resolve().parent.parent
 txt = (P / "manuscript.md").read_text(encoding="utf-8")
-refs = [l for l in txt.split("## References")[1].split("## Appendix")[0].splitlines() if re.match(r"\d+\. ", l)]
+refs = [l for l in txt.split("## References")[1].splitlines() if re.match(r"\d+\. ", l)]
 UA = {"User-Agent": "reference-check/1.0 (meta-research verification script)"}
 def get(url):
     for i in range(3):
@@ -19,7 +19,17 @@ def norm(s):
     return re.sub(r"[^a-z0-9]+", " ", s).strip()
 out, bad = {}, 0
 for line in refs:
-    n = int(line.split(".")[0]); doi = re.search(r"doi:(10\.\S+?)\.?(?:\s|$)", line).group(1).rstrip(".")
+    n = int(line.split(".")[0])
+    if "doi:" not in line:  # a web article without a DOI: the address must answer and its page must carry the cited title
+        url = re.search(r"https://\S+", line).group(0); rec = dict(url=url, problems=[])
+        try:
+            page = urllib.request.urlopen(urllib.request.Request(url, headers=UA), timeout=60).read().decode("utf-8", "replace")
+            m = re.search(r'<meta name="citation_title" content="([^"]*)"', page)
+            if not m or norm(m.group(1)) not in norm(line): rec["problems"].append("title not matched")
+        except Exception as e:
+            rec["problems"].append("url: %s" % e)
+        out[n] = rec; bad += bool(rec["problems"]); print(n, "OK " if not rec["problems"] else "FAIL", url, rec["problems"]); continue
+    doi = re.search(r"doi:(10\.\S+?)\.?(?:\s|$)", line).group(1).rstrip(".")
     pm = re.search(r"PMID: (\d+)", line); rec = dict(doi=doi, pmid=pm.group(1) if pm else None, problems=[])
     try:
         m = get("https://api.crossref.org/works/" + urllib.parse.quote(doi))["message"]

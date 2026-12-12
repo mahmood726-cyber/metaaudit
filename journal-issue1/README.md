@@ -5,7 +5,7 @@ Nothing here is peer reviewed or accepted. All drafting and review so far was by
 "[OWNER TO CONFIRM]" marks facts only the owner can supply. Cochrane study-level data are never included.
 
 ## 21-loader-fault
-- **Status:** REVIEWED (AI), not gate-passed
-- **Done:** Correction note and re-analysis after a data-type loader fault. The loader fix is merged into master (commit 18a3559); _reml_tau2 was also corrected (it had solved Paule-Mandel). Results computed earlier predate both.
-- **Open:** Cut to about 3,500 words; hand-check the published numbers being corrected. Earlier published articles built on the old loader need correction.
+- **Status:** REVISED 12 Dec; AI review: minor revision in all three roles, no blocking items
+- **Done:** Cut to a short correction report; misreported article values corrected and checked against the published page, PDF and XML; 211 claims, 0 mismatches.
+- **Open:** Owner facts; correct the two published articles; licence wording; editorial-role wording; nobody has re-run it by hand.
 

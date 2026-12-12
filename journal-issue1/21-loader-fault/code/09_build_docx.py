@@ -6,7 +6,8 @@ from docx.shared import Inches, Pt
 from docx.oxml.ns import qn
 from docx.oxml import OxmlElement
 ROOT = Path(__file__).resolve().parent.parent
-md = (ROOT / "manuscript.md").read_text(encoding="utf-8").split("\n")
+SRC = sys.argv[1] if len(sys.argv) > 1 else "manuscript"
+md = (ROOT / f"{SRC}.md").read_text(encoding="utf-8").split("\n")
 doc = Document(); st = doc.styles["Normal"]; st.font.name = "Times New Roman"; st.font.size = Pt(11)
 def runs(p, text):
     for piece in re.split(r"(\*\*.+?\*\*|\*[^*\s][^*]*?\*|`.+?`)", text):
@@ -43,4 +44,4 @@ while i < len(md):
         p = doc.add_paragraph(); runs(p, ln); i += 1; continue
     if ln.strip() == "": i += 1; continue
     p = doc.add_paragraph(); runs(p, ln); i += 1
-doc.save(ROOT / "manuscript.docx"); print("saved", ROOT / "manuscript.docx")
+doc.save(ROOT / f"{SRC}.docx"); print("saved", f"{SRC}.docx")

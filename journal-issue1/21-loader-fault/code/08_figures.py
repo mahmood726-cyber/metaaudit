@@ -40,11 +40,11 @@ for i in range(3): ax.text(x[i] - w/2, old[i] + 1, f"{old[i]:.1f}", ha="center",
 ax.set_xticks(x); ax.set_xticklabels(["Binary", "Continuous", "Generic inverse\nvariance"]); ax.set_ylim(0, 112); ax.set_ylabel("Study rows reproducing Cochrane's\nstored estimate (%)"); ax.legend(frameon=False, loc="lower right", fontsize=8)
 ax.set_xlabel("True data type (by the fixed rule)"); fig.tight_layout(); fig.savefig(F / "figure2_validation.png", dpi=300); plt.close(fig)
 
-# Fig 3: tier-1 flip rate old vs new by data type and k
+# Fig 3: tier-1 flip rate original vs corrected run by data type and k
 fig, ax = plt.subplots(1, 2, figsize=(7.5, 3.2), sharey=True)
 def panel(a, keys, labels, old, new, title):
     x = np.arange(len(keys)); 
-    for off, d, col, nm in ((-.19, old, C["verm"], "Published (old loader)"), (.19, new, C["blue"], "Corrected")):
+    for off, d, col, nm in ((-.19, old, C["verm"], "Original run (old loader)"), (.19, new, C["blue"], "Corrected")):
         p = [100 * d[k]["flips"] / d[k]["n"] for k in keys]; ci = np.array([wilson(d[k]["flips"], d[k]["n"]) for k in keys])
         a.bar(x + off, p, .36, color=col, label=nm); a.errorbar(x + off, p, yerr=[np.array(p) - ci[:, 0], ci[:, 1] - np.array(p)], fmt="none", ecolor="black", lw=.8, capsize=2)
     a.set_xticks(x); a.set_xticklabels(labels); a.set_title(title, fontsize=9, loc="left")
@@ -58,7 +58,7 @@ ab = {}
 for v in ("T", "G"):
     p = R / "ablation" / v / "summary.json"
     if p.exists(): ab[v] = json.load(open(p))["tier1_sig_flip"]
-bars = [("Published\n(both faults)", rt["headline_old"]["tier1_sig_flip"], C["verm"])]
+bars = [("Original run\n(both faults)", rt["headline_old"]["tier1_sig_flip"], C["verm"])]
 if "T" in ab: bars.append(("Type rule\nfixed only", ab["T"], C["orange"]))
 if "G" in ab: bars.append(("Grouping\nfixed only", ab["G"], C["sky"]))
 bars.append(("Corrected\n(both fixed)", rt["headline_new"]["tier1_sig_flip"], C["blue"]))
@@ -69,14 +69,14 @@ for i, (l, d, c) in enumerate(bars):
 ax.set_xticks(range(len(bars))); ax.set_xticklabels([b[0] for b in bars]); ax.set_ylim(0, 24); ax.set_ylabel("Significance verdict changes (%)")
 fig.tight_layout(); fig.savefig(F / "figure4_ablation.png", dpi=300); plt.close(fig)
 
-# Fig 5: MEM decay ratio distribution, published vs corrected
+# Fig 5: MEM decay ratio distribution, original vs corrected
 mp = R / "mem_decay_fixed.csv"
 if mp.exists() and (R / "mem_recompute.json").exists():
     m = json.load(open(R / "mem_recompute.json")); 
     pub = pd.read_csv(req("MEM_DATA") / "mem_decay_full.csv"); fxd = pd.read_csv(mp)
     rev = set(pub.review.str.replace(".rds", ".rda", regex=False)); fxd = fxd[fxd.review.isin(rev)]
     fig, ax = plt.subplots(figsize=(5.2, 3.2))
-    for d, col, nm in ((pub, C["verm"], "Published"), (fxd, C["blue"], "Corrected")):
+    for d, col, nm in ((pub, C["verm"], "Original run"), (fxd, C["blue"], "Corrected")):
         v = np.sort(pd.to_numeric(d.decay_ratio, errors="coerce").dropna().to_numpy()); v = v[v <= 10]
         ax.plot(v, np.arange(1, len(v) + 1) / len(v), color=col, label=f"{nm} (n={len(v):,}; median {np.median(v):.2f})")
     ax.axvline(1, color=C["grey"], lw=.8, ls=":"); ax.set_xlim(0, 4); ax.set_xlabel("Decay ratio (|final| / |early| cumulative effect)"); ax.set_ylabel("Cumulative proportion"); ax.legend(frameon=False, fontsize=8, loc="lower right")

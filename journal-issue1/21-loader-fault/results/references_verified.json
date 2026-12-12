@@ -1,80 +1,5 @@
 {
  "1": {
-  "doi": "10.1016/0197-2456(86)90046-2",
-  "pmid": null,
-  "problems": [],
-  "crossref_title": "Meta-analysis in clinical trials",
-  "crossref_ok": true
- },
- "2": {
-  "doi": "10.1002/sim.791",
-  "pmid": null,
-  "problems": [],
-  "crossref_title": "On tests of the overall treatment effect in meta‐analysis with normally distributed responses",
-  "crossref_ok": true
- },
- "3": {
-  "doi": "10.1002/sim.1262",
-  "pmid": null,
-  "problems": [],
-  "crossref_title": "A simple confidence interval for meta‐analysis",
-  "crossref_ok": true
- },
- "4": {
-  "doi": "10.1186/1471-2288-14-25",
-  "pmid": "24548571",
-  "problems": [],
-  "crossref_title": "The Hartung-Knapp-Sidik-Jonkman method for random effects meta-analysis is straightforward and considerably outperforms the standard DerSimonian-Laird method",
-  "crossref_ok": true,
-  "pubmed_doi": "10.1186/1471-2288-14-25",
-  "pubmed_title": "The Hartung-Knapp-Sidik-Jonkman method for random effects meta-analysis is straightforward and considerably outperforms the standard DerSimonian-Laird method.",
-  "pubmed_ok": true
- },
- "5": {
-  "doi": "10.1186/s12874-015-0091-1",
-  "pmid": "26573817",
-  "problems": [],
-  "crossref_title": "Hartung-Knapp-Sidik-Jonkman approach and its modification for random-effects meta-analysis with few studies",
-  "crossref_ok": true,
-  "pubmed_doi": "10.1186/s12874-015-0091-1",
-  "pubmed_title": "Hartung-Knapp-Sidik-Jonkman approach and its modification for random-effects meta-analysis with few studies.",
-  "pubmed_ok": true
- },
- "6": {
-  "doi": "10.18637/jss.v036.i03",
-  "pmid": null,
-  "problems": [],
-  "crossref_title": "Conducting Meta-Analyses in R with the metafor Package",
-  "crossref_ok": true
- },
- "7": {
-  "doi": "10.1002/jrsm.1316",
-  "pmid": null,
-  "problems": [],
-  "crossref_title": "A comparison of heterogeneity variance estimators in simulated random‐effects meta‐analyses",
-  "crossref_ok": true
- },
- "8": {
-  "doi": "10.1111/j.1467-985X.2008.00552.x",
-  "pmid": "19381330",
-  "problems": [],
-  "crossref_title": "A Re-Evaluation of Random-Effects Meta-Analysis",
-  "crossref_ok": true,
-  "pubmed_doi": "10.1111/j.1467-985X.2008.00552.x",
-  "pubmed_title": "A re-evaluation of random-effects meta-analysis.",
-  "pubmed_ok": true
- },
- "9": {
-  "doi": "10.1186/s12874-017-0431-4",
-  "pmid": "29179685",
-  "problems": [],
-  "crossref_title": "Frequency of data extraction errors and methods to increase data extraction quality: a methodological review",
-  "crossref_ok": true,
-  "pubmed_doi": "10.1186/s12874-017-0431-4",
-  "pubmed_title": "Frequency of data extraction errors and methods to increase data extraction quality: a methodological review.",
-  "pubmed_ok": true
- },
- "10": {
   "doi": "10.1186/s13059-016-1044-7",
   "pmid": "27552985",
   "problems": [],
@@ -84,7 +9,7 @@
   "pubmed_title": "Gene name errors are widespread in the scientific literature.",
   "pubmed_ok": true
  },
- "11": {
+ "2": {
   "doi": "10.1371/journal.pcbi.1008984",
   "pmid": "34329294",
   "problems": [],
@@ -94,7 +19,86 @@
   "pubmed_title": "Gene name errors: Lessons not learned.",
   "pubmed_ok": true
  },
+ "3": {
+  "doi": "10.1186/s12874-017-0431-4",
+  "pmid": "29179685",
+  "problems": [],
+  "crossref_title": "Frequency of data extraction errors and methods to increase data extraction quality: a methodological review",
+  "crossref_ok": true,
+  "pubmed_doi": "10.1186/s12874-017-0431-4",
+  "pubmed_title": "Frequency of data extraction errors and methods to increase data extraction quality: a methodological review.",
+  "pubmed_ok": true
+ },
+ "4": {
+  "doi": "10.1001/jama.298.4.430",
+  "pmid": "17652297",
+  "problems": [],
+  "crossref_title": "Data Extraction Errors in Meta-analyses That Use Standardized Mean Differences",
+  "crossref_ok": true,
+  "pubmed_doi": "10.1001/jama.298.4.430",
+  "pubmed_title": "Data extraction errors in meta-analyses that use standardized mean differences.",
+  "pubmed_ok": true
+ },
+ "5": {
+  "url": "https://synthesis-medicine.org/index.php/journal/article/view/cochrane-modern-re",
+  "problems": []
+ },
+ "6": {
+  "url": "https://synthesis-medicine.org/index.php/journal/article/view/mem-ecosystem-model-e156",
+  "problems": []
+ },
+ "7": {
+  "doi": "10.1016/0197-2456(86)90046-2",
+  "pmid": null,
+  "problems": [],
+  "crossref_title": "Meta-analysis in clinical trials",
+  "crossref_ok": true
+ },
+ "8": {
+  "doi": "10.1002/sim.791",
+  "pmid": null,
+  "problems": [],
+  "crossref_title": "On tests of the overall treatment effect in meta‐analysis with normally distributed responses",
+  "crossref_ok": true
+ },
+ "9": {
+  "doi": "10.1002/sim.1262",
+  "pmid": null,
+  "problems": [],
+  "crossref_title": "A simple confidence interval for meta‐analysis",
+  "crossref_ok": true
+ },
+ "10": {
+  "doi": "10.1186/1471-2288-14-25",
+  "pmid": "24548571",
+  "problems": [],
+  "crossref_title": "The Hartung-Knapp-Sidik-Jonkman method for random effects meta-analysis is straightforward and considerably outperforms the standard DerSimonian-Laird method",
+  "crossref_ok": true,
+  "pubmed_doi": "10.1186/1471-2288-14-25",
+  "pubmed_title": "The Hartung-Knapp-Sidik-Jonkman method for random effects meta-analysis is straightforward and considerably outperforms the standard DerSimonian-Laird method.",
+  "pubmed_ok": true
+ },
+ "11": {
+  "doi": "10.1186/s12874-015-0091-1",
+  "pmid": "26573817",
+  "problems": [],
+  "crossref_title": "Hartung-Knapp-Sidik-Jonkman approach and its modification for random-effects meta-analysis with few studies",
+  "crossref_ok": true,
+  "pubmed_doi": "10.1186/s12874-015-0091-1",
+  "pubmed_title": "Hartung-Knapp-Sidik-Jonkman approach and its modification for random-effects meta-analysis with few studies.",
+  "pubmed_ok": true
+ },
  "12": {
+  "doi": "10.1111/j.1467-985X.2008.00552.x",
+  "pmid": "19381330",
+  "problems": [],
+  "crossref_title": "A Re-Evaluation of Random-Effects Meta-Analysis",
+  "crossref_ok": true,
+  "pubmed_doi": "10.1111/j.1467-985X.2008.00552.x",
+  "pubmed_title": "A re-evaluation of random-effects meta-analysis.",
+  "pubmed_ok": true
+ },
+ "13": {
   "doi": "10.1136/ebmed-2017-110713",
   "pmid": "28701372",
   "problems": [],
@@ -104,11 +108,25 @@
   "pubmed_title": "Guidelines for reporting meta-epidemiological methodology research.",
   "pubmed_ok": true
  },
- "13": {
+ "14": {
   "doi": "10.1016/S0140-6736(07)61602-X",
   "pmid": null,
   "problems": [],
   "crossref_title": "The Strengthening the Reporting of Observational Studies in Epidemiology (STROBE) statement: guidelines for reporting observational studies",
+  "crossref_ok": true
+ },
+ "15": {
+  "doi": "10.18637/jss.v036.i03",
+  "pmid": null,
+  "problems": [],
+  "crossref_title": "Conducting Meta-Analyses in R with the metafor Package",
+  "crossref_ok": true
+ },
+ "16": {
+  "doi": "10.1002/jrsm.1316",
+  "pmid": null,
+  "problems": [],
+  "crossref_title": "A comparison of heterogeneity variance estimators in simulated random‐effects meta‐analyses",
   "crossref_ok": true
  }
 }
