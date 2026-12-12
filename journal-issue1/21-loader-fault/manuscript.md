@@ -197,7 +197,7 @@ Table 6 lists the statements that the corrected analysis affects. The study does
 | Second: marked shrinkage (ratio below 0.5) | 39.0% | 31.6% | Wrong; replace |
 | Second: sign reversals | 25.1% | 19.5% | Wrong; replace |
 | Second: meaningful reversals | 3.4% | 3.2% | Little changed |
-| Second: decay uncorrelated with velocity (\|r\| below 0.01) | r = -0.002 | -0.051 | No longer below 0.01; still very small |
+| Second: decay uncorrelated with velocity (absolute r below 0.01) | r = -0.002 | -0.051 | No longer below 0.01; still very small |
 | Second: velocity and bias weakly correlated | r = -0.19 | not recomputed | Unverified |
 | Second: figures using the publication-bias score or composite index | as published | not recomputed | Unverified |
 
