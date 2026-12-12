@@ -89,8 +89,8 @@ def _reml_tau2(yi: np.ndarray, vi: np.ndarray, max_iter: int = 100,
         w_sum = w.sum()
         theta = (w * yi).sum() / w_sum
         resid = yi - theta
-        # REML gradient: 0.5 * (Q_w - (k-1)) where Q_w = sum(w^2 * resid^2)
-        Q_w = (w * resid ** 2).sum()
+        # REML score: 0.5 * (y'PPy - tr(P)). sum(w r^2) - (k-1) would instead
+        # solve the Paule-Mandel equation.
         # REML Fisher information:
         # I = 0.5 * (sum(w^2) - 2*sum(w^3)/sum(w) + (sum(w^2)/sum(w))^2)
         w2 = (w ** 2).sum()
@@ -98,7 +98,7 @@ def _reml_tau2(yi: np.ndarray, vi: np.ndarray, max_iter: int = 100,
         info = 0.5 * (w2 - 2.0 * w3 / w_sum + (w2 / w_sum) ** 2)
         if info <= 0:
             break
-        gradient = 0.5 * (Q_w - (k - 1))
+        gradient = 0.5 * ((w ** 2 * resid ** 2).sum() - (w.sum() - w2 / w.sum()))
         tau2_new = max(0.0, tau2 + gradient / info)
         if abs(tau2_new - tau2) < tol:
             tau2 = tau2_new
