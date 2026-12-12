@@ -1,0 +1,14 @@
+{
+ "sampled": 1200,
+ "compared": 1197,
+ "flip_agree": 1197,
+ "flip_disagree": 0,
+ "my_flips": 204,
+ "r_flips": 204,
+ "dl_est_max_err": 2.4069635173873394e-13,
+ "rh_est_max_err": 1.4232654535761835e-05,
+ "dl_ci_max_rel_err": 3.943966916394841e-09,
+ "rh_ci_n_gt_1e4": 8,
+ "rh_ci_max_rel_err": 0.002657674349220244,
+ "rh_est_n_gt_1e5": 2
+}

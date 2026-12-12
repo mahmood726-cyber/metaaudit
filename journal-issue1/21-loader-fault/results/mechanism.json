@@ -1,0 +1,22 @@
+{
+ "both": {
+  "n": 877,
+  "tau2_zero_pct": 92.8,
+  "median_abs_estimate": 0.0779
+ },
+ "merged only": {
+  "n": 2884,
+  "tau2_zero_pct": 49.1,
+  "median_abs_estimate": 0.3383
+ },
+ "neither": {
+  "n": 1686,
+  "tau2_zero_pct": 53.9,
+  "median_abs_estimate": 0.3526
+ },
+ "type only": {
+  "n": 939,
+  "tau2_zero_pct": 100.0,
+  "median_abs_estimate": 0.0533
+ }
+}

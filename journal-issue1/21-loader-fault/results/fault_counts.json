@@ -1,0 +1,50 @@
+{
+ "review_files": 595,
+ "rows_total": 108732,
+ "old_analyses": 7545,
+ "true_analyses": 21288,
+ "old_type_counts": {
+  "binary": 6687,
+  "continuous": 743,
+  "giv": 115
+ },
+ "old_binary_but_fixedtype_on_merged_is_nonbinary": {
+  "continuous": 1689,
+  "giv": 603
+ },
+ "old_analyses_merging_ge2_comparisons": 3844,
+ "old_analyses_mixing_types": 1433,
+ "true_type_counts": {
+  "binary": 11903,
+  "continuous": 7861,
+  "giv": 1524
+ },
+ "true_analyses_misread_type": 7551,
+ "true_misread_by_pair": [
+  {
+   "fixed_type": "binary",
+   "old_type": "continuous",
+   "n": 1
+  },
+  {
+   "fixed_type": "continuous",
+   "old_type": "binary",
+   "n": 6267
+  },
+  {
+   "fixed_type": "giv",
+   "old_type": "binary",
+   "n": 1219
+  },
+  {
+   "fixed_type": "giv",
+   "old_type": "continuous",
+   "n": 64
+  }
+ ],
+ "true_analyses_in_merged_old_group": 17587,
+ "true_analyses_either_fault": 18988,
+ "true_analyses_both": 6150,
+ "true_analyses_neither": 2300,
+ "rows_in_misread": 39302
+}

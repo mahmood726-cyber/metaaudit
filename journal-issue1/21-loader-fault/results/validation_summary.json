@@ -1,0 +1,127 @@
+{
+ "tolerance": {
+  "rel": 0.0001,
+  "abs": 1e-06
+ },
+ "assessable_analyses": 20555,
+ "true_analyses": 21288,
+ "fixed_rule_by_type": {
+  "binary": {
+   "analyses": 11206,
+   "rows_assessable": 52903,
+   "rows_matched": 51898,
+   "row_match_pct": 98.1,
+   "analyses_all_rows_match": 10888,
+   "analyses_all_rows_match_pct": 97.16
+  },
+  "continuous": {
+   "analyses": 7850,
+   "rows_assessable": 39466,
+   "rows_matched": 39466,
+   "row_match_pct": 100.0,
+   "analyses_all_rows_match": 7850,
+   "analyses_all_rows_match_pct": 100.0
+  },
+  "giv": {
+   "analyses": 1499,
+   "rows_assessable": 9830,
+   "rows_matched": 9830,
+   "row_match_pct": 100.0,
+   "analyses_all_rows_match": 1499,
+   "analyses_all_rows_match_pct": 100.0
+  }
+ },
+ "misread_subset_n": 7520,
+ "misread_under_fixed_rule": {
+  "continuous": {
+   "analyses": 6262,
+   "rows_assessable": 30616,
+   "rows_matched": 30616,
+   "row_match_pct": 100.0,
+   "analyses_all_rows_match": 6262,
+   "analyses_all_rows_match_pct": 100.0
+  },
+  "giv": {
+   "analyses": 1258,
+   "rows_assessable": 8427,
+   "rows_matched": 8427,
+   "row_match_pct": 100.0,
+   "analyses_all_rows_match": 1258,
+   "analyses_all_rows_match_pct": 100.0
+  }
+ },
+ "misread_under_old_rule": {
+  "binary": {
+   "analyses": 7456,
+   "rows_assessable": 38637,
+   "rows_matched": 863,
+   "row_match_pct": 2.23,
+   "analyses_all_rows_match": 86,
+   "analyses_all_rows_match_pct": 1.15
+  },
+  "continuous": {
+   "analyses": 64,
+   "rows_assessable": 406,
+   "rows_matched": 56,
+   "row_match_pct": 13.79,
+   "analyses_all_rows_match": 2,
+   "analyses_all_rows_match_pct": 3.12
+  }
+ },
+ "all_under_old_rule": {
+  "rows_assessable": 102199,
+  "rows_matched": 63070,
+  "row_match_pct": 61.71
+ },
+ "all_under_fixed_rule": {
+  "rows_assessable": 102199,
+  "rows_matched": 101194,
+  "row_match_pct": 99.02
+ },
+ "binary_unmatched_rows": 1005,
+ "binary_unmatched_rows_with_zero_cell": 391,
+ "binary_analyses_with_unmatched_row": 318,
+ "binary_reviews_with_unmatched_row": 64,
+ "measure_counts_fixed": [
+  {
+   "fixed_type": "binary",
+   "fixed_measure": "OR",
+   "n": 1258
+  },
+  {
+   "fixed_type": "binary",
+   "fixed_measure": "PetoOR",
+   "n": 4
+  },
+  {
+   "fixed_type": "binary",
+   "fixed_measure": "RD",
+   "n": 115
+  },
+  {
+   "fixed_type": "binary",
+   "fixed_measure": "RR",
+   "n": 9829
+  },
+  {
+   "fixed_type": "continuous",
+   "fixed_measure": "MD",
+   "n": 6467
+  },
+  {
+   "fixed_type": "continuous",
+   "fixed_measure": "SMD",
+   "n": 1383
+  },
+  {
+   "fixed_type": "giv",
+   "fixed_measure": "GIV",
+   "n": 575
+  },
+  {
+   "fixed_type": "giv",
+   "fixed_measure": "expGIV",
+   "n": 924
+  }
+ ]
+}

@@ -1,0 +1,305 @@
+{
+ "10.18637/jss.v036.i03": {
+  "title": "Conducting Meta-Analyses in\n                    <i>R</i>\n                    with the\n                    <b>metafor</b>\n                    Package",
+  "journal": "Journal of Statistical Software",
+  "year": 2010,
+  "volume": "36",
+  "issue": "3",
+  "pages": null,
+  "authors": [
+   [
+    "Viechtbauer",
+    "Wolfgang"
+   ]
+  ],
+  "n_authors": 1
+ },
+ "10.1016/0197-2456(86)90046-2": {
+  "title": "Meta-analysis in clinical trials",
+  "journal": "Controlled Clinical Trials",
+  "year": 1986,
+  "volume": "7",
+  "issue": "3",
+  "pages": "177-188",
+  "authors": [
+   [
+    "DerSimonian",
+    "Rebecca"
+   ],
+   [
+    "Laird",
+    "Nan"
+   ]
+  ],
+  "n_authors": 2
+ },
+ "10.1002/sim.791": {
+  "title": "On tests of the overall treatment effect in meta‐analysis with normally distributed responses",
+  "journal": "Statistics in Medicine",
+  "year": 2001,
+  "volume": "20",
+  "issue": "12",
+  "pages": "1771-1782",
+  "authors": [
+   [
+    "Hartung",
+    "Joachim"
+   ],
+   [
+    "Knapp",
+    "Guido"
+   ]
+  ],
+  "n_authors": 2
+ },
+ "10.1002/sim.1262": {
+  "title": "A simple confidence interval for meta‐analysis",
+  "journal": "Statistics in Medicine",
+  "year": 2002,
+  "volume": "21",
+  "issue": "21",
+  "pages": "3153-3159",
+  "authors": [
+   [
+    "Sidik",
+    "Kurex"
+   ],
+   [
+    "Jonkman",
+    "Jeffrey N."
+   ]
+  ],
+  "n_authors": 2
+ },
+ "10.1186/1471-2288-14-25": {
+  "title": "The Hartung-Knapp-Sidik-Jonkman method for random effects meta-analysis is straightforward and considerably outperforms the standard DerSimonian-Laird method",
+  "journal": "BMC Medical Research Methodology",
+  "year": 2014,
+  "volume": "14",
+  "issue": "1",
+  "pages": null,
+  "authors": [
+   [
+    "IntHout",
+    "Joanna"
+   ],
+   [
+    "Ioannidis",
+    "John PA"
+   ],
+   [
+    "Borm",
+    "George F"
+   ]
+  ],
+  "n_authors": 3
+ },
+ "10.1186/s12874-015-0091-1": {
+  "title": "Hartung-Knapp-Sidik-Jonkman approach and its modification for random-effects meta-analysis with few studies",
+  "journal": "BMC Medical Research Methodology",
+  "year": 2015,
+  "volume": "15",
+  "issue": "1",
+  "pages": null,
+  "authors": [
+   [
+    "Röver",
+    "Christian"
+   ],
+   [
+    "Knapp",
+    "Guido"
+   ],
+   [
+    "Friede",
+    "Tim"
+   ]
+  ],
+  "n_authors": 3
+ },
+ "10.1002/jrsm.1316": {
+  "title": "A comparison of heterogeneity variance estimators in simulated random‐effects meta‐analyses",
+  "journal": "Research Synthesis Methods",
+  "year": 2018,
+  "volume": "10",
+  "issue": "1",
+  "pages": "83-98",
+  "authors": [
+   [
+    "Langan",
+    "Dean"
+   ],
+   [
+    "Higgins",
+    "Julian P.T."
+   ],
+   [
+    "Jackson",
+    "Dan"
+   ],
+   [
+    "Bowden",
+    "Jack"
+   ],
+   [
+    "Veroniki",
+    "Areti Angeliki"
+   ],
+   [
+    "Kontopantelis",
+    "Evangelos"
+   ]
+  ],
+  "n_authors": 8
+ },
+ "10.1136/ebmed-2017-110713": {
+  "title": "Guidelines for reporting meta-epidemiological methodology research",
+  "journal": "Evidence Based Medicine",
+  "year": 2017,
+  "volume": "22",
+  "issue": "4",
+  "pages": "139-142",
+  "authors": [
+   [
+    "Murad",
+    "Mohammad Hassan"
+   ],
+   [
+    "Wang",
+    "Zhen"
+   ]
+  ],
+  "n_authors": 2
+ },
+ "10.1186/s13059-016-1044-7": {
+  "title": "Gene name errors are widespread in the scientific literature",
+  "journal": "Genome Biology",
+  "year": 2016,
+  "volume": "17",
+  "issue": "1",
+  "pages": null,
+  "authors": [
+   [
+    "Ziemann",
+    "Mark"
+   ],
+   [
+    "Eren",
+    "Yotam"
+   ],
+   [
+    "El-Osta",
+    "Assam"
+   ]
+  ],
+  "n_authors": 3
+ },
+ "10.1371/journal.pcbi.1008984": {
+  "title": "Gene name errors: Lessons not learned",
+  "journal": "PLOS Computational Biology",
+  "year": 2021,
+  "volume": "17",
+  "issue": "7",
+  "pages": "e1008984",
+  "authors": [
+   [
+    "Abeysooriya",
+    "Mandhri"
+   ],
+   [
+    "Soria",
+    "Megan"
+   ],
+   [
+    "Kasu",
+    "Mary Sravya"
+   ],
+   [
+    "Ziemann",
+    "Mark"
+   ]
+  ],
+  "n_authors": 4
+ },
+ "10.1186/s12874-017-0431-4": {
+  "title": "Frequency of data extraction errors and methods to increase data extraction quality: a methodological review",
+  "journal": "BMC Medical Research Methodology",
+  "year": 2017,
+  "volume": "17",
+  "issue": "1",
+  "pages": null,
+  "authors": [
+   [
+    "Mathes",
+    "Tim"
+   ],
+   [
+    "Klaßen",
+    "Pauline"
+   ],
+   [
+    "Pieper",
+    "Dawid"
+   ]
+  ],
+  "n_authors": 3
+ },
+ "10.1111/j.1467-985X.2008.00552.x": {
+  "title": "A Re-Evaluation of Random-Effects Meta-Analysis",
+  "journal": "Journal of the Royal Statistical Society Series A: Statistics in Society",
+  "year": 2008,
+  "volume": "172",
+  "issue": "1",
+  "pages": "137-159",
+  "authors": [
+   [
+    "Higgins",
+    "Julian P. T."
+   ],
+   [
+    "Thompson",
+    "Simon G."
+   ],
+   [
+    "Spiegelhalter",
+    "David J."
+   ]
+  ],
+  "n_authors": 3
+ },
+ "10.1016/S0140-6736(07)61602-X": {
+  "title": "The Strengthening the Reporting of Observational Studies in Epidemiology (STROBE) statement: guidelines for reporting observational studies",
+  "journal": "The Lancet",
+  "year": 2007,
+  "volume": "370",
+  "issue": "9596",
+  "pages": "1453-1457",
+  "authors": [
+   [
+    "von Elm",
+    "Erik"
+   ],
+   [
+    "Altman",
+    "Douglas G"
+   ],
+   [
+    "Egger",
+    "Matthias"
+   ],
+   [
+    "Pocock",
+    "Stuart J"
+   ],
+   [
+    "Gøtzsche",
+    "Peter C"
+   ],
+   [
+    "Vandenbroucke",
+    "Jan P"
+   ]
+  ],
+  "n_authors": 6
+ }
+}

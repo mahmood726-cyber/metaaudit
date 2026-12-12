@@ -1,0 +1,49 @@
+{
+ "old_rule_applied_to_each_analysis_alone": {
+  "n": 21288,
+  "misread": 6669
+ },
+ "tier1_all_analysed": {
+  "n": 13249,
+  "flips": 2108,
+  "pct": 15.9
+ },
+ "tier1_excluding_smd": {
+  "n": 11970,
+  "flips": 1892,
+  "pct": 15.8
+ },
+ "tier1_continuous_md": {
+  "n": 3327,
+  "flips": 713,
+  "pct": 21.4
+ },
+ "tier1_continuous_smd": {
+  "n": 1279,
+  "flips": 216,
+  "pct": 16.9
+ },
+ "n_smd_analyses_in_tier1_set": 1279,
+ "latest_version_only_new": {
+  "tier1": {
+   "n": 13180,
+   "flips": 2090,
+   "pct": 15.9
+  },
+  "analyses_dropped": 69,
+  "reviews_dropped": 4
+ },
+ "latest_version_only_old": {
+  "tier1": {
+   "n": 6269,
+   "flips": 511,
+   "pct": 8.2
+  },
+  "analyses_dropped": 36,
+  "reviews_dropped": 4
+ },
+ "reviews_with_two_versions": 4,
+ "distinct_review_ids": 591,
+ "files_without_version_tag": 35,
+ "files": 595
+}
