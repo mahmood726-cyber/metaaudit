@@ -107,3 +107,15 @@ install chromium`, then set `RUN_BROWSER_TESTS=1` and run
 `python -m pytest tests/test_ui.py -q`. It builds a temporary page from the
 committed dashboard snapshot and tests navigation and filtering at
 `http://127.0.0.1:8000/`.
+
+<!-- journal-issue1:start -->
+## Journal paper(s) from this project
+
+This project has journal paper work in [journal-issue1/](journal-issue1/README.md). Read it before starting new analysis or writing. Nothing is peer reviewed or accepted. Status on 16 December 2026:
+
+- `21-loader-fault`: REVISED 12 Dec; AI review: minor revision in all three roles, no blocking items
+- `31-rr-vs-rd`: REVISED 16 Dec; AI review: minor / minor / accept
+- `33-single-trial-dependence`: REVISED 16 Dec; AI review: minor revision; text held by the owner
+
+Portfolio target: 40 papers at PMC flagship quality.
+<!-- journal-issue1:end -->

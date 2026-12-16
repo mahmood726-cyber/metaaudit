@@ -1,0 +1,1864 @@
+{
+  "eligibility": [
+    {
+      "binary_analyses": 11903,
+      "k_p1_ge3": 4933,
+      "k_p1_ge3_single": 2877,
+      "primary_converged": 2877,
+      "reviews_cd": 342,
+      "files": 345,
+      "not_single": 2056,
+      "k_lt3": 6970,
+      "doublezero_studies_dropped": 1953,
+      "analyses_with_zero_cell": 1469,
+      "median_k": 5
+    }
+  ],
+  "primary": [
+    {
+      "measure": "dir",
+      "est": 0.066041,
+      "lo": 0.054349,
+      "hi": 0.077129,
+      "num": 190,
+      "den": 2877,
+      "_row": "dir"
+    },
+    {
+      "measure": "sigx",
+      "est": 0.109141,
+      "lo": 0.091736,
+      "hi": 0.126946,
+      "num": 314,
+      "den": 2877,
+      "_row": "sigx"
+    },
+    {
+      "measure": "sig1only",
+      "est": 0.074731,
+      "lo": 0.056444,
+      "hi": 0.092057,
+      "num": 215,
+      "den": 2877,
+      "_row": "sig1only"
+    },
+    {
+      "measure": "sig2only",
+      "est": 0.034411,
+      "lo": 0.026455,
+      "hi": 0.044684,
+      "num": 99,
+      "den": 2877,
+      "_row": "sig2only"
+    },
+    {
+      "measure": "opp",
+      "est": 0,
+      "lo": 0,
+      "hi": 0,
+      "num": 0,
+      "den": 2877,
+      "_row": "opp"
+    },
+    {
+      "measure": "sigany",
+      "est": 0.404241,
+      "lo": 0.360399,
+      "hi": 0.440247,
+      "num": 1163,
+      "den": 2877,
+      "_row": "sigany"
+    },
+    {
+      "measure": "sigboth",
+      "est": 0.295099,
+      "lo": 0.258403,
+      "hi": 0.32524,
+      "num": 849,
+      "den": 2877,
+      "_row": "sigboth"
+    },
+    {
+      "measure": "thr",
+      "est": 0.313173,
+      "lo": 0.281393,
+      "hi": 0.345351,
+      "num": 901,
+      "den": 2877,
+      "_row": "thr"
+    },
+    {
+      "measure": "rrimp",
+      "est": 0.521376,
+      "lo": 0.475741,
+      "hi": 0.56475,
+      "num": 1500,
+      "den": 2877,
+      "_row": "rrimp"
+    },
+    {
+      "measure": "rdimp",
+      "est": 0.532847,
+      "lo": 0.486562,
+      "hi": 0.582184,
+      "num": 1533,
+      "den": 2877,
+      "_row": "rdimp"
+    }
+  ],
+  "macro": [
+    {
+      "measure": "dir",
+      "macro_mean": 0.06233,
+      "_row": "dir"
+    },
+    {
+      "measure": "sigx",
+      "macro_mean": 0.094618,
+      "_row": "sigx"
+    },
+    {
+      "measure": "sig1only",
+      "macro_mean": 0.057017,
+      "_row": "sig1only"
+    },
+    {
+      "measure": "sig2only",
+      "macro_mean": 0.037601,
+      "_row": "sig2only"
+    },
+    {
+      "measure": "opp",
+      "macro_mean": 0,
+      "_row": "opp"
+    },
+    {
+      "measure": "sigany",
+      "macro_mean": 0.352301,
+      "_row": "sigany"
+    },
+    {
+      "measure": "sigboth",
+      "macro_mean": 0.257683,
+      "_row": "sigboth"
+    },
+    {
+      "measure": "thr",
+      "macro_mean": 0.334125,
+      "_row": "thr"
+    },
+    {
+      "measure": "rrimp",
+      "macro_mean": 0.499919,
+      "_row": "rrimp"
+    },
+    {
+      "measure": "rdimp",
+      "macro_mean": 0.619065,
+      "_row": "rdimp"
+    }
+  ],
+  "first_per_review": [
+    {
+      "measure": "dir",
+      "est": 0.081871,
+      "lo": 0.052632,
+      "hi": 0.111111,
+      "num": 28,
+      "den": 342,
+      "_row": "dir"
+    },
+    {
+      "measure": "sigx",
+      "est": 0.093567,
+      "lo": 0.064327,
+      "hi": 0.125731,
+      "num": 32,
+      "den": 342,
+      "_row": "sigx"
+    },
+    {
+      "measure": "sig1only",
+      "est": 0.05848,
+      "lo": 0.035088,
+      "hi": 0.084795,
+      "num": 20,
+      "den": 342,
+      "_row": "sig1only"
+    },
+    {
+      "measure": "sig2only",
+      "est": 0.035088,
+      "lo": 0.017544,
+      "hi": 0.055556,
+      "num": 12,
+      "den": 342,
+      "_row": "sig2only"
+    },
+    {
+      "measure": "opp",
+      "est": 0,
+      "lo": 0,
+      "hi": 0,
+      "num": 0,
+      "den": 342,
+      "_row": "opp"
+    },
+    {
+      "measure": "sigany",
+      "est": 0.409357,
+      "lo": 0.350877,
+      "hi": 0.461988,
+      "num": 140,
+      "den": 342,
+      "_row": "sigany"
+    },
+    {
+      "measure": "sigboth",
+      "est": 0.315789,
+      "lo": 0.269006,
+      "hi": 0.368421,
+      "num": 108,
+      "den": 342,
+      "_row": "sigboth"
+    },
+    {
+      "measure": "thr",
+      "est": 0.339181,
+      "lo": 0.28655,
+      "hi": 0.391813,
+      "num": 116,
+      "den": 342,
+      "_row": "thr"
+    },
+    {
+      "measure": "rrimp",
+      "est": 0.48538,
+      "lo": 0.432749,
+      "hi": 0.535088,
+      "num": 166,
+      "den": 342,
+      "_row": "rrimp"
+    },
+    {
+      "measure": "rdimp",
+      "est": 0.631579,
+      "lo": 0.584795,
+      "hi": 0.684211,
+      "num": 216,
+      "den": 342,
+      "_row": "rdimp"
+    }
+  ],
+  "random_one_per_review": [
+    {
+      "measure": "dir",
+      "mean": 0.063143,
+      "min": 0.032164,
+      "max": 0.099415,
+      "_row": "dir"
+    },
+    {
+      "measure": "sigx",
+      "mean": 0.094444,
+      "min": 0.05848,
+      "max": 0.134503,
+      "_row": "sigx"
+    },
+    {
+      "measure": "opp",
+      "mean": 0,
+      "min": 0,
+      "max": 0,
+      "_row": "opp"
+    },
+    {
+      "measure": "thr",
+      "mean": 0.332529,
+      "min": 0.277778,
+      "max": 0.391813,
+      "_row": "thr"
+    },
+    {
+      "measure": "sigany",
+      "mean": 0.353202,
+      "min": 0.298246,
+      "max": 0.400585,
+      "_row": "sigany"
+    }
+  ],
+  "strata": [
+    {
+      "stratum": "ctrl_sd_cat",
+      "level": "<=0.05",
+      "n": 900,
+      "outcome": "dir",
+      "est": 0.076667,
+      "lo": 0.055347,
+      "hi": 0.107456,
+      "num": 69,
+      "den": 900
+    },
+    {
+      "stratum": "ctrl_sd_cat",
+      "level": "<=0.05",
+      "n": 900,
+      "outcome": "sigx",
+      "est": 0.111111,
+      "lo": 0.080367,
+      "hi": 0.137566,
+      "num": 100,
+      "den": 900
+    },
+    {
+      "stratum": "ctrl_sd_cat",
+      "level": "<=0.05",
+      "n": 900,
+      "outcome": "thr",
+      "est": 0.342222,
+      "lo": 0.286777,
+      "hi": 0.392467,
+      "num": 308,
+      "den": 900
+    },
+    {
+      "stratum": "ctrl_sd_cat",
+      "level": "<=0.05",
+      "n": 900,
+      "outcome": "sigany",
+      "est": 0.327778,
+      "lo": 0.260425,
+      "hi": 0.384959,
+      "num": 295,
+      "den": 900
+    },
+    {
+      "stratum": "ctrl_sd_cat",
+      "level": "0.05-0.10",
+      "n": 677,
+      "outcome": "dir",
+      "est": 0.075332,
+      "lo": 0.046679,
+      "hi": 0.101035,
+      "num": 51,
+      "den": 677
+    },
+    {
+      "stratum": "ctrl_sd_cat",
+      "level": "0.05-0.10",
+      "n": 677,
+      "outcome": "sigx",
+      "est": 0.079764,
+      "lo": 0.055602,
+      "hi": 0.100354,
+      "num": 54,
+      "den": 677
+    },
+    {
+      "stratum": "ctrl_sd_cat",
+      "level": "0.05-0.10",
+      "n": 677,
+      "outcome": "thr",
+      "est": 0.255539,
+      "lo": 0.210403,
+      "hi": 0.299197,
+      "num": 173,
+      "den": 677
+    },
+    {
+      "stratum": "ctrl_sd_cat",
+      "level": "0.05-0.10",
+      "n": 677,
+      "outcome": "sigany",
+      "est": 0.387001,
+      "lo": 0.3203,
+      "hi": 0.445947,
+      "num": 262,
+      "den": 677
+    },
+    {
+      "stratum": "ctrl_sd_cat",
+      "level": ">0.10",
+      "n": 1300,
+      "outcome": "dir",
+      "est": 0.053846,
+      "lo": 0.033254,
+      "hi": 0.07701,
+      "num": 70,
+      "den": 1300
+    },
+    {
+      "stratum": "ctrl_sd_cat",
+      "level": ">0.10",
+      "n": 1300,
+      "outcome": "sigx",
+      "est": 0.123077,
+      "lo": 0.095928,
+      "hi": 0.150375,
+      "num": 160,
+      "den": 1300
+    },
+    {
+      "stratum": "ctrl_sd_cat",
+      "level": ">0.10",
+      "n": 1300,
+      "outcome": "thr",
+      "est": 0.323077,
+      "lo": 0.282855,
+      "hi": 0.36121,
+      "num": 420,
+      "den": 1300
+    },
+    {
+      "stratum": "ctrl_sd_cat",
+      "level": ">0.10",
+      "n": 1300,
+      "outcome": "sigany",
+      "est": 0.466154,
+      "lo": 0.408664,
+      "hi": 0.522014,
+      "num": 606,
+      "den": 1300
+    },
+    {
+      "stratum": "ctrl_mean_cat",
+      "level": "<=0.05",
+      "n": 821,
+      "outcome": "dir",
+      "est": 0.102314,
+      "lo": 0.077189,
+      "hi": 0.133845,
+      "num": 84,
+      "den": 821
+    },
+    {
+      "stratum": "ctrl_mean_cat",
+      "level": "<=0.05",
+      "n": 821,
+      "outcome": "sigx",
+      "est": 0.114495,
+      "lo": 0.080557,
+      "hi": 0.141549,
+      "num": 94,
+      "den": 821
+    },
+    {
+      "stratum": "ctrl_mean_cat",
+      "level": "<=0.05",
+      "n": 821,
+      "outcome": "thr",
+      "est": 0.395859,
+      "lo": 0.335249,
+      "hi": 0.460963,
+      "num": 325,
+      "den": 821
+    },
+    {
+      "stratum": "ctrl_mean_cat",
+      "level": "<=0.05",
+      "n": 821,
+      "outcome": "sigany",
+      "est": 0.325213,
+      "lo": 0.250162,
+      "hi": 0.384234,
+      "num": 267,
+      "den": 821
+    },
+    {
+      "stratum": "ctrl_mean_cat",
+      "level": "0.05-0.20",
+      "n": 1082,
+      "outcome": "dir",
+      "est": 0.078558,
+      "lo": 0.057034,
+      "hi": 0.10089,
+      "num": 85,
+      "den": 1082
+    },
+    {
+      "stratum": "ctrl_mean_cat",
+      "level": "0.05-0.20",
+      "n": 1082,
+      "outcome": "sigx",
+      "est": 0.112754,
+      "lo": 0.081805,
+      "hi": 0.136275,
+      "num": 122,
+      "den": 1082
+    },
+    {
+      "stratum": "ctrl_mean_cat",
+      "level": "0.05-0.20",
+      "n": 1082,
+      "outcome": "thr",
+      "est": 0.191312,
+      "lo": 0.156564,
+      "hi": 0.222367,
+      "num": 207,
+      "den": 1082
+    },
+    {
+      "stratum": "ctrl_mean_cat",
+      "level": "0.05-0.20",
+      "n": 1082,
+      "outcome": "sigany",
+      "est": 0.37061,
+      "lo": 0.310588,
+      "hi": 0.421378,
+      "num": 401,
+      "den": 1082
+    },
+    {
+      "stratum": "ctrl_mean_cat",
+      "level": ">0.20",
+      "n": 974,
+      "outcome": "dir",
+      "est": 0.021561,
+      "lo": 0.013037,
+      "hi": 0.030876,
+      "num": 21,
+      "den": 974
+    },
+    {
+      "stratum": "ctrl_mean_cat",
+      "level": ">0.20",
+      "n": 974,
+      "outcome": "sigx",
+      "est": 0.100616,
+      "lo": 0.07477,
+      "hi": 0.126536,
+      "num": 98,
+      "den": 974
+    },
+    {
+      "stratum": "ctrl_mean_cat",
+      "level": ">0.20",
+      "n": 974,
+      "outcome": "thr",
+      "est": 0.37885,
+      "lo": 0.329185,
+      "hi": 0.426152,
+      "num": 369,
+      "den": 974
+    },
+    {
+      "stratum": "ctrl_mean_cat",
+      "level": ">0.20",
+      "n": 974,
+      "outcome": "sigany",
+      "est": 0.508214,
+      "lo": 0.451588,
+      "hi": 0.561938,
+      "num": 495,
+      "den": 974
+    },
+    {
+      "stratum": "k_cat",
+      "level": "3-4",
+      "n": 1243,
+      "outcome": "dir",
+      "est": 0.072405,
+      "lo": 0.052584,
+      "hi": 0.093229,
+      "num": 90,
+      "den": 1243
+    },
+    {
+      "stratum": "k_cat",
+      "level": "3-4",
+      "n": 1243,
+      "outcome": "sigx",
+      "est": 0.108608,
+      "lo": 0.087695,
+      "hi": 0.129029,
+      "num": 135,
+      "den": 1243
+    },
+    {
+      "stratum": "k_cat",
+      "level": "3-4",
+      "n": 1243,
+      "outcome": "thr",
+      "est": 0.312148,
+      "lo": 0.277254,
+      "hi": 0.35102,
+      "num": 388,
+      "den": 1243
+    },
+    {
+      "stratum": "k_cat",
+      "level": "3-4",
+      "n": 1243,
+      "outcome": "sigany",
+      "est": 0.286404,
+      "lo": 0.240944,
+      "hi": 0.326227,
+      "num": 356,
+      "den": 1243
+    },
+    {
+      "stratum": "k_cat",
+      "level": "5-9",
+      "n": 964,
+      "outcome": "dir",
+      "est": 0.058091,
+      "lo": 0.042101,
+      "hi": 0.07663,
+      "num": 56,
+      "den": 964
+    },
+    {
+      "stratum": "k_cat",
+      "level": "5-9",
+      "n": 964,
+      "outcome": "sigx",
+      "est": 0.120332,
+      "lo": 0.089024,
+      "hi": 0.151403,
+      "num": 116,
+      "den": 964
+    },
+    {
+      "stratum": "k_cat",
+      "level": "5-9",
+      "n": 964,
+      "outcome": "thr",
+      "est": 0.345436,
+      "lo": 0.308316,
+      "hi": 0.384409,
+      "num": 333,
+      "den": 964
+    },
+    {
+      "stratum": "k_cat",
+      "level": "5-9",
+      "n": 964,
+      "outcome": "sigany",
+      "est": 0.421162,
+      "lo": 0.366758,
+      "hi": 0.476758,
+      "num": 406,
+      "den": 964
+    },
+    {
+      "stratum": "k_cat",
+      "level": "10-19",
+      "n": 505,
+      "outcome": "dir",
+      "est": 0.051485,
+      "lo": 0.025532,
+      "hi": 0.088047,
+      "num": 26,
+      "den": 505
+    },
+    {
+      "stratum": "k_cat",
+      "level": "10-19",
+      "n": 505,
+      "outcome": "sigx",
+      "est": 0.116832,
+      "lo": 0.062083,
+      "hi": 0.175395,
+      "num": 59,
+      "den": 505
+    },
+    {
+      "stratum": "k_cat",
+      "level": "10-19",
+      "n": 505,
+      "outcome": "thr",
+      "est": 0.255446,
+      "lo": 0.197096,
+      "hi": 0.30997,
+      "num": 129,
+      "den": 505
+    },
+    {
+      "stratum": "k_cat",
+      "level": "10-19",
+      "n": 505,
+      "outcome": "sigany",
+      "est": 0.584158,
+      "lo": 0.497428,
+      "hi": 0.663844,
+      "num": 295,
+      "den": 505
+    },
+    {
+      "stratum": "k_cat",
+      "level": ">=20",
+      "n": 165,
+      "outcome": "dir",
+      "est": 0.109091,
+      "lo": 0.030303,
+      "hi": 0.176471,
+      "num": 18,
+      "den": 165
+    },
+    {
+      "stratum": "k_cat",
+      "level": ">=20",
+      "n": 165,
+      "outcome": "sigx",
+      "est": 0.024242,
+      "lo": 0.005969,
+      "hi": 0.056389,
+      "num": 4,
+      "den": 165
+    },
+    {
+      "stratum": "k_cat",
+      "level": ">=20",
+      "n": 165,
+      "outcome": "thr",
+      "est": 0.309091,
+      "lo": 0.137576,
+      "hi": 0.468207,
+      "num": 51,
+      "den": 165
+    },
+    {
+      "stratum": "k_cat",
+      "level": ">=20",
+      "n": 165,
+      "outcome": "sigany",
+      "est": 0.642424,
+      "lo": 0.497965,
+      "hi": 0.769231,
+      "num": 106,
+      "den": 165
+    },
+    {
+      "stratum": "I2_cat",
+      "level": "<=25",
+      "n": 1757,
+      "outcome": "dir",
+      "est": 0.086511,
+      "lo": 0.069007,
+      "hi": 0.105107,
+      "num": 152,
+      "den": 1757
+    },
+    {
+      "stratum": "I2_cat",
+      "level": "<=25",
+      "n": 1757,
+      "outcome": "sigx",
+      "est": 0.112123,
+      "lo": 0.085114,
+      "hi": 0.142207,
+      "num": 197,
+      "den": 1757
+    },
+    {
+      "stratum": "I2_cat",
+      "level": "<=25",
+      "n": 1757,
+      "outcome": "thr",
+      "est": 0.318156,
+      "lo": 0.286093,
+      "hi": 0.348199,
+      "num": 559,
+      "den": 1757
+    },
+    {
+      "stratum": "I2_cat",
+      "level": "<=25",
+      "n": 1757,
+      "outcome": "sigany",
+      "est": 0.346044,
+      "lo": 0.301098,
+      "hi": 0.394651,
+      "num": 608,
+      "den": 1757
+    },
+    {
+      "stratum": "I2_cat",
+      "level": "25-75",
+      "n": 837,
+      "outcome": "dir",
+      "est": 0.027479,
+      "lo": 0.01506,
+      "hi": 0.03779,
+      "num": 23,
+      "den": 837
+    },
+    {
+      "stratum": "I2_cat",
+      "level": "25-75",
+      "n": 837,
+      "outcome": "sigx",
+      "est": 0.114695,
+      "lo": 0.087887,
+      "hi": 0.145263,
+      "num": 96,
+      "den": 837
+    },
+    {
+      "stratum": "I2_cat",
+      "level": "25-75",
+      "n": 837,
+      "outcome": "thr",
+      "est": 0.326165,
+      "lo": 0.281475,
+      "hi": 0.381138,
+      "num": 273,
+      "den": 837
+    },
+    {
+      "stratum": "I2_cat",
+      "level": "25-75",
+      "n": 837,
+      "outcome": "sigany",
+      "est": 0.483871,
+      "lo": 0.434481,
+      "hi": 0.534588,
+      "num": 405,
+      "den": 837
+    },
+    {
+      "stratum": "I2_cat",
+      "level": ">75",
+      "n": 283,
+      "outcome": "dir",
+      "est": 0.053004,
+      "lo": 0.018755,
+      "hi": 0.094781,
+      "num": 15,
+      "den": 283
+    },
+    {
+      "stratum": "I2_cat",
+      "level": ">75",
+      "n": 283,
+      "outcome": "sigx",
+      "est": 0.074205,
+      "lo": 0.041352,
+      "hi": 0.105051,
+      "num": 21,
+      "den": 283
+    },
+    {
+      "stratum": "I2_cat",
+      "level": ">75",
+      "n": 283,
+      "outcome": "thr",
+      "est": 0.243816,
+      "lo": 0.165604,
+      "hi": 0.335011,
+      "num": 69,
+      "den": 283
+    },
+    {
+      "stratum": "I2_cat",
+      "level": ">75",
+      "n": 283,
+      "outcome": "sigany",
+      "est": 0.530035,
+      "lo": 0.423981,
+      "hi": 0.653984,
+      "num": 150,
+      "den": 283
+    },
+    {
+      "stratum": "rare",
+      "level": "FALSE",
+      "n": 2751,
+      "outcome": "dir",
+      "est": 0.066885,
+      "lo": 0.053383,
+      "hi": 0.078945,
+      "num": 184,
+      "den": 2751
+    },
+    {
+      "stratum": "rare",
+      "level": "FALSE",
+      "n": 2751,
+      "outcome": "sigx",
+      "est": 0.110142,
+      "lo": 0.091956,
+      "hi": 0.126164,
+      "num": 303,
+      "den": 2751
+    },
+    {
+      "stratum": "rare",
+      "level": "FALSE",
+      "n": 2751,
+      "outcome": "thr",
+      "est": 0.306434,
+      "lo": 0.27652,
+      "hi": 0.341496,
+      "num": 843,
+      "den": 2751
+    },
+    {
+      "stratum": "rare",
+      "level": "FALSE",
+      "n": 2751,
+      "outcome": "sigany",
+      "est": 0.412214,
+      "lo": 0.368898,
+      "hi": 0.448495,
+      "num": 1134,
+      "den": 2751
+    },
+    {
+      "stratum": "rare",
+      "level": "TRUE",
+      "n": 126,
+      "outcome": "dir",
+      "est": 0.047619,
+      "lo": 0.017464,
+      "hi": 0.088987,
+      "num": 6,
+      "den": 126
+    },
+    {
+      "stratum": "rare",
+      "level": "TRUE",
+      "n": 126,
+      "outcome": "sigx",
+      "est": 0.087302,
+      "lo": 0.033512,
+      "hi": 0.143011,
+      "num": 11,
+      "den": 126
+    },
+    {
+      "stratum": "rare",
+      "level": "TRUE",
+      "n": 126,
+      "outcome": "thr",
+      "est": 0.460317,
+      "lo": 0.34682,
+      "hi": 0.57679,
+      "num": 58,
+      "den": 126
+    },
+    {
+      "stratum": "rare",
+      "level": "TRUE",
+      "n": 126,
+      "outcome": "sigany",
+      "est": 0.230159,
+      "lo": 0.114664,
+      "hi": 0.349569,
+      "num": 29,
+      "den": 126
+    },
+    {
+      "stratum": "sparse",
+      "level": "FALSE",
+      "n": 1408,
+      "outcome": "dir",
+      "est": 0.041903,
+      "lo": 0.027772,
+      "hi": 0.058835,
+      "num": 59,
+      "den": 1408
+    },
+    {
+      "stratum": "sparse",
+      "level": "FALSE",
+      "n": 1408,
+      "outcome": "sigx",
+      "est": 0.102983,
+      "lo": 0.086447,
+      "hi": 0.122766,
+      "num": 145,
+      "den": 1408
+    },
+    {
+      "stratum": "sparse",
+      "level": "FALSE",
+      "n": 1408,
+      "outcome": "thr",
+      "est": 0.326705,
+      "lo": 0.293176,
+      "hi": 0.368895,
+      "num": 460,
+      "den": 1408
+    },
+    {
+      "stratum": "sparse",
+      "level": "FALSE",
+      "n": 1408,
+      "outcome": "sigany",
+      "est": 0.40767,
+      "lo": 0.36686,
+      "hi": 0.453623,
+      "num": 574,
+      "den": 1408
+    },
+    {
+      "stratum": "sparse",
+      "level": "TRUE",
+      "n": 1469,
+      "outcome": "dir",
+      "est": 0.089176,
+      "lo": 0.066719,
+      "hi": 0.106391,
+      "num": 131,
+      "den": 1469
+    },
+    {
+      "stratum": "sparse",
+      "level": "TRUE",
+      "n": 1469,
+      "outcome": "sigx",
+      "est": 0.115044,
+      "lo": 0.089474,
+      "hi": 0.140158,
+      "num": 169,
+      "den": 1469
+    },
+    {
+      "stratum": "sparse",
+      "level": "TRUE",
+      "n": 1469,
+      "outcome": "thr",
+      "est": 0.300204,
+      "lo": 0.255937,
+      "hi": 0.344063,
+      "num": 441,
+      "den": 1469
+    },
+    {
+      "stratum": "sparse",
+      "level": "TRUE",
+      "n": 1469,
+      "outcome": "sigany",
+      "est": 0.400953,
+      "lo": 0.344626,
+      "hi": 0.456553,
+      "num": 589,
+      "den": 1469
+    },
+    {
+      "stratum": "events_cat",
+      "level": "<=20",
+      "n": 248,
+      "outcome": "dir",
+      "est": 0.141129,
+      "lo": 0.086566,
+      "hi": 0.2,
+      "num": 35,
+      "den": 248
+    },
+    {
+      "stratum": "events_cat",
+      "level": "<=20",
+      "n": 248,
+      "outcome": "sigx",
+      "est": 0.040323,
+      "lo": 0.010309,
+      "hi": 0.073667,
+      "num": 10,
+      "den": 248
+    },
+    {
+      "stratum": "events_cat",
+      "level": "<=20",
+      "n": 248,
+      "outcome": "thr",
+      "est": 0.46371,
+      "lo": 0.382739,
+      "hi": 0.536918,
+      "num": 115,
+      "den": 248
+    },
+    {
+      "stratum": "events_cat",
+      "level": "<=20",
+      "n": 248,
+      "outcome": "sigany",
+      "est": 0.092742,
+      "lo": 0.045455,
+      "hi": 0.139125,
+      "num": 23,
+      "den": 248
+    },
+    {
+      "stratum": "events_cat",
+      "level": "21-100",
+      "n": 755,
+      "outcome": "dir",
+      "est": 0.074172,
+      "lo": 0.056011,
+      "hi": 0.098923,
+      "num": 56,
+      "den": 755
+    },
+    {
+      "stratum": "events_cat",
+      "level": "21-100",
+      "n": 755,
+      "outcome": "sigx",
+      "est": 0.12053,
+      "lo": 0.084714,
+      "hi": 0.161739,
+      "num": 91,
+      "den": 755
+    },
+    {
+      "stratum": "events_cat",
+      "level": "21-100",
+      "n": 755,
+      "outcome": "thr",
+      "est": 0.276821,
+      "lo": 0.236217,
+      "hi": 0.31291,
+      "num": 209,
+      "den": 755
+    },
+    {
+      "stratum": "events_cat",
+      "level": "21-100",
+      "n": 755,
+      "outcome": "sigany",
+      "est": 0.26755,
+      "lo": 0.219623,
+      "hi": 0.313472,
+      "num": 202,
+      "den": 755
+    },
+    {
+      "stratum": "events_cat",
+      "level": "101-500",
+      "n": 1131,
+      "outcome": "dir",
+      "est": 0.057471,
+      "lo": 0.035911,
+      "hi": 0.078113,
+      "num": 65,
+      "den": 1131
+    },
+    {
+      "stratum": "events_cat",
+      "level": "101-500",
+      "n": 1131,
+      "outcome": "sigx",
+      "est": 0.124668,
+      "lo": 0.097343,
+      "hi": 0.151438,
+      "num": 141,
+      "den": 1131
+    },
+    {
+      "stratum": "events_cat",
+      "level": "101-500",
+      "n": 1131,
+      "outcome": "thr",
+      "est": 0.30504,
+      "lo": 0.260457,
+      "hi": 0.350954,
+      "num": 345,
+      "den": 1131
+    },
+    {
+      "stratum": "events_cat",
+      "level": "101-500",
+      "n": 1131,
+      "outcome": "sigany",
+      "est": 0.457118,
+      "lo": 0.393944,
+      "hi": 0.51104,
+      "num": 517,
+      "den": 1131
+    },
+    {
+      "stratum": "events_cat",
+      "level": ">500",
+      "n": 743,
+      "outcome": "dir",
+      "est": 0.04576,
+      "lo": 0.021476,
+      "hi": 0.072426,
+      "num": 34,
+      "den": 743
+    },
+    {
+      "stratum": "events_cat",
+      "level": ">500",
+      "n": 743,
+      "outcome": "sigx",
+      "est": 0.096904,
+      "lo": 0.062387,
+      "hi": 0.133485,
+      "num": 72,
+      "den": 743
+    },
+    {
+      "stratum": "events_cat",
+      "level": ">500",
+      "n": 743,
+      "outcome": "thr",
+      "est": 0.312248,
+      "lo": 0.247119,
+      "hi": 0.390974,
+      "num": 232,
+      "den": 743
+    },
+    {
+      "stratum": "events_cat",
+      "level": ">500",
+      "n": 743,
+      "outcome": "sigany",
+      "est": 0.566622,
+      "lo": 0.512353,
+      "hi": 0.625572,
+      "num": 421,
+      "den": 743
+    }
+  ],
+  "heterogeneity": [
+    {
+      "n": 2877,
+      "median_I2_RR": 6.766791,
+      "median_I2_RD": 25.956044,
+      "share_RD_gt_RR_by5": 0.414668,
+      "share_RR_gt_RD_by5": 0.125826,
+      "share_tau2_0_RR": 0.462635,
+      "share_tau2_0_RD": 0.389642,
+      "median_I2_OR": 5.511644
+    }
+  ],
+  "q7": [
+    {
+      "n_rr_sig": 1064,
+      "share_rd_ci_includes_null": 0.202068,
+      "n_rd_sig": 948,
+      "share_rr_ci_includes_null_among_rd_sig": 0.10443,
+      "median_abs_zRD_over_zRR": 1.004306
+    }
+  ],
+  "table2x2": [
+    {
+      "RRsig": "FALSE",
+      "RDsig": "FALSE",
+      "Freq": 1714
+    },
+    {
+      "RRsig": "TRUE",
+      "RDsig": "FALSE",
+      "Freq": 215
+    },
+    {
+      "RRsig": "FALSE",
+      "RDsig": "TRUE",
+      "Freq": 99
+    },
+    {
+      "RRsig": "TRUE",
+      "RDsig": "TRUE",
+      "Freq": 849
+    }
+  ],
+  "kappa": [
+    {
+      "kappa": 0.760452,
+      "agreement": 0.890859
+    }
+  ],
+  "negctrl": {
+    "RR_vs_OR": [
+      {
+        "measure": "dir",
+        "est": 0.011123,
+        "lo": 0.006019,
+        "hi": 0.016444,
+        "num": 32,
+        "den": 2877,
+        "_row": "dir"
+      },
+      {
+        "measure": "sigx",
+        "est": 0.026069,
+        "lo": 0.019206,
+        "hi": 0.035512,
+        "num": 75,
+        "den": 2877,
+        "_row": "sigx"
+      },
+      {
+        "measure": "sigany",
+        "est": 0.383733,
+        "lo": 0.345517,
+        "hi": 0.419001,
+        "num": 1104,
+        "den": 2877,
+        "_row": "sigany"
+      }
+    ],
+    "flip": [
+      {
+        "measure": "sigx_flipRR_vs_RD",
+        "est": 0.032673,
+        "lo": 0.023692,
+        "hi": 0.042488,
+        "num": 94,
+        "den": 2877,
+        "_row": "sigx_flipRR_vs_RD"
+      },
+      {
+        "measure": "sigx_orig",
+        "est": 0.109141,
+        "lo": 0.087949,
+        "hi": 0.124435,
+        "num": 314,
+        "den": 2877,
+        "_row": "sigx_orig"
+      },
+      {
+        "measure": "sig_changes_by_flip",
+        "est": 0.128606,
+        "lo": 0.110769,
+        "hi": 0.145442,
+        "num": 370,
+        "den": 2877,
+        "_row": "sig_changes_by_flip"
+      }
+    ]
+  },
+  "sensitivity": [
+    {
+      "analysis": "primary",
+      "n": 2877,
+      "measure": "dir",
+      "est": 0.066041,
+      "lo": 0.054597,
+      "hi": 0.076778,
+      "num": 190,
+      "den": 2877,
+      "_row": "primary.1"
+    },
+    {
+      "analysis": "primary",
+      "n": 2877,
+      "measure": "sigx",
+      "est": 0.109141,
+      "lo": 0.092164,
+      "hi": 0.125376,
+      "num": 314,
+      "den": 2877,
+      "_row": "primary.2"
+    },
+    {
+      "analysis": "primary",
+      "n": 2877,
+      "measure": "opp",
+      "est": 0,
+      "lo": 0,
+      "hi": 0,
+      "num": 0,
+      "den": 2877,
+      "_row": "primary.3"
+    },
+    {
+      "analysis": "primary",
+      "n": 2877,
+      "measure": "thr",
+      "est": 0.313173,
+      "lo": 0.27977,
+      "hi": 0.347235,
+      "num": 901,
+      "den": 2877,
+      "_row": "primary.4"
+    },
+    {
+      "analysis": "HKSJ (knha, no floor)",
+      "n": 2877,
+      "measure": "dir",
+      "est": 0.066041,
+      "lo": 0.05373,
+      "hi": 0.076957,
+      "num": 190,
+      "den": 2877,
+      "_row": "HKSJ (knha, no floor).1"
+    },
+    {
+      "analysis": "HKSJ (knha, no floor)",
+      "n": 2877,
+      "measure": "sigx",
+      "est": 0.133472,
+      "lo": 0.111395,
+      "hi": 0.154897,
+      "num": 384,
+      "den": 2877,
+      "_row": "HKSJ (knha, no floor).2"
+    },
+    {
+      "analysis": "HKSJ (knha, no floor)",
+      "n": 2877,
+      "measure": "opp",
+      "est": 0,
+      "lo": 0,
+      "hi": 0,
+      "num": 0,
+      "den": 2877,
+      "_row": "HKSJ (knha, no floor).3"
+    },
+    {
+      "analysis": "HKSJ (knha, no floor)",
+      "n": 2877,
+      "measure": "thr",
+      "est": 0.313173,
+      "lo": 0.283909,
+      "hi": 0.346299,
+      "num": 901,
+      "den": 2877,
+      "_row": "HKSJ (knha, no floor).4"
+    },
+    {
+      "analysis": "DL tau2",
+      "n": 2877,
+      "measure": "dir",
+      "est": 0.068474,
+      "lo": 0.057437,
+      "hi": 0.081243,
+      "num": 197,
+      "den": 2877,
+      "_row": "DL tau2.1"
+    },
+    {
+      "analysis": "DL tau2",
+      "n": 2877,
+      "measure": "sigx",
+      "est": 0.107056,
+      "lo": 0.089569,
+      "hi": 0.121836,
+      "num": 308,
+      "den": 2877,
+      "_row": "DL tau2.2"
+    },
+    {
+      "analysis": "DL tau2",
+      "n": 2877,
+      "measure": "opp",
+      "est": 0,
+      "lo": 0,
+      "hi": 0,
+      "num": 0,
+      "den": 2877,
+      "_row": "DL tau2.3"
+    },
+    {
+      "analysis": "DL tau2",
+      "n": 2877,
+      "measure": "thr",
+      "est": 0.307612,
+      "lo": 0.27682,
+      "hi": 0.336789,
+      "num": 885,
+      "den": 2877,
+      "_row": "DL tau2.4"
+    },
+    {
+      "analysis": "M-H fixed effect",
+      "n": 2851,
+      "measure": "dir",
+      "est": 0,
+      "lo": 0,
+      "hi": 0,
+      "num": 0,
+      "den": 2851,
+      "_row": "M-H fixed effect.1"
+    },
+    {
+      "analysis": "M-H fixed effect",
+      "n": 2851,
+      "measure": "sigx",
+      "est": 0.004911,
+      "lo": 0.00282,
+      "hi": 0.008056,
+      "num": 14,
+      "den": 2851,
+      "_row": "M-H fixed effect.2"
+    },
+    {
+      "analysis": "M-H fixed effect",
+      "n": 2851,
+      "measure": "opp",
+      "est": 0,
+      "lo": 0,
+      "hi": 0,
+      "num": 0,
+      "den": 2851,
+      "_row": "M-H fixed effect.3"
+    },
+    {
+      "analysis": "M-H fixed effect",
+      "n": 2851,
+      "measure": "thr",
+      "est": 0.29323,
+      "lo": 0.262456,
+      "hi": 0.327681,
+      "num": 836,
+      "den": 2851,
+      "_row": "M-H fixed effect.4"
+    },
+    {
+      "analysis": "S-all (no subgroup rule)",
+      "n": 4933,
+      "measure": "dir",
+      "est": 0.069734,
+      "lo": 0.059325,
+      "hi": 0.078984,
+      "num": 344,
+      "den": 4933,
+      "_row": "S-all (no subgroup rule).1"
+    },
+    {
+      "analysis": "S-all (no subgroup rule)",
+      "n": 4933,
+      "measure": "sigx",
+      "est": 0.098317,
+      "lo": 0.084174,
+      "hi": 0.113878,
+      "num": 485,
+      "den": 4933,
+      "_row": "S-all (no subgroup rule).2"
+    },
+    {
+      "analysis": "S-all (no subgroup rule)",
+      "n": 4933,
+      "measure": "opp",
+      "est": 0,
+      "lo": 0,
+      "hi": 0,
+      "num": 0,
+      "den": 4933,
+      "_row": "S-all (no subgroup rule).3"
+    },
+    {
+      "analysis": "S-all (no subgroup rule)",
+      "n": 4933,
+      "measure": "thr",
+      "est": 0.313197,
+      "lo": 0.290159,
+      "hi": 0.337243,
+      "num": 1545,
+      "den": 4933,
+      "_row": "S-all (no subgroup rule).4"
+    },
+    {
+      "analysis": "S-dz (RD keeps double-zero studies)",
+      "n": 2877,
+      "measure": "dir",
+      "est": 0.068822,
+      "lo": 0.056208,
+      "hi": 0.079294,
+      "num": 198,
+      "den": 2877,
+      "_row": "S-dz (RD keeps double-zero studies).1"
+    },
+    {
+      "analysis": "S-dz (RD keeps double-zero studies)",
+      "n": 2877,
+      "measure": "sigx",
+      "est": 0.111227,
+      "lo": 0.094159,
+      "hi": 0.127332,
+      "num": 320,
+      "den": 2877,
+      "_row": "S-dz (RD keeps double-zero studies).2"
+    },
+    {
+      "analysis": "S-dz (RD keeps double-zero studies)",
+      "n": 2877,
+      "measure": "opp",
+      "est": 0,
+      "lo": 0,
+      "hi": 0,
+      "num": 0,
+      "den": 2877,
+      "_row": "S-dz (RD keeps double-zero studies).3"
+    },
+    {
+      "analysis": "S-dz (RD keeps double-zero studies)",
+      "n": 2877,
+      "measure": "thr",
+      "est": 0.328815,
+      "lo": 0.295507,
+      "hi": 0.363387,
+      "num": 946,
+      "den": 2877,
+      "_row": "S-dz (RD keeps double-zero studies).4"
+    },
+    {
+      "analysis": "S-nocc (no correction, all 4 cells>0)",
+      "n": 2453,
+      "measure": "dir",
+      "est": 0.058296,
+      "lo": 0.04475,
+      "hi": 0.07165,
+      "num": 143,
+      "den": 2453,
+      "_row": "S-nocc (no correction, all 4 cells>0).1"
+    },
+    {
+      "analysis": "S-nocc (no correction, all 4 cells>0)",
+      "n": 2453,
+      "measure": "sigx",
+      "est": 0.10477,
+      "lo": 0.079781,
+      "hi": 0.12854,
+      "num": 257,
+      "den": 2453,
+      "_row": "S-nocc (no correction, all 4 cells>0).2"
+    },
+    {
+      "analysis": "S-nocc (no correction, all 4 cells>0)",
+      "n": 2453,
+      "measure": "opp",
+      "est": 0,
+      "lo": 0,
+      "hi": 0,
+      "num": 0,
+      "den": 2453,
+      "_row": "S-nocc (no correction, all 4 cells>0).3"
+    },
+    {
+      "analysis": "S-nocc (no correction, all 4 cells>0)",
+      "n": 2453,
+      "measure": "thr",
+      "est": 0.305748,
+      "lo": 0.271907,
+      "hi": 0.338623,
+      "num": 750,
+      "den": 2453,
+      "_row": "S-nocc (no correction, all 4 cells>0).4"
+    },
+    {
+      "analysis": "k>=10",
+      "n": 670,
+      "measure": "dir",
+      "est": 0.065672,
+      "lo": 0.037106,
+      "hi": 0.09343,
+      "num": 44,
+      "den": 670,
+      "_row": "k>=10.1"
+    },
+    {
+      "analysis": "k>=10",
+      "n": 670,
+      "measure": "sigx",
+      "est": 0.09403,
+      "lo": 0.047366,
+      "hi": 0.133585,
+      "num": 63,
+      "den": 670,
+      "_row": "k>=10.2"
+    },
+    {
+      "analysis": "k>=10",
+      "n": 670,
+      "measure": "opp",
+      "est": 0,
+      "lo": 0,
+      "hi": 0,
+      "num": 0,
+      "den": 670,
+      "_row": "k>=10.3"
+    },
+    {
+      "analysis": "k>=10",
+      "n": 670,
+      "measure": "thr",
+      "est": 0.268657,
+      "lo": 0.191763,
+      "hi": 0.332552,
+      "num": 180,
+      "den": 670,
+      "_row": "k>=10.4"
+    },
+    {
+      "analysis": "RD>=0.01, RR 0.9/1.11",
+      "n": 2877,
+      "measure": "dir",
+      "est": 0.066041,
+      "lo": 0.05285,
+      "hi": 0.076856,
+      "num": 190,
+      "den": 2877,
+      "_row": "RD>=0.01, RR 0.9/1.11.1"
+    },
+    {
+      "analysis": "RD>=0.01, RR 0.9/1.11",
+      "n": 2877,
+      "measure": "sigx",
+      "est": 0.109141,
+      "lo": 0.090015,
+      "hi": 0.125208,
+      "num": 314,
+      "den": 2877,
+      "_row": "RD>=0.01, RR 0.9/1.11.2"
+    },
+    {
+      "analysis": "RD>=0.01, RR 0.9/1.11",
+      "n": 2877,
+      "measure": "opp",
+      "est": 0,
+      "lo": 0,
+      "hi": 0,
+      "num": 0,
+      "den": 2877,
+      "_row": "RD>=0.01, RR 0.9/1.11.3"
+    },
+    {
+      "analysis": "RD>=0.01, RR 0.9/1.11",
+      "n": 2877,
+      "measure": "thr",
+      "est": 0.273896,
+      "lo": 0.236698,
+      "hi": 0.310682,
+      "num": 788,
+      "den": 2877,
+      "_row": "RD>=0.01, RR 0.9/1.11.4"
+    },
+    {
+      "analysis": "RD>=0.05, RR 0.8/1.25",
+      "n": 2877,
+      "measure": "dir",
+      "est": 0.066041,
+      "lo": 0.053788,
+      "hi": 0.077447,
+      "num": 190,
+      "den": 2877,
+      "_row": "RD>=0.05, RR 0.8/1.25.1"
+    },
+    {
+      "analysis": "RD>=0.05, RR 0.8/1.25",
+      "n": 2877,
+      "measure": "sigx",
+      "est": 0.109141,
+      "lo": 0.092126,
+      "hi": 0.124772,
+      "num": 314,
+      "den": 2877,
+      "_row": "RD>=0.05, RR 0.8/1.25.2"
+    },
+    {
+      "analysis": "RD>=0.05, RR 0.8/1.25",
+      "n": 2877,
+      "measure": "opp",
+      "est": 0,
+      "lo": 0,
+      "hi": 0,
+      "num": 0,
+      "den": 2877,
+      "_row": "RD>=0.05, RR 0.8/1.25.3"
+    },
+    {
+      "analysis": "RD>=0.05, RR 0.8/1.25",
+      "n": 2877,
+      "measure": "thr",
+      "est": 0.314911,
+      "lo": 0.270287,
+      "hi": 0.353553,
+      "num": 906,
+      "den": 2877,
+      "_row": "RD>=0.05, RR 0.8/1.25.4"
+    },
+    {
+      "analysis": "alpha=0.01",
+      "n": 2877,
+      "measure": "dir",
+      "est": 0.066041,
+      "lo": 0.055531,
+      "hi": 0.076511,
+      "num": 190,
+      "den": 2877,
+      "_row": "alpha=0.01.1"
+    },
+    {
+      "analysis": "alpha=0.01",
+      "n": 2877,
+      "measure": "sigx",
+      "est": 0.096976,
+      "lo": 0.073895,
+      "hi": 0.117552,
+      "num": 279,
+      "den": 2877,
+      "_row": "alpha=0.01.2"
+    },
+    {
+      "analysis": "alpha=0.01",
+      "n": 2877,
+      "measure": "opp",
+      "est": 0,
+      "lo": 0,
+      "hi": 0,
+      "num": 0,
+      "den": 2877,
+      "_row": "alpha=0.01.3"
+    },
+    {
+      "analysis": "alpha=0.01",
+      "n": 2877,
+      "measure": "thr",
+      "est": 0.313173,
+      "lo": 0.280363,
+      "hi": 0.347405,
+      "num": 901,
+      "den": 2877,
+      "_row": "alpha=0.01.4"
+    },
+    {
+      "analysis": "latest version per CD only",
+      "n": 2867,
+      "measure": "dir",
+      "est": 0.065923,
+      "lo": 0.054256,
+      "hi": 0.076323,
+      "num": 189,
+      "den": 2867,
+      "_row": "latest version per CD only.1"
+    },
+    {
+      "analysis": "latest version per CD only",
+      "n": 2867,
+      "measure": "sigx",
+      "est": 0.109522,
+      "lo": 0.089516,
+      "hi": 0.126793,
+      "num": 314,
+      "den": 2867,
+      "_row": "latest version per CD only.2"
+    },
+    {
+      "analysis": "latest version per CD only",
+      "n": 2867,
+      "measure": "opp",
+      "est": 0,
+      "lo": 0,
+      "hi": 0,
+      "num": 0,
+      "den": 2867,
+      "_row": "latest version per CD only.3"
+    },
+    {
+      "analysis": "latest version per CD only",
+      "n": 2867,
+      "measure": "thr",
+      "est": 0.313917,
+      "lo": 0.282157,
+      "hi": 0.345318,
+      "num": 900,
+      "den": 2867,
+      "_row": "latest version per CD only.4"
+    }
+  ],
+  "ctrl_desc": [
+    {
+      "share_sd_gt_0.1": 0.45186,
+      "share_sd_le_0.05": 0.312826,
+      "median_ctrl_mean": 0.113264,
+      "stored_rr_match_mean": 0.741204,
+      "conv_fail_primary": 0
+    }
+  ]
+}

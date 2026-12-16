@@ -1,0 +1,192 @@
+$max_z_discordant_summary
+$max_z_discordant_summary$Min.
+[1] 1.966393
+
+$max_z_discordant_summary$`1st Qu.`
+[1] 2.137381
+
+$max_z_discordant_summary$Median
+[1] 2.368291
+
+$max_z_discordant_summary$Mean
+[1] 2.634964
+
+$max_z_discordant_summary$`3rd Qu.`
+[1] 2.745594
+
+$max_z_discordant_summary$Max.
+[1] 13.19162
+
+
+$min_z_discordant_summary
+$min_z_discordant_summary$Min.
+[1] 0.2266751
+
+$min_z_discordant_summary$`1st Qu.`
+[1] 1.448267
+
+$min_z_discordant_summary$Median
+[1] 1.684471
+
+$min_z_discordant_summary$Mean
+[1] 1.573918
+
+$min_z_discordant_summary$`3rd Qu.`
+[1] 1.834145
+
+$min_z_discordant_summary$Max.
+[1] 1.959259
+
+
+$share_discordant_with_both_z_between_1_and_3
+[1] 0.7388535
+
+$share_discordant_with_one_z_within_0.5_of_1.96
+[1] 0.8980892
+
+$share_all_with_max_z_gt_1.46
+[1] 0.5130344
+
+$sigx_by_I2_gap
+             gap  disc Freq
+1 RD lower by >5 FALSE  300
+2       within 5 FALSE 1270
+3 RD higher 5-25 FALSE  534
+4  RD higher >25 FALSE  459
+5 RD lower by >5  TRUE   62
+6       within 5  TRUE   52
+7 RD higher 5-25  TRUE   56
+8  RD higher >25  TRUE  144
+
+$sigx_by_tau2zero
+  both_tau2_zero  disc Freq
+1          FALSE FALSE 1686
+2           TRUE FALSE  877
+3          FALSE  TRUE  273
+4           TRUE  TRUE   41
+
+$review_measure_counts
+  Var1 Freq
+1   OR  237
+2   RD   33
+3   RR 2607
+4 <NA>    0
+
+$sigx_by_review_measure
+  measure    n       rate
+1      OR  237 0.11814346
+2      RD   33 0.09090909
+3      RR 2607 0.10855389
+
+$sigx_tau2_0_both
+[1] 0.04466231
+
+$n_tau2_0_both
+[1] 918
+
+$attrition
+$attrition$binary
+[1] 11903
+
+$attrition$usable_rows_lt3
+[1] 6378
+
+$attrition$k_p1_lt3_after_dz
+[1] 6970
+
+$attrition$k_p1_lt3_because_dz
+[1] 592
+
+$attrition$k_ge3
+[1] 4933
+
+$attrition$multi_sub
+[1] 1131
+
+$attrition$dup_only
+[1] 925
+
+$attrition$primary
+[1] 2877
+
+
+$analyses_per_cd
+$analyses_per_cd$Min.
+[1] 1
+
+$analyses_per_cd$`1st Qu.`
+[1] 2
+
+$analyses_per_cd$Median
+[1] 4
+
+$analyses_per_cd$Mean
+[1] 8.412281
+
+$analyses_per_cd$`3rd Qu.`
+[1] 9
+
+$analyses_per_cd$Max.
+[1] 233
+
+
+$total_events_summary
+$total_events_summary$Min.
+[1] 3
+
+$total_events_summary$`1st Qu.`
+[1] 64
+
+$total_events_summary$Median
+[1] 186
+
+$total_events_summary$Mean
+[1] 691.195
+
+$total_events_summary$`3rd Qu.`
+[1] 519
+
+$total_events_summary$Max.
+[1] 270588
+
+
+$total_n_summary
+$total_n_summary$Min.
+[1] 43
+
+$total_n_summary$`1st Qu.`
+[1] 672
+
+$total_n_summary$Median
+[1] 1703
+
+$total_n_summary$Mean
+[1] 5699.29
+
+$total_n_summary$`3rd Qu.`
+[1] 4736
+
+$total_n_summary$Max.
+[1] 705845
+
+
+$ctrl_mean_summary
+$ctrl_mean_summary$Min.
+[1] 0
+
+$ctrl_mean_summary$`1st Qu.`
+[1] 0.04284038
+
+$ctrl_mean_summary$Median
+[1] 0.1132638
+
+$ctrl_mean_summary$Mean
+[1] 0.1928818
+
+$ctrl_mean_summary$`3rd Qu.`
+[1] 0.275
+
+$ctrl_mean_summary$Max.
+[1] 0.9985632
+
+

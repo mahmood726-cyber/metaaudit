@@ -1,0 +1,163 @@
+{
+  "max_z_discordant_summary": {
+    "Min.": 1.96639,
+    "1st Qu.": 2.13738,
+    "Median": 2.36829,
+    "Mean": 2.63496,
+    "3rd Qu.": 2.74559,
+    "Max.": 13.19162
+  },
+  "min_z_discordant_summary": {
+    "Min.": 0.22668,
+    "1st Qu.": 1.44827,
+    "Median": 1.68447,
+    "Mean": 1.57392,
+    "3rd Qu.": 1.83415,
+    "Max.": 1.95926
+  },
+  "share_discordant_with_both_z_between_1_and_3": 0.73885,
+  "share_discordant_with_one_z_within_0.5_of_1.96": 0.89809,
+  "share_all_with_max_z_gt_1.46": 0.51303,
+  "sigx_by_I2_gap": [
+    {
+      "gap": "RD lower by >5",
+      "disc": "FALSE",
+      "Freq": 300
+    },
+    {
+      "gap": "within 5",
+      "disc": "FALSE",
+      "Freq": 1270
+    },
+    {
+      "gap": "RD higher 5-25",
+      "disc": "FALSE",
+      "Freq": 534
+    },
+    {
+      "gap": "RD higher >25",
+      "disc": "FALSE",
+      "Freq": 459
+    },
+    {
+      "gap": "RD lower by >5",
+      "disc": "TRUE",
+      "Freq": 62
+    },
+    {
+      "gap": "within 5",
+      "disc": "TRUE",
+      "Freq": 52
+    },
+    {
+      "gap": "RD higher 5-25",
+      "disc": "TRUE",
+      "Freq": 56
+    },
+    {
+      "gap": "RD higher >25",
+      "disc": "TRUE",
+      "Freq": 144
+    }
+  ],
+  "sigx_by_tau2zero": [
+    {
+      "both_tau2_zero": "FALSE",
+      "disc": "FALSE",
+      "Freq": 1686
+    },
+    {
+      "both_tau2_zero": "TRUE",
+      "disc": "FALSE",
+      "Freq": 877
+    },
+    {
+      "both_tau2_zero": "FALSE",
+      "disc": "TRUE",
+      "Freq": 273
+    },
+    {
+      "both_tau2_zero": "TRUE",
+      "disc": "TRUE",
+      "Freq": 41
+    }
+  ],
+  "review_measure_counts": [
+    {
+      "Var1": "OR",
+      "Freq": 237
+    },
+    {
+      "Var1": "RD",
+      "Freq": 33
+    },
+    {
+      "Var1": "RR",
+      "Freq": 2607
+    },
+    {
+      "Freq": 0
+    }
+  ],
+  "sigx_by_review_measure": [
+    {
+      "measure": "OR",
+      "n": 237,
+      "rate": 0.11814
+    },
+    {
+      "measure": "RD",
+      "n": 33,
+      "rate": 0.09091
+    },
+    {
+      "measure": "RR",
+      "n": 2607,
+      "rate": 0.10855
+    }
+  ],
+  "sigx_tau2_0_both": 0.04466,
+  "n_tau2_0_both": 918,
+  "attrition": {
+    "binary": 11903,
+    "usable_rows_lt3": 6378,
+    "k_p1_lt3_after_dz": 6970,
+    "k_p1_lt3_because_dz": 592,
+    "k_ge3": 4933,
+    "multi_sub": 1131,
+    "dup_only": 925,
+    "primary": 2877
+  },
+  "analyses_per_cd": {
+    "Min.": 1,
+    "1st Qu.": 2,
+    "Median": 4,
+    "Mean": 8.41228,
+    "3rd Qu.": 9,
+    "Max.": 233
+  },
+  "total_events_summary": {
+    "Min.": 3,
+    "1st Qu.": 64,
+    "Median": 186,
+    "Mean": 691.19499,
+    "3rd Qu.": 519,
+    "Max.": 270588
+  },
+  "total_n_summary": {
+    "Min.": 43,
+    "1st Qu.": 672,
+    "Median": 1703,
+    "Mean": 5699.28954,
+    "3rd Qu.": 4736,
+    "Max.": 705845
+  },
+  "ctrl_mean_summary": {
+    "Min.": 0,
+    "1st Qu.": 0.04284,
+    "Median": 0.11326,
+    "Mean": 0.19288,
+    "3rd Qu.": 0.275,
+    "Max.": 0.99856
+  }
+}

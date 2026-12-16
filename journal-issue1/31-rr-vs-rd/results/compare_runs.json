@@ -1,0 +1,11 @@
+{
+  "n_old": 2877,
+  "n_new": 2877,
+  "n_matched": 2877,
+  "RR_verdicts_changed": 0,
+  "RR_max_abs_diff_est": 0.0892454916345798,
+  "RD_verdicts_changed": 12,
+  "RD_max_abs_diff_est": 0.0039081278217723,
+  "sigx_old_percent": 11.05318039624609,
+  "sigx_new_percent": 10.914146680570038
+}

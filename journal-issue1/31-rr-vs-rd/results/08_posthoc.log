@@ -1,0 +1,117 @@
+                                                comparison         est
+1                   RR vs RD, Mantel-Haenszel fixed effect 0.004910558
+2                  RR vs RD, inverse-variance fixed effect 0.104275287
+3               RR vs RD, DerSimonian-Laird random effects 0.107055961
+4                  RR vs RD, REML random effects (primary) 0.109141467
+5                        RR vs RD, REML with Hartung-Knapp 0.133472367
+6                            RR vs OR, REML random effects 0.026068822
+7                   RR of events vs RR of non-events, REML 0.128606187
+8  RR: REML random effects vs Mantel-Haenszel fixed effect 0.118905647
+9  RD: REML random effects vs Mantel-Haenszel fixed effect 0.171011470
+10                           RR: REML vs DerSimonian-Laird 0.023983316
+11                  RR: REML without vs with Hartung-Knapp 0.122349670
+            lo          hi num    n
+1  0.002451796 0.007936601  14 2851
+2  0.086717708 0.121481306 300 2877
+3  0.091097193 0.122177189 308 2877
+4  0.091345648 0.126506190 314 2877
+5  0.113001745 0.154475658 384 2877
+6  0.018897452 0.034234853  75 2877
+7  0.111152021 0.145538705 370 2877
+8  0.100725726 0.137986083 339 2851
+9  0.146924156 0.196299815 492 2877
+10 0.015441849 0.033942603  69 2877
+11 0.108399623 0.138117756 352 2877
+                         method        est         lo         hi num    n
+1  Mantel-Haenszel fixed effect 0.00000000 0.00000000 0.00000000   0 2851
+2 inverse-variance fixed effect 0.09767119 0.08397224 0.11232849 281 2877
+3             DerSimonian-Laird 0.06847410 0.05650714 0.08047317 197 2877
+4           REML random effects 0.06604101 0.05425419 0.07694994 190 2877
+$n_direction_discordant
+[1] 190
+
+$n_direction_discordant_neither_significant
+[1] 190
+
+$n_direction_discordant_any_significant
+[1] 0
+
+$n_mh_missing_RR
+[1] 26
+
+$n_mh_missing_RD
+[1] 0
+
+$observed_minus_simulated
+$observed_minus_simulated$RRconst
+$observed_minus_simulated$RRconst$est
+[1] -0.01513101
+
+$observed_minus_simulated$RRconst$lo
+[1] -0.03156245
+
+$observed_minus_simulated$RRconst$hi
+[1] 0.002754067
+
+$observed_minus_simulated$RRconst$num
+[1] -20.98672
+
+$observed_minus_simulated$RRconst$n
+[1] 1387
+
+
+$observed_minus_simulated$RDconst
+$observed_minus_simulated$RDconst$est
+[1] -0.01609018
+
+$observed_minus_simulated$RDconst$lo
+[1] -0.03207681
+
+$observed_minus_simulated$RDconst$hi
+[1] 0.001262689
+
+$observed_minus_simulated$RDconst$num
+[1] -24.0709
+
+$observed_minus_simulated$RDconst$n
+[1] 1496
+
+
+$observed_minus_simulated$null
+$observed_minus_simulated$null$est
+[1] 0.07443539
+
+$observed_minus_simulated$null$lo
+[1] 0.05577308
+
+$observed_minus_simulated$null$hi
+[1] 0.09331077
+
+$observed_minus_simulated$null$num
+[1] 103.093
+
+$observed_minus_simulated$null$n
+[1] 1385
+
+
+
+$sim_analyses
+[1] 1500
+
+$sim_replicates_min
+[1] 1
+
+$sim_replicates_median
+[1] 100
+
+$sim_rows_per_scenario
+$sim_rows_per_scenario$null
+[1] 1385
+
+$sim_rows_per_scenario$RDconst
+[1] 1496
+
+$sim_rows_per_scenario$RRconst
+[1] 1387
+
+

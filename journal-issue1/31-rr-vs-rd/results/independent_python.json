@@ -1,0 +1,43 @@
+{
+  "n_binary_input": 11903,
+  "n_eligible_python": 2877,
+  "n_eligible_metafor": 2877,
+  "n_in_both": 2877,
+  "n_k_mismatch": 0,
+  "stored_rr_rows_checked": 19650,
+  "stored_rr_rows_reproduced": 19650,
+  "re_RR_max_abs_diff_est": 1.547321770711818e-08,
+  "re_RR_n_diff_gt_1e5": 0,
+  "re_RR_verdict_mismatch": 0,
+  "mh_RR_n_compared": 2851,
+  "mh_RR_max_abs_diff_est": 5.329070518200751e-15,
+  "mh_RR_verdict_mismatch": 0,
+  "re_RD_max_abs_diff_est": 2.3064824807017548e-09,
+  "re_RD_n_diff_gt_1e5": 0,
+  "re_RD_verdict_mismatch": 0,
+  "mh_RD_n_compared": 2877,
+  "mh_RD_max_abs_diff_est": 5.828670879282072e-16,
+  "mh_RD_verdict_mismatch": 0,
+  "re_python": {
+    "sigx": 0.10914146680570039,
+    "dir": 0.06604101494612444
+  },
+  "re_metafor": {
+    "sigx": 0.10914146680570039,
+    "dir": 0.06604101494612444
+  },
+  "fe_python": {
+    "sigx": 0.10427528675703858,
+    "dir": 0.09767118526242614
+  },
+  "mh_python": {
+    "sigx": 0.005561348627042058,
+    "dir": 0.0,
+    "n": 2877
+  },
+  "mhraw_python": {
+    "sigx": 0.004910557699052964,
+    "dir": 0.0,
+    "n": 2851
+  }
+}

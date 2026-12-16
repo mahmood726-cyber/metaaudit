@@ -1,0 +1,38 @@
+{
+  "n_direction_discordant": 190,
+  "n_direction_discordant_neither_significant": 190,
+  "n_direction_discordant_any_significant": 0,
+  "n_mh_missing_RR": 26,
+  "n_mh_missing_RD": 0,
+  "observed_minus_simulated": {
+    "RRconst": {
+      "est": -0.015131,
+      "lo": -0.031562,
+      "hi": 0.002754,
+      "num": -20.986715,
+      "n": 1387
+    },
+    "RDconst": {
+      "est": -0.01609,
+      "lo": -0.032077,
+      "hi": 0.001263,
+      "num": -24.070902,
+      "n": 1496
+    },
+    "null": {
+      "est": 0.074435,
+      "lo": 0.055773,
+      "hi": 0.093311,
+      "num": 103.093022,
+      "n": 1385
+    }
+  },
+  "sim_analyses": 1500,
+  "sim_replicates_min": 1,
+  "sim_replicates_median": 100,
+  "sim_rows_per_scenario": {
+    "null": 1385,
+    "RDconst": 1496,
+    "RRconst": 1387
+  }
+}

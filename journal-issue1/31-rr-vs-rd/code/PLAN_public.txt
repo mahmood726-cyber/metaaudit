@@ -1,0 +1,102 @@
+(Public copy of the plan file. Wording was edited for publication: a local folder path, internal project names and file paths, an internal shortlist name and two notes
+referring to the owner's private working records were replaced; no plan item was changed. The unedited file is held by the owner.
+code/NOVELTY.md, cited below, is a working note and is not part of this package.)
+PLAN for the study (RR vs RD discordance in Cochrane binary meta-analyses)
+Written 2026-12-09 17:16 (file modified time 17:16:19 GMT, local clock of this PC).
+Written BEFORE any analysis. What was looked at before this plan: column names and 4 rows of one .rda file
+(CD000028_pub4_data), the header of inputs/true_analyses_fault_flags.csv (11,903 binary
+analyses per an earlier internal list, not re-counted by me), the abstracts and one letter of the prior work in code/NOVELTY.md.
+NO RR/RD pooled result, discordance rate, or even eligibility count had been computed. Plan not registered outside this
+folder; the time stamp is the file's own. Same agent writes plan, code and paper; no independent protocol review.
+
+QUESTION (after novelty check, see NOVELTY.md)
+How often does choosing RR rather than RD change the conclusion of a Cochrane binary meta-analysis, how much of that
+would sampling error alone produce, and how does it depend on the spread of control-group risk? Heterogeneity by measure
+and baseline-risk dependence per se are already answered (Zhao 2022; Xiao 2022; Murad 2024); here they are replication/context.
+
+DATA
+ D1. Corpus: 595 .rda in <corpus folder>, read only. Unit: analysis = (review file, Analysis.group, Analysis.number)
+     (corrected loader). Binary analyses = fixed_type "binary" in
+     inputs/true_analyses_fault_flags.csv (expected 11,903).
+ D2. Study data: Experimental.cases/N, Control.cases/N from the rows. Exclusions per study: missing or N<=0, cases<0 or cases>N.
+     Experimental arm = "Experimental" column as stored; event = the review's event coding (benefit/harm is NOT known; stated limitation).
+ D3. Single-estimate rule (primary): at most one distinct Subgroup.number and no duplicated Study label among used rows.
+     Sensitivity S-all: all rows regardless of subgroups.
+ D4. Eligibility: k >= 3 usable studies after D2 and after the common-set rule below, and at least one study with events in
+     at least one arm (else nothing to estimate).
+ D5. Common study set: RR and RD are always computed on the SAME studies. Primary set P1: drop studies with no events in both
+     arms or all participants having the event in both arms (double-zero / double-total: no information on RR). Sensitivity
+     S-dz: RD uses those studies too (RR cannot), i.e. native handling. Sensitivity S-nocc: no continuity correction at all, set =
+     studies with all four cells > 0, k>=3 still required.
+ D6. Zero cells: continuity correction 0.5 added to all four cells only of studies that have a zero cell (metafor to="only0"),
+     never otherwise. Same correction for RR and RD in the primary analysis.
+ D7. Review versions: all files kept; 4 CD ids occur in two versions (counted; cluster = CD id so duplicates fall in one cluster).
+
+ESTIMATOR
+ E0. Primary pooling: random effects, REML tau2, Wald z 95% CI (metafor 5.0.1 rma). RR and OR pooled on log scale and back-transformed;
+     RD on natural scale. Sensitivity: HKSJ (knha=TRUE, raw, NO floor; for parity with metafor), DL tau2, Mantel-Haenszel fixed
+     effect (rma.mh; RR, RD; default RevMan convention for RR), Peto not used for RR/RD.
+ E1. Own checks: (i) metafor on every analysis (the analysis code is metafor); (ii) an independent hand-coded REML in plain R
+     (Fisher scoring) on a random 300 analyses, compare mu and tau2, tolerance 1e-6 relative; (iii) per-study RR recomputed from counts
+     compared with the stored Mean when the review's measure is RR (Cochrane stores one measure; agreement rate reported).
+
+ESTIMANDS (all per analysis; pooled estimates from E0)
+ Q1 Direction: sign(logRR_pooled) != sign(RD_pooled). Primary outcome 1.
+ Q2 Significance: CI(RR) excludes 1  XOR  CI(RD) excludes 0. Reported as proportion of analyses, and split into (a) RR significant only,
+     (b) RD significant only, and as proportion among analyses significant on at least one scale. Primary outcome 2.
+ Q3 Opposite significant conclusions: both significant, opposite signs. (Expected ~0; reported.)
+ Q4 Threshold importance (point estimate): relative class = RR outside [0.80, 1.25] ("appreciable", GRADE convention for 20%/25%);
+     absolute class = |RD| >= 0.02 (primary; NNT <= 50), with 0.01 and 0.05 as stated alternatives (none selected after seeing data).
+     Proportion where the classes disagree. Primary outcome 3 (primary threshold fixed now: 0.80/1.25 and 0.02).
+ Q5 Baseline-risk spread: s = SD of study control-group proportions, weighted by study size? PRIMARY definition: unweighted SD of the
+     study control risks among used studies (a threshold fixed in advance: s > 0.1). Categories s<=0.05, 0.05-0.10, >0.10. Also mean control risk
+     (<=0.05, 0.05-0.20, >0.20). Outcome rates Q1-Q4 by category. Pre-stated expectation: discordance rises with s and with
+     heterogeneity; I do not state a magnitude.
+ Q6 Heterogeneity replication: I2(RD) - I2(RR) (REML-based I2 from metafor), proportion RD>RR by more than 5 points; tau2=0 share. Labelled
+     replication of Zhao 2022 on the corrected corpus.
+ Q7 Decision-relevant: among analyses significant on RR, the share where the RD CI includes 0, and the median |z_RD|/|z_RR| ratio.
+
+CLUSTERING / ONE-ANALYSIS-PER-REVIEW
+ C1. Headline numbers: all eligible primary analyses, with 95% intervals from a cluster bootstrap by CD id (2000 resamples, seed 20261209;
+     percentile). Unclustered Wilson intervals are NOT the stated uncertainty.
+ C2. One-analysis-per-review rule (pre-specified, reported with equal prominence): (a) first eligible analysis per CD id (lowest group, then number),
+     (b) one analysis per CD id drawn at random (seed 20261209), repeated 200 times, mean and range of the proportions.
+ C3. Review-level mean of within-review proportions (macro mean).
+ Headline claim must hold in C1, C2a, C2b and C3 (qualitatively: same ordering and within the intervals) or the paper says it is unstable.
+
+SIMULATION BENCHMARK (predetermined-by-construction check)
+ S1. Random subsample of 1,500 primary analyses (seed 20261209, stratified none). For each, keep the observed study sizes n1_i, n2_i and
+     control risks p2_i. Scenario RR-const: the true effect is a constant RR equal to the analysis's pooled RE RR (tau2 = 0 on log scale), treated
+     risks p1_i = min(0.99, RR*p2_i), binomial outcomes (study count 2 per arm drawn). Scenario RD-const: constant RD equal to pooled RD (p1_i
+     clipped to [0.001,0.999]). Scenario null: RR=1, RD=0 (both zero). 100 replicate datasets per analysis and scenario, same pipeline as E0.
+ S2. Report the discordance rates Q1, Q2, Q4 under each scenario next to observed. Reading: if observed Q2 is no larger than under RR-const, the
+     scale choice per se (not real effect-modification) accounts for it; observed excess over both constant scenarios = evidence of baseline-risk
+     /heterogeneity driven divergence. This is a model-based benchmark, with its own assumptions (shown), not a causal estimate.
+ S3. Max 2 worker processes.
+
+NEGATIVE CONTROLS / CHECKS
+ N1. RR vs OR significance discordance (both ratio scale): expected to be much lower than RR vs RD; if not, the premise is wrong.
+ N2. RR on the opposite event coding (RR of non-events, via counts) vs RD: the RD flips sign but keeps |z|; coding sensitivity of Q2.
+     (Reported as a sensitivity: the choice of the event, which Cochrane reviews make, also moves the RR conclusion; cf. Tsujimoto 2026.)
+ N3. Analyses with k>=3 and all control risks < 0.02 (rare): RD ~ 0 so RD "non-significant" and large RR discordance expected; reported as a stratum.
+ N4. Direction (Q1) is almost forced; if it is not near 100% outside sparse data that signals a data fault, which is then investigated, not reported as a finding.
+
+SENSITIVITY ANALYSES (each reported; none replaces E0 primary)
+ (i) HKSJ; (ii) DL; (iii) M-H fixed effect; (iv) S-all (no subgroup rule); (v) S-dz; (vi) S-nocc; (vii) k>=10 only;
+ (viii) thresholds 0.01/0.05 for RD and 0.9/1.11 for RR; (ix) significance at alpha 0.01; (x) latest version per CD only.
+
+WHAT WOULD COUNT AS A NULL / SMALL FINDING
+ Primary outcome 2 under 5% with an interval whose upper end is below 10%, AND observed rate not above the RR-const simulation rate: then "the choice rarely
+ changes significance" and the paper says so (consistent with Engels 2000). If primary 2 lies between 5% and 15% it is "modest". Above 15% "sizeable".
+ Cut-offs are mine, set before seeing data, and are not standards. Q3 (opposite sig.) and Q1 are reported whichever way. No result is dropped.
+
+HUMAN ELEMENT (bounded; not awaited)
+ H1. Fixed sample of 40 analyses (seed 20261209): 20 drawn at random among discordant (Q2) and 20 at random among concordant,
+     from the primary set with k between 3 and 15 (so a person can check). Sheet: review DOI/URL, analysis name, the used studies with counts,
+     our pooled RR/RD with CIs. The person opens the original Cochrane review (via review_doi), finds that analysis, and checks (a) study counts agree
+     with the review's forest plot, (b) the review's pooled estimate (its own measure and model, usually M-H) agrees with ours in direction and roughly in value,
+     (c) the event definition (benefit or harm). Estimated 4-5 min each = about 3.3 h. Fixed; no extension. NOT awaited: marked [HUMAN CHECK PENDING].
+ H2. The paper must not say any number was human-verified until the sheet is returned.
+
+OUTPUTS: results/*.csv|json, figures/ (>=300 dpi), manuscript.md/.docx, CHECKS.md, CHECKLIST.md.
+Deviations from this plan go to the manuscript and CHECKS.md with reasons.
