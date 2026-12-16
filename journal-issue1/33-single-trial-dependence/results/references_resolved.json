@@ -1,0 +1,269 @@
+{
+ "28701372": {
+  "source": "PubMed",
+  "pmid": "28701372",
+  "doi": "10.1136/ebmed-2017-110713",
+  "title": "Guidelines for reporting meta-epidemiological methodology research.",
+  "authors": [
+   "Murad MH",
+   "Wang Z"
+  ],
+  "journal": "Evid Based Med",
+  "year": "2017",
+  "volume": "22",
+  "issue": "4",
+  "pages": "139-142"
+ },
+ "30940600": {
+  "source": "PubMed",
+  "pmid": "30940600",
+  "doi": "10.1016/j.jclinepi.2019.03.012",
+  "title": "The statistical significance of meta-analyses is frequently fragile: definition of a fragility index for meta-analyses.",
+  "authors": [
+   "Atal I",
+   "Porcher R",
+   "Boutron I",
+   "Ravaud P"
+  ],
+  "journal": "J Clin Epidemiol",
+  "year": "2019",
+  "volume": "111",
+  "issue": null,
+  "pages": "32-40"
+ },
+ "24508144": {
+  "source": "PubMed",
+  "pmid": "24508144",
+  "doi": "10.1016/j.jclinepi.2013.10.019",
+  "title": "The statistical significance of randomized controlled trial results is frequently fragile: a case for a Fragility Index.",
+  "authors": [
+   "Walsh M",
+   "Srinathan SK",
+   "McAuley DF",
+   "Mrkobrada M",
+   "Levine O",
+   "Ribic C",
+   "Molnar AO",
+   "Dattani ND",
+   "Burke A",
+   "Guyatt G",
+   "Thabane L",
+   "Walter SD",
+   "Pogue J",
+   "Devereaux PJ"
+  ],
+  "journal": "J Clin Epidemiol",
+  "year": "2014",
+  "volume": "67",
+  "issue": "6",
+  "pages": "622-8"
+ },
+ "40999337": {
+  "source": "PubMed",
+  "pmid": "40999337",
+  "doi": "10.1186/s12874-025-02648-5",
+  "title": "Evaluating the properties of the fragility index of meta-analyses.",
+  "authors": [
+   "Xing A",
+   "Xing X",
+   "Murad MH",
+   "Lin L"
+  ],
+  "journal": "BMC Med Res Methodol",
+  "year": "2025",
+  "volume": "25",
+  "issue": "1",
+  "pages": "212"
+ },
+ "42025973": {
+  "source": "PubMed",
+  "pmid": "42025973",
+  "doi": "10.1016/j.jclinepi.2026.112285",
+  "title": "Reverse fragility index shows high fragility in Cochrane meta-analyses with P values between 0.05 and 0.20: a meta-epidemiological study.",
+  "authors": [
+   "Sharifan A",
+   "Harrod C",
+   "Dobrescu A",
+   "Gartlehner G"
+  ],
+  "journal": "J Clin Epidemiol",
+  "year": "2026",
+  "volume": "195",
+  "issue": null,
+  "pages": "112285"
+ },
+ "20298582": {
+  "source": "PubMed",
+  "pmid": "20298582",
+  "doi": "10.1186/1471-2288-10-23",
+  "title": "Can we rely on the best trial? A comparison of individual trials and systematic reviews.",
+  "authors": [
+   "Glasziou PP",
+   "Shepperd S",
+   "Brassey J"
+  ],
+  "journal": "BMC Med Res Methodol",
+  "year": "2010",
+  "volume": "10",
+  "issue": null,
+  "pages": "23"
+ },
+ "8861993": {
+  "source": "PubMed",
+  "pmid": "8861993",
+  "doi": null,
+  "title": "Large trials vs meta-analysis of smaller trials: how do their results compare?",
+  "authors": [
+   "Cappelleri JC",
+   "Ioannidis JP",
+   "Schmid CH",
+   "de Ferranti SD",
+   "Aubert M",
+   "Chalmers TC",
+   "Lau J"
+  ],
+  "journal": "JAMA",
+  "year": "1996",
+  "volume": "276",
+  "issue": "16",
+  "pages": "1332-8"
+ },
+ "26061377": {
+  "source": "PubMed",
+  "pmid": "26061377",
+  "doi": "10.1002/jrsm.11",
+  "title": "Outlier and influence diagnostics for meta-analysis.",
+  "authors": [
+   "Viechtbauer W",
+   "Cheung MW"
+  ],
+  "journal": "Res Synth Methods",
+  "year": "2010",
+  "volume": "1",
+  "issue": "2",
+  "pages": "112-25"
+ },
+ "38318993": {
+  "source": "PubMed",
+  "pmid": "38318993",
+  "doi": "10.1002/sim.10008",
+  "title": "Sensitivity analysis with iterative outlier detection for systematic reviews and meta-analyses.",
+  "authors": [
+   "Meng Z",
+   "Wang J",
+   "Lin L",
+   "Wu C"
+  ],
+  "journal": "Stat Med",
+  "year": "2024",
+  "volume": "43",
+  "issue": "8",
+  "pages": "1549-1563"
+ },
+ "24548571": {
+  "source": "PubMed",
+  "pmid": "24548571",
+  "doi": "10.1186/1471-2288-14-25",
+  "title": "The Hartung-Knapp-Sidik-Jonkman method for random effects meta-analysis is straightforward and considerably outperforms the standard DerSimonian-Laird method.",
+  "authors": [
+   "IntHout J",
+   "Ioannidis JP",
+   "Borm GF"
+  ],
+  "journal": "BMC Med Res Methodol",
+  "year": "2014",
+  "volume": "14",
+  "issue": null,
+  "pages": "25"
+ },
+ "26573817": {
+  "source": "PubMed",
+  "pmid": "26573817",
+  "doi": "10.1186/s12874-015-0091-1",
+  "title": "Hartung-Knapp-Sidik-Jonkman approach and its modification for random-effects meta-analysis with few studies.",
+  "authors": [
+   "Röver C",
+   "Knapp G",
+   "Friede T"
+  ],
+  "journal": "BMC Med Res Methodol",
+  "year": "2015",
+  "volume": "15",
+  "issue": null,
+  "pages": "99"
+ },
+ "25433443": {
+  "source": "PubMed",
+  "pmid": "25433443",
+  "doi": "10.1016/j.jclinepi.2014.09.004",
+  "title": "Application of credibility ceilings probes the robustness of meta-analyses of biomarkers and cancer risk.",
+  "authors": [
+   "Papatheodorou SI",
+   "Tsilidis KK",
+   "Evangelou E",
+   "Ioannidis JP"
+  ],
+  "journal": "J Clin Epidemiol",
+  "year": "2015",
+  "volume": "68",
+  "issue": "2",
+  "pages": "163-74"
+ },
+ "18424475": {
+  "source": "PubMed",
+  "pmid": "18424475",
+  "doi": "10.1093/ije/dyn065",
+  "title": "Sensitivity of between-study heterogeneity in meta-analysis: proposed metrics and empirical evaluation.",
+  "authors": [
+   "Patsopoulos NA",
+   "Evangelou E",
+   "Ioannidis JP"
+  ],
+  "journal": "Int J Epidemiol",
+  "year": "2008",
+  "volume": "37",
+  "issue": "5",
+  "pages": "1148-57"
+ },
+ "10.1080/19466315.2022.2050291": {
+  "source": "Crossref",
+  "doi": "10.1080/19466315.2022.2050291",
+  "title": "Quantifying Replicability and Consistency in Systematic Reviews",
+  "authors": [
+   "Jaljuli I",
+   "Benjamini Y",
+   "Shenhav L",
+   "Panagiotou OA",
+   "Heller R"
+  ],
+  "journal": "Statistics in Biopharmaceutical Research",
+  "year": "2022",
+  "volume": "15",
+  "issue": "2",
+  "pages": "372-385"
+ },
+ "10.18637/jss.v036.i03": {
+  "source": "Crossref",
+  "doi": "10.18637/jss.v036.i03",
+  "title": "Conducting Meta-Analyses in R with the metafor Package",
+  "authors": [
+   "Viechtbauer W"
+  ],
+  "journal": "Journal of Statistical Software",
+  "year": "2010",
+  "volume": "36",
+  "issue": "3",
+  "pages": null
+ },
+ "1502.00088": {
+  "source": "arXiv",
+  "arxiv": "1502.00088",
+  "title": "Quantifying replicability in systematic reviews: the r-value",
+  "authors": [
+   "Liat Shenhav",
+   "Ruth Heller",
+   "Yoav Benjamini"
+  ],
+  "year": "2015"
+ }
+}

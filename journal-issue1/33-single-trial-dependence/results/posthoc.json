@@ -1,0 +1,53 @@
+{
+ "fixed_by_benchmark": {
+  "n": 2187,
+  "probability_0": 1095,
+  "probability_1": 274,
+  "fixed": 1369,
+  "fixed_pct": 62.59716506630086,
+  "fixed_and_observed_matches": 1369,
+  "not_fixed": 818,
+  "not_fixed_observed_pct": 62.10268948655256,
+  "not_fixed_expected_pct": 62.41760391198044
+ },
+ "interval_switch": {
+  "dependent": 782,
+  "dependent_only_through_switch": 80,
+  "dependent_only_through_switch_pct": 10.230179028132993,
+  "held_fixed": {
+   "n": 2187,
+   "dependent": 759,
+   "pct": 34.705075445816185,
+   "ci": [
+    30.70272575794995,
+    38.83110394238343
+   ]
+  },
+  "held_fixed_3_or_4_studies": {
+   "n": 484,
+   "dependent": 296,
+   "pct": 61.15702479338842,
+   "ci": [
+    55.38319672131148,
+    66.66856492027333
+   ]
+  },
+  "dependent_to_not": 47,
+  "not_to_dependent": 24,
+  "three_studies_tau2_positive": {
+   "n": 24,
+   "dependent": 0,
+   "dependent_held_fixed": 24
+  }
+ },
+ "first_eligible_per_review": {
+  "n": 167,
+  "dependent": 62,
+  "pct": 37.12574850299401,
+  "ci": [
+   29.65453384418901,
+   44.305577531645554
+  ],
+  "reviews": 470
+ }
+}

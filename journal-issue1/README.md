@@ -15,9 +15,9 @@ Nothing here is peer reviewed or accepted. All drafting and review so far was by
 - **Open:** 40-analysis human check; spot-check Mantel-Haenszel random effects in RevMan; owner facts; Cochrane permission in writing before submission.
 
 ## 33-single-trial-dependence
-- **Status:** REVISED 16 Dec; AI review: minor revision; text held by the owner
-- **Done:** How often a significant Cochrane meta-analysis loses significance when one study is removed. Analysis done; do not start this study again. The manuscript is not published here.
-- **Open:** Owner decision on data-source wording and Cochrane permission; human check; owner facts.
+- **Status:** REVISED 16 Dec; AI review: minor revision, no blocking items
+- **Done:** How often a significant Cochrane meta-analysis loses significance when one study is removed. States how the data were downloaded.
+- **Open:** Written Cochrane permission before submission; human check; owner facts.
 
 ## All Issue 1 papers, in their project repos
 
@@ -38,9 +38,9 @@ State on 16 December 2026. "AI review" means AI agents, not peer review. Target:
 | 15-hksj-floor | [hksj-q-floor-atlas](https://github.com/mahmood726-cyber/hksj-q-floor-atlas/tree/master/journal-issue1) | REVISED 12 Dec; AI review: minor revision in all three roles, no blocking items |
 | 21-loader-fault | [metaaudit](https://github.com/mahmood726-cyber/metaaudit/tree/master/journal-issue1) | REVISED 12 Dec; AI review: minor revision in all three roles, no blocking items |
 | 31-rr-vs-rd | [metaaudit](https://github.com/mahmood726-cyber/metaaudit/tree/master/journal-issue1) | REVISED 16 Dec; AI review: minor / minor / accept |
-| 33-single-trial-dependence | [metaaudit](https://github.com/mahmood726-cyber/metaaudit/tree/master/journal-issue1) | REVISED 16 Dec; AI review: minor revision; text held by the owner |
+| 33-single-trial-dependence | [metaaudit](https://github.com/mahmood726-cyber/metaaudit/tree/master/journal-issue1) | REVISED 16 Dec; AI review: minor revision, no blocking items |
 | 22-spec-collapse | [spec-collapse-atlas](https://github.com/mahmood726-cyber/spec-collapse-atlas/tree/main/journal-issue1) | REVISED 12 Dec; AI review: minor revision, no blocking items |
-| 23-registry-ipd | [registry-ipd](https://github.com/mahmood726-cyber/registry-ipd/tree/master/journal-issue1) | IN REVISION 16 Dec, not passed |
+| 23-registry-ipd | [registry-ipd](https://github.com/mahmood726-cyber/registry-ipd/tree/master/journal-issue1) | REVISED 16 Dec; AI review: minor revision, two blocking sentences then fixed |
 | 24-prediction-gap | [conformal-ma](https://github.com/mahmood726-cyber/conformal-ma/tree/master/journal-issue1) | REVISED 12 Dec; AI review: minor revision, integrity accept |
 | 25-topo-transport | [topo-transport-ma](https://github.com/mahmood726-cyber/topo-transport-ma/tree/master/journal-issue1) | DRAFT; claim does not survive; reserve only |
 | 26-ai-app-audit | [rapidmeta-finerenone](https://github.com/mahmood726-cyber/rapidmeta-finerenone/tree/main/journal-issue1) | REVISED 16 Dec; AI review: minor revision, no blocking items |

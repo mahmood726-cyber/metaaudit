@@ -115,7 +115,7 @@ This project has journal paper work in [journal-issue1/](journal-issue1/README.m
 
 - `21-loader-fault`: REVISED 12 Dec; AI review: minor revision in all three roles, no blocking items
 - `31-rr-vs-rd`: REVISED 16 Dec; AI review: minor / minor / accept
-- `33-single-trial-dependence`: REVISED 16 Dec; AI review: minor revision; text held by the owner
+- `33-single-trial-dependence`: REVISED 16 Dec; AI review: minor revision, no blocking items
 
 Portfolio target: 40 papers at PMC flagship quality.
 <!-- journal-issue1:end -->

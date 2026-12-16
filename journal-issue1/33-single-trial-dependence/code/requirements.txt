@@ -1,0 +1,10 @@
+# Versions on the machine where the saved results were reproduced (16 December 2026), Python 3.13.13.
+# Validation also uses R 4.6.0 with metafor 5.0.1 and jsonlite.
+numpy==2.4.6
+scipy==1.17.1
+pandas==2.3.3
+numba==0.65.1
+pyreadr==0.5.6
+matplotlib==3.10.9
+python-docx==1.2.0
+lxml

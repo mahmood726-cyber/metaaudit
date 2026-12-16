@@ -1,0 +1,30 @@
+{
+ "review_files": 595,
+ "distinct_reviews": 591,
+ "analyses_total": 21288,
+ "analysis_list_matches_corrected_table": true,
+ "excluded_rule1_not_latest_version": 188,
+ "excluded_rule4_fewer_than_3_usable_studies": 12036,
+ "excluded_rule5_repeated_study_label": 2647,
+ "eligible_analyses": 6417,
+ "eligible_reviews": 470,
+ "eligible_by_type": {
+  "binary": 3649,
+  "continuous": 2167,
+  "giv": 601
+ },
+ "eligible_by_measure": {
+  "RR": 3268,
+  "OR": 313,
+  "RD": 66,
+  "MD": 1444,
+  "SMD": 723,
+  "GIV": 245,
+  "expGIV": 356,
+  "PetoOR": 2
+ },
+ "eligible_study_results": 54082,
+ "eligible_study_results_matching_stored_estimate": 53794,
+ "eligible_analyses_all_estimates_reproduced": 6361,
+ "largest_k": 131
+}

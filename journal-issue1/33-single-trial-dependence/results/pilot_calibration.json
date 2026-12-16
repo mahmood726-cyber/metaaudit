@@ -1,0 +1,54 @@
+{
+ "seed": 20261212,
+ "synthetic_analyses": 6000,
+ "results": {
+  "handbook": {
+   "n_significant": 1846,
+   "observed": 0.3667,
+   "expected_conditional": 0.3557,
+   "expected_plugin": 0.2987
+  },
+  "wald": {
+   "n_significant": 2106,
+   "observed": 0.3414,
+   "expected_conditional": 0.3359,
+   "expected_plugin": 0.2715
+  },
+  "hksj": {
+   "n_significant": 1814,
+   "observed": 0.403,
+   "expected_conditional": 0.3918,
+   "expected_plugin": 0.3481
+  },
+  "hksj_floor": {
+   "n_significant": 1451,
+   "observed": 0.388,
+   "expected_conditional": 0.3779,
+   "expected_plugin": 0.3278
+  },
+  "dl_wald": {
+   "n_significant": 2088,
+   "observed": 0.3415,
+   "expected_conditional": 0.3366,
+   "expected_plugin": 0.2706
+  },
+  "fixed": {
+   "n_significant": 2652,
+   "observed": 0.4016,
+   "expected_conditional": 0.3919,
+   "expected_plugin": 0.3069
+  },
+  "handbook_p01": {
+   "n_significant": 1298,
+   "observed": 0.3937,
+   "expected_conditional": 0.3896,
+   "expected_plugin": 0.3426
+  },
+  "handbook_p10": {
+   "n_significant": 2240,
+   "observed": 0.3513,
+   "expected_conditional": 0.3342,
+   "expected_plugin": 0.2744
+  }
+ }
+}
