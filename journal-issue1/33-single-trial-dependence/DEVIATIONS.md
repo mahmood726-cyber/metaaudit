@@ -97,3 +97,10 @@ sentences of D3.
 - **Data source:** the paper cites what public commit c9115b3 says and gives the authors' account separately (D8).
 - The paper's review history was removed from Methods; it is recorded here (D5 and D9).
 - Final text edits after the round-2 review (no analysis was rerun): wording only. One reference was added (Patsopoulos 2008).
+
+## D10. Permission, data source and release wording (17 December 2026; no analysis was rerun)
+
+- The project owner states (17 December 2026) that the data were used with Cochrane's permission and that the owner works for Cochrane. The paper now says so; the form, date, reference and scope of the permission are [OWNER TO CONFIRM]. This supersedes D3 and the last two sentences of D8.
+- The paper states that an author maintains the data package and that the public package documentation does not describe the download correctly.
+- The availability statements were rewritten to match what the public copy holds. The status line at the head of the article was removed; the same facts remain in the AI statement and Limitations.
+- The rule for judging the human check was written (`code/HUMAN_CHECK.md`), before any completed sheet existed.

@@ -1,10 +1,8 @@
 # Supplement: How often is statistical significance lost when one study is removed?
 
-No human has checked this work.
-
 ## S1. Protocol and registration
 
-`PROTOCOL.md` (version 1.0) with its SHA-256 and UTC time (2026-12-12T18:11:58Z) in `PROTOCOL.sha256`. The record is local; it was not lodged in a public registry and its time cannot be verified independently. The folder was not under version control, and the engine as first registered is kept only as a hash. The protocol is shipped unedited; it states that the data were used with Cochrane's permission as recorded by the project owner. The authors now state that Cochrane allowed the use; written permission is [OWNER TO CONFIRM] (deviations D3 and D8).
+`PROTOCOL.md` (version 1.0) was recorded with its SHA-256 value, `3cc608a12ed93361173467480b1962de3d8f0f175f9e4adb1a47ed3d25e114b5`, and UTC time (2026-12-12T18:11:58Z). The record is local; it was not lodged in a public registry and its time cannot be verified independently. The folder was not under version control, and the engine as first registered is kept only as a hash. The protocol is shipped unedited; it states that the data were used with Cochrane's permission as recorded by the project owner [OWNER TO CONFIRM: form, date, reference and scope of the permission, including automated download, processing by artificial intelligence tools and publication of derived summaries] (deviations D3, D8 and D10).
 
 ## S2. Flow of analyses
 
@@ -166,7 +164,7 @@ No checklist fits this design exactly. The items below are adapted from meta-epi
 
 ## S12. Human check that remains to be done
 
-`results/human_check_sheet.csv` lists 30 significant analyses with 10 or fewer studies, 15 classed as dependent and 15 as not, in random order and without their classification. A person should open each review's forest plot, leave each study out in turn with the stated model, record the answers, and only then compare them with `results/per_analysis_results.csv`. Published analyses that use Mantel-Haenszel or Peto methods or a fixed-effect model may differ from the model used here.
+A sheet lists 30 significant analyses with 10 or fewer studies, 15 classed as dependent and 15 as not, in random order and without their classification. The sheet and the per-analysis files are not released. A person should open each review's forest plot, leave each study out in turn with the stated model, record the answers, and only then see the study's classification. Published analyses that use Mantel-Haenszel or Peto methods or a fixed-effect model may differ from the model used here. The rule for judging agreement (`code/HUMAN_CHECK.md`) was written on 17 December 2026, before any completed sheet existed.
 
 ## S13. Exact copies and review weighting (post hoc)
 
@@ -186,10 +184,10 @@ A copy is an analysis with the same set of study estimates and variances as an e
 
 ## S14. Deviations
 
-See `DEVIATIONS.md` (D1 to D9).
+See `DEVIATIONS.md` (D1 to D10).
 
 ## S15. Input data and how to re-run
 
-The input is 595 files from the Pairwise70 package (version 2.0.0, public commit c9115b3). The public package documentation and the authors describe how the files were obtained differently (see Methods). `results/data_manifest.csv` gives each file's name, review DOI, size and SHA-256 value. The files are Cochrane content and are not distributed with this article.
+The input is 595 files from the Pairwise70 package (version 2.0.0, public commit c9115b3). The package's public documentation does not describe the download correctly (see Methods). `results/data_manifest.csv` gives each file's name, review DOI, size and SHA-256 value. The files are Cochrane content and are not distributed with this article.
 
-With the data folder in the environment variable `PAIRWISE70_DIR` and a scratch folder `<s>` outside the paper folder, from the paper folder: `python code/00_pilot_calibration.py`; `python code/01_prepare.py <s>`; `python code/02_run.py <s> main`, then the same with `repeated`, `neg1` to `neg5` and `pos`; `python code/03_validate.py <s> <path to Rscript>`; `python code/04_analyze.py`; `python code/05_figures.py`; `python code/06_human_sample.py <s>`; `python code/07_resolve_refs.py`; `python code/09_manifest.py <s>`; `python code/10_posthoc.py <s>`; `python code/11_planted_shifts.py <s>`; `python code/12_duplicates_weighting.py <s>`; `python code/08_build_docx.py`; `python code/13_build_jats.py`; `python code/verify_numbers.py`. The data loader (`code/loader_fixed.py`) and the analysis table (`results/true_analyses_fault_flags.csv`) are inside the folder. Software versions are listed in `code/requirements.txt`, and `README.md` gives the order of the scripts.
+With the data folder in the environment variable `PAIRWISE70_DIR` and a scratch folder `<s>` outside the paper folder, from the paper folder: `python code/00_pilot_calibration.py`; `python code/01_prepare.py <s>`; `python code/02_run.py <s> main`, then the same with `repeated`, `neg1` to `neg5` and `pos`; `python code/03_validate.py <s> <path to Rscript>`; `python code/04_analyze.py`; `python code/05_figures.py`; `python code/06_human_sample.py <s>`; `python code/07_resolve_refs.py`; `python code/09_manifest.py <s>`; `python code/10_posthoc.py <s>`; `python code/11_planted_shifts.py <s>`; `python code/12_duplicates_weighting.py <s>`; `python code/08_build_docx.py`; `python code/13_build_jats.py`; `python code/verify_numbers.py`. The data loader (`code/loader_fixed.py`) is released. The analysis table it is checked against and the per-analysis files are not (see Data availability), so the public copy lacks files that these commands read. Software versions are listed in `code/requirements.txt`, and `README.md` gives the order of the scripts.

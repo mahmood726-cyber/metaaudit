@@ -13,8 +13,8 @@ Risk ratio or risk difference? A meta-epidemiological study of how often statist
 | Simulation benchmark | 1,500 analyses, 100 replicates, pooled estimate as truth | Run as planned (Table S4a). Post hoc: all 2,877 analyses, 40 replicates, smoothed control risks, effects also multiplied by 0.8, 0.7 and 0.6 (Table S4b). The planned run could not give an event to a study with no control events under a common RR. |
 | Negative control: RR of non-events against RD | Planned | Reported as planned (Table S5). |
 | Heterogeneity by measure; RD against RR z statistics | Planned | Reported as planned, in the article. |
-| Human check of 40 analyses | Planned, not awaited | Not done. |
-| Added after results (post hoc) | - | Inverse-variance fixed-effect pooling; comparisons between analytic choices other than the two planned negative controls (Table S5); paired observed minus simulated difference; signal-matched simulation; direction disagreement by significance; margin from the significance limit; after review of a draft, Mantel-Haenszel random effects, rarer against commoner outcome, difference in I-squared, and the lowest-spread difference (Table S8). |
+| Human check of 40 analyses | Planned, not awaited | Not done. The rule for judging agreement was written on 17 December 2026, before any completed sheet was returned (code/HUMAN_CHECK.md). |
+| Added after results (post hoc) | - | Inverse-variance fixed-effect pooling; comparisons between analytic choices other than the two planned negative controls (Table S5); paired observed minus simulated difference; signal-matched simulation; direction disagreement by significance; margin from the significance limit; after review of a draft, Mantel-Haenszel random effects, rarer against commoner outcome, difference in I-squared, and the lowest-spread difference (Table S8); after a further review, one copy of each set of exact copies (Table S9). |
 | Expectation not met | Disagreement would rise with spread of control risk and with heterogeneity | It did not (Table S3). |
 | Expectation not met | Direction agreement near 100% outside sparse data; otherwise investigate a data fault | Direction differed in 4.2% of analyses with no zero cell. Investigated: the second program reproduces it, and it is absent under Mantel-Haenszel fixed-effect pooling, so it comes from inverse-variance weighting. |
 | Expectation not met | Large disagreement when all control risks are below 0.02 | 8.7% in that group. |
@@ -151,11 +151,11 @@ With a 0.5 correction also applied inside the Mantel-Haenszel fixed-effect poole
 | Methods | Summary measures | Methods, Pooling and Outcomes |
 | Methods | Synthesis, simulation, additional analyses | Methods, Pooling, Simulation benchmark, Post hoc analyses |
 | Results | Study selection with flow diagram and agreement | Figure 1; no human agreement statistic (program comparison in Table S6) |
-| Results | Study characteristics with citations | Partly: summary in Results; review identifiers in results/primary_set.csv, not cited one by one |
+| Results | Study characteristics with citations | Partly: summary in Results; reviews not listed or cited one by one (per-analysis files are not released) |
 | Results | Risk of bias within studies | Not assessed |
-| Results | Results of individual studies | Per-analysis results in results/; study counts not redistributed |
+| Results | Results of individual studies | Not reported one by one; per-analysis files and study counts are not released |
 | Results | Synthesis with precision | Results; Tables 1 and 2; fit of the simulation in Table S4b |
-| Results | Additional analyses | Tables S2, S3, S5 and S8 |
+| Results | Additional analyses | Tables S2, S3, S5, S8 and S9 |
 | Discussion | Summary of evidence and certainty | Main findings; Relation to earlier work; Limitations |
 | Discussion | Limitations | Limitations |
 | Discussion | Conclusions and implications | Implications; Conclusions |
@@ -182,9 +182,37 @@ Reference: Murad MH, Wang Z. Guidelines for reporting meta-epidemiological metho
 | Mantel-Haenszel random effects | 2851 | 12.0 (10.0 to 13.8) |
 | Mantel-Haenszel random effects, zero cells also corrected in the Mantel-Haenszel estimate | 2877 | 12.0 (10.0 to 13.7) |
 
+## Table S9. All analyses against one copy of each set of exact copies (post hoc; 95% intervals)
+
+| Quantity | All analyses | One copy of each |
+|---|---|---|
+| Analyses | 2,877 | 2,378 |
+| Reviews | 342 | 342 |
+| Opposite direction, % | 6.6 (5.4 to 7.7) | 6.6 (5.4 to 7.6) |
+| One significant, one not, % | 10.9 (9.1 to 12.5) | 9.9 (8.7 to 11.2) |
+| Importance verdicts differ, % | 31.3 (28.2 to 34.4) | 32.2 (29.6 to 34.9) |
+| Share of those significant on either that are significant on one only, % | 27.0 | 25.5 |
+| One significant, one not, Mantel-Haenszel fixed effect, % | 0.5 (0.3 to 0.8) | 0.6 (0.3 to 0.9) |
+| One significant, one not, Mantel-Haenszel random effects, % | 12.0 (10.1 to 13.8) | 10.9 (9.4 to 12.5) |
+| One significant, one not, Inverse-variance fixed effect, % | 10.4 (8.7 to 12.0) | 9.5 (8.3 to 10.9) |
+| One significant, one not, DerSimonian-Laird, % | 10.7 (9.1 to 12.3) | 9.8 (8.5 to 11.0) |
+| One significant, one not, REML with Hartung-Knapp, % | 13.3 (11.2 to 15.4) | 12.7 (11.2 to 14.3) |
+| Simulated, No effect: one significant, one not, % | 3.5 (3.3 to 3.7) | 3.4 (3.2 to 3.6) |
+| Observed minus simulated, No effect, points | 7.4 (5.7 to 9.0) | 6.5 (5.3 to 7.7) |
+| Simulated, One common RR: one significant, one not, % | 13.1 (11.6 to 14.5) | 12.4 (11.4 to 13.4) |
+| Observed minus simulated, One common RR, points | -2.2 (-3.5 to -0.6) | -2.5 (-3.6 to -1.4) |
+| Simulated, One common RD: one significant, one not, % | 12.4 (11.2 to 13.5) | 11.9 (11.0 to 12.8) |
+| Observed minus simulated, One common RD, points | -1.5 (-2.9 to 0.0) | -2.0 (-3.1 to -0.8) |
+| Simulated, One common RR, factor 0.7: one significant, one not, % | 12.1 (10.8 to 13.3) | 11.5 (10.6 to 12.4) |
+| Observed minus simulated, One common RR, factor 0.7, points | -1.2 (-2.6 to 0.4) | -1.5 (-2.7 to -0.4) |
+| Simulated, One common RD, factor 0.7: one significant, one not, % | 11.7 (10.5 to 12.7) | 11.2 (10.4 to 12.0) |
+| Observed minus simulated, One common RD, factor 0.7, points | -0.7 (-2.2 to 0.8) | -1.3 (-2.4 to -0.1) |
+
+An exact copy has identical two-by-two counts in every informative study as an earlier analysis of the same review (any version). 778 analyses belonged to a set with at least one copy; 499 were removed. Mantel-Haenszel rows use the analyses with a defined estimate. Simulations were not re-run.
+
 ## The two data-reading faults
 
-An analysis is one combination of review file, comparison and analysis number. An earlier version of our data reader had two faults. First, it judged the type of data from which columns held any value, not from what they contained; unused columns often hold zero, so a continuous analysis could be read as binary data with no events. Second, it grouped rows by analysis number alone; numbering restarts in each comparison, so analyses from different comparisons were pooled. The corrected reader, whose classification is in inputs/true_analyses_fault_flags.csv, finds 21,288 analyses, of which 11,903 are binary. Of these binary analyses, 9,997 had been merged with another by the earlier reader and 1 had been read as another data type.
+An analysis is one combination of review file, comparison and analysis number. An earlier version of our data reader had two faults. First, it judged the type of data from which columns held any value, not from what they contained; unused columns often hold zero, so a continuous analysis could be read as binary data with no events. Second, it grouped rows by analysis number alone; numbering restarts in each comparison, so analyses from different comparisons were pooled. The corrected reader, whose classification table is not released, finds 21,288 analyses, of which 11,903 are binary. Of these binary analyses, 9,997 had been merged with another by the earlier reader and 1 had been read as another data type.
 
 ## Literature search
 

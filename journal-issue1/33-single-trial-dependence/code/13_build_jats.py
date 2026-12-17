@@ -112,7 +112,6 @@ body = body[:at] + figure + body[at:]
 
 # ---- declarations
 D = dict(re.findall(r"^\*\*(.+?):\*\* (.+)$", S["Declarations"], flags=re.M))
-status = re.search(r"^\*\*Status:\*\* (.+)$", sections[0], flags=re.M).group(1)
 
 # ---- references
 refs = []
@@ -149,7 +148,6 @@ xml = f'''<?xml version="1.0" encoding="UTF-8"?>
 <kwd-group kwd-group-type="author">{kwd}</kwd-group>
 <funding-group><funding-statement>{inline(D["Funding"])}</funding-statement></funding-group>
 </article-meta>
-<notes><p><bold>Status:</bold> {inline(status)}</p></notes>
 </front>
 <body>{body}</body>
 <back>

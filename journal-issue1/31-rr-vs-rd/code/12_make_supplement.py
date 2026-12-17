@@ -44,8 +44,8 @@ def main():
                    "Run as planned (Table S4a). Post hoc: all 2,877 analyses, 40 replicates, smoothed control risks, effects also multiplied by 0.8, 0.7 and 0.6 (Table S4b). The planned run could not give an event to a study with no control events under a common RR."],
                   ["Negative control: RR of non-events against RD", "Planned", "Reported as planned (Table S5)."],
                   ["Heterogeneity by measure; RD against RR z statistics", "Planned", "Reported as planned, in the article."],
-                  ["Human check of 40 analyses", "Planned, not awaited", "Not done."],
-                  ["Added after results (post hoc)", "-", "Inverse-variance fixed-effect pooling; comparisons between analytic choices other than the two planned negative controls (Table S5); paired observed minus simulated difference; signal-matched simulation; direction disagreement by significance; margin from the significance limit; after review of a draft, Mantel-Haenszel random effects, rarer against commoner outcome, difference in I-squared, and the lowest-spread difference (Table S8)."],
+                  ["Human check of 40 analyses", "Planned, not awaited", "Not done. The rule for judging agreement was written on 17 December 2026, before any completed sheet was returned (code/HUMAN_CHECK.md)."],
+                  ["Added after results (post hoc)", "-", "Inverse-variance fixed-effect pooling; comparisons between analytic choices other than the two planned negative controls (Table S5); paired observed minus simulated difference; signal-matched simulation; direction disagreement by significance; margin from the significance limit; after review of a draft, Mantel-Haenszel random effects, rarer against commoner outcome, difference in I-squared, and the lowest-spread difference (Table S8); after a further review, one copy of each set of exact copies (Table S9)."],
                   ["Expectation not met", "Disagreement would rise with spread of control risk and with heterogeneity", "It did not (Table S3)."],
                   ["Expectation not met", "Direction agreement near 100% outside sparse data; otherwise investigate a data fault",
                    "Direction differed in 4.2% of analyses with no zero cell. Investigated: the second program reproduces it, and it is absent under Mantel-Haenszel fixed-effect pooling, so it comes from inverse-variance weighting."],
@@ -149,7 +149,7 @@ def main():
               "An analysis is one combination of review file, comparison and analysis number. An earlier version of our data reader had two faults. "
               "First, it judged the type of data from which columns held any value, not from what they contained; unused columns often hold zero, so a continuous analysis could be read as binary data with no events. "
               "Second, it grouped rows by analysis number alone; numbering restarts in each comparison, so analyses from different comparisons were pooled. "
-              f"The corrected reader, whose classification is in inputs/true_analyses_fault_flags.csv, finds {len(flags):,} analyses, of which {len(b):,} are binary. "
+              f"The corrected reader, whose classification table is not released, finds {len(flags):,} analyses, of which {len(b):,} are binary. "
               f"Of these binary analyses, {int(b.merged_in_old.sum()):,} had been merged with another by the earlier reader and {int(b.type_misread_in_old.sum()):,} had been read as another data type."]
 
     # items of Table 1 of Murad and Wang, one by one
@@ -163,9 +163,9 @@ def main():
              ("Methods", "Risk of bias in individual studies", "Not assessed; not used in the analysis"), ("Methods", "Summary measures", "Methods, Pooling and Outcomes"),
              ("Methods", "Synthesis, simulation, additional analyses", "Methods, Pooling, Simulation benchmark, Post hoc analyses"),
              ("Results", "Study selection with flow diagram and agreement", "Figure 1; no human agreement statistic (program comparison in Table S6)"),
-             ("Results", "Study characteristics with citations", "Partly: summary in Results; review identifiers in results/primary_set.csv, not cited one by one"),
-             ("Results", "Risk of bias within studies", "Not assessed"), ("Results", "Results of individual studies", "Per-analysis results in results/; study counts not redistributed"),
-             ("Results", "Synthesis with precision", "Results; Tables 1 and 2; fit of the simulation in Table S4b"), ("Results", "Additional analyses", "Tables S2, S3, S5 and S8"),
+             ("Results", "Study characteristics with citations", "Partly: summary in Results; reviews not listed or cited one by one (per-analysis files are not released)"),
+             ("Results", "Risk of bias within studies", "Not assessed"), ("Results", "Results of individual studies", "Not reported one by one; per-analysis files and study counts are not released"),
+             ("Results", "Synthesis with precision", "Results; Tables 1 and 2; fit of the simulation in Table S4b"), ("Results", "Additional analyses", "Tables S2, S3, S5, S8 and S9"),
              ("Discussion", "Summary of evidence and certainty", "Main findings; Relation to earlier work; Limitations"), ("Discussion", "Limitations", "Limitations"),
              ("Discussion", "Conclusions and implications", "Implications; Conclusions"), ("Funding", "Funding and role of funders", "Declarations [OWNER TO CONFIRM]")]
     parts += ["## Table S7. Reporting items for meta-epidemiological research (Murad and Wang, 2017, Table 1; item wording shortened)",
@@ -173,6 +173,27 @@ def main():
               "Simulation reporting (aims, data-generating mechanisms, performance measure, methods, Monte Carlo error, software, seeds) is in Methods, Results and Tables S4a and S4b.",
               "Reference: Murad MH, Wang Z. Guidelines for reporting meta-epidemiological methodology research. Evid Based Med. 2017;22(4):139-142. PMID: 28701372. doi: 10.1136/ebmed-2017-110713"]
     parts[-8:] = parts[-4:] + parts[-8:-4]          # Table S7 before Table S8 and the fault description
+
+    x = json.loads((RES / "exact_copies.json").read_text(encoding="utf-8"))
+    a, b = x["all"], x["one_copy"]
+    num = lambda v: f"{v:,}"
+    diff = lambda r: f"{100 * r['est']:.1f} ({100 * r['lo']:.1f} to {100 * r['hi']:.1f})"
+    rows = [["Analyses", num(x["analyses_all"]), num(x["analyses_one_copy"])],
+            ["Reviews", num(a["reviews"]), num(b["reviews"])],
+            ["Opposite direction, %", j(a["dir"]), j(b["dir"])],
+            ["One significant, one not, %", j(a["sigx"]), j(b["sigx"])],
+            ["Importance verdicts differ, %", j(a["thr"]), j(b["thr"])],
+            ["Share of those significant on either that are significant on one only, %", f"{100 * a['one_only_share']:.1f}", f"{100 * b['one_only_share']:.1f}"]]
+    for k, label in (("mh_fixed", "Mantel-Haenszel fixed effect"), ("mh_random", "Mantel-Haenszel random effects"), ("iv_fixed", "Inverse-variance fixed effect"),
+                     ("dl", "DerSimonian-Laird"), ("knha", "REML with Hartung-Knapp")):
+        rows.append([f"One significant, one not, {label}, %", j(x["methods_all"][k]["sig"]), j(x["methods"][k]["sig"])])
+    for sc, label in (("null", "No effect"), ("RR_1.0", "One common RR"), ("RD_1.0", "One common RD"), ("RR_0.7", "One common RR, factor 0.7"), ("RD_0.7", "One common RD, factor 0.7")):
+        p, q = x["sim_all"]["scenarios"][sc], x["sim_one_copy"]["scenarios"][sc]
+        rows.append([f"Simulated, {label}: one significant, one not, %", j(p["sigx"]), j(q["sigx"])])
+        rows.append([f"Observed minus simulated, {label}, points", diff(p["observed_minus_simulated"]), diff(q["observed_minus_simulated"])])
+    parts[-2:-2] = ["## Table S9. All analyses against one copy of each set of exact copies (post hoc; 95% intervals)",
+                    table(["Quantity", "All analyses", "One copy of each"], rows),
+                    f"An exact copy has identical two-by-two counts in every informative study as an earlier analysis of the same review (any version). {num(x['analyses_in_a_set_with_copies'])} analyses belonged to a set with at least one copy; {num(x['analyses_removed'])} were removed. Mantel-Haenszel rows use the analyses with a defined estimate. Simulations were not re-run."]
 
     parts += ["## Literature search",
               "This was a targeted search, not a systematic review. On 9 December 2026: 30 PubMed queries and 5 queries each of Crossref and OpenAlex "

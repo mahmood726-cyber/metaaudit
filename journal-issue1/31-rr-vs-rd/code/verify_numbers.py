@@ -80,6 +80,25 @@ def build_checks():
     rar, gp, mr, low = pp["rarity"], pp["i2_gap"], pp["mh_random"], pp["lowest_spread"]
     pc = lambda r: f(r["est"])
     ci_ = lambda r: f"{f(r['lo'])} to {f(r['hi'])}"
+    # exact copies (post hoc, 17 Dec 2026)
+    x = js("exact_copies.json")
+    o1, sm = x["one_copy"], x["sim_one_copy"]
+    meth = x["methods"]
+    other = [meth[k_]["sig"]["est"] for k_ in ("mh_random", "iv_fixed", "dl", "reml", "knha")]
+    rr7, rd7 = sm["scenarios"]["RR_0.7"], sm["scenarios"]["RD_0.7"]
+    assert sm["best_factor"] == "0.7" and x["all"]["sigx"]["num"] == prim.num["sigx"] and x["analyses_all"] == n
+    assert abs(x["sim_all"]["scenarios"]["RR_0.7"]["sigx"]["est"] - m.sigx["RR_0.7"]) < 1e-9
+    assert abs(1 / o1["sigx"]["est"] - 10) < 0.5
+    assert rr7["observed_minus_simulated"]["hi"] < 0 and rd7["observed_minus_simulated"]["hi"] < 0
+    pts2 = lambda r: f"{100 * r['est']:.1f}"
+    add(f"Without exact copies of analyses (post hoc), verdicts differed in {f(o1['sigx']['est'])}%.")
+    add(f"Of the {n:,} analyses, {x['analyses_removed']} (from {x['reviews_with_copies']} reviews) were exact copies of an earlier analysis in the same review. With one of each, {x['analyses_one_copy']:,} analyses remained.")
+    add(f"differed in direction in {f(o1['dir']['est'])}% (95% interval {f(o1['dir']['lo'])} to {f(o1['dir']['hi'])}), in significance in {f(o1['sigx']['est'])}% ({f(o1['sigx']['lo'])} to {f(o1['sigx']['hi'])}; {o1['sigx']['num']:.0f} analyses, about one in ten) and in importance in {f(o1['thr']['est'])}% ({f(o1['thr']['lo'])} to {f(o1['thr']['hi'])})")
+    add(f"With Mantel-Haenszel fixed-effect pooling significance differed in {f(meth['mh_fixed']['sig']['est'])}%, and with the other five pooling methods in {f(min(other))}% to {f(max(other))}%.")
+    add(f"Disagreement was {f(x['rarity']['recoded_to_rarer']['est'])}% when the RR always counted the rarer outcome and {f(x['rarity']['recoded_to_commoner']['est'])}% when it always counted the commoner one.")
+    add(f"On the same {x['analyses_one_copy']:,} analyses, the simulations at the matching factor of 0.7, which still matched best, gave {f(rr7['sigx']['est'])}% under one common RR and {f(rd7['sigx']['est'])}% under one common RD.")
+    add(f"Observed minus simulated was {pts2(rr7['observed_minus_simulated'])} points (95% interval {100 * rr7['observed_minus_simulated']['lo']:.1f} to {100 * rr7['observed_minus_simulated']['hi']:.1f}) and {pts2(rd7['observed_minus_simulated'])} points ({100 * rd7['observed_minus_simulated']['lo']:.1f} to {100 * rd7['observed_minus_simulated']['hi']:.1f}).")
+    add(f"which gave significance disagreement of {f(o1['sigx']['est'])}% rather than {f(prim.est['sigx'])}%")
     # internal consistency of the post hoc script with the earlier outputs
     assert pp["check_ivdl_verdicts_differing"] == 0 and pp["check_max_abs_diff_mh_fixed_vs_metafor"] < 1e-9
     assert mr["sig"]["n"] == mh.n and pp["mh_random_corrected"]["sig"]["n"] == n
@@ -226,6 +245,7 @@ ALLOWED = set("""0 1 2 3 4 5 8 10 12 13 14 15 16 17 18 20 25 27 35 50 75 95 100 
                  1e-10 1e-7 9 2026 64,929 125 235 2,071 9.6 5.0.1 4.6.0 1%
                  40 0.6 1,500 20261209 20261212""".split())
 ALLOWED.add("2024")        # year REML became available in Review Manager (reference 20)
+ALLOWED.update({"2.0.0", "591"})   # data package version; distinct review numbers among its 595 files
 
 
 def main():
