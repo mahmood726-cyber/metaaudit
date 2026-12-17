@@ -26,6 +26,88 @@ def csv(name):
     return pd.read_csv(RES / name)
 
 
+def detail(parts, x, post, pp):
+    """Positive control and the results moved out of the article."""
+    mech = json.loads((RES / "mechanism.json").read_text(encoding="utf-8"))
+    pl = json.loads((RES / "sim_planted.json").read_text(encoding="utf-8"))
+    sim = pd.read_csv(RES / "sim_summary.csv", keep_default_na=False, na_values=[""]).set_index("scenario")
+    matched = pd.read_csv(RES / "sim_matched_summary.csv", keep_default_na=False, na_values=["", "NA"]).set_index("scenario")
+    mcat = pd.read_csv(RES / "sim_matched_by_ctrl_sd.csv").set_index("cat")
+    bc = pd.read_csv(RES / "sim_by_ctrl_sd.csv").set_index("cat")
+    yard = csv("posthoc_yardsticks.csv").set_index("comparison")
+    strata = csv("sum_strata.csv")
+    het = csv("sum_heterogeneity.csv").iloc[0]
+    y = lambda name: pct(yard.est[name])
+    S = lambda var, level: pct(strata[(strata.stratum == var) & (strata.level.astype(str).str.upper() == level.upper()) & (strata.outcome == "sigx")].est.iloc[0])
+    pts = lambda r: f"{100 * r['est']:.1f} points (95% interval {100 * r['lo']:.1f} to {100 * r['hi']:.1f})"
+    names = {"RR": "Common RR, variation in log RR", "RD": "Common RD, variation in RD"}
+    rows = [[names[r["truth"]], r["spread"], f"{r['n']:,}", pct(r["sigRR"]), pct(r["sigRD"]), pct(r["sigx"]), pct(r["one_of_any"]),
+             "-" if r["spread"] == 0 else f"{100 * r['rise']:.1f} ({100 * r['rise_lo']:.1f} to {100 * r['rise_hi']:.1f})"] for r in pl["scenarios"]]
+    parts += ["## Table S10. Planted between-study variation: positive control for the simulations (post hoc)",
+              table(["Truth and planted variation", "SD of study effects", "Analyses", "RR significant, %", "RD significant, %", "One significant, one not, %",
+                     "Share of those significant on either that are significant on one only, %", "Rise over no variation, points (95% interval)"], rows),
+              f"Effects were the pooled estimates multiplied by 0.7, as in the matched run, plus a normally distributed study effect drawn afresh in each of {pl['reps']} replicates per analysis. "
+              "Intervals resample reviews. Reading rule, written before the run: the benchmark responds to a planted variation if disagreement exceeds the value without variation by more than "
+              f"{pl['rule_points']} points. No planted variation met it. The share of significant results that were significant on one measure only did rise, but planted variation also lowered the frequency of significance, so that share is not a like-for-like comparison. "
+              f"The observed rate was {pct(pl['observed'])}%."]
+
+    e = post["observed_minus_simulated"]
+    a, b = e["RRconst"], e["RDconst"]
+    parts += ["## Planned simulation and its weaknesses",
+              f"In the planned run (Table S4a), verdicts differed in {pct(sim.sigx['RRconst'])}% of replicates under one common RR, {pct(sim.sigx['RDconst'])}% under one common RD and {pct(sim.sigx['null'])}% with no effect. "
+              f"On the same analyses, observed minus simulated was {pts(a)} for the common RR and {pts(b)} for the common RD. "
+              f"Two weaknesses were seen only after the results. Under a common RR, a study with no observed control events was given a treatment risk of zero, so it could never contribute. "
+              f"And simulated results were more often significant (RR {pct(sim.sigRR['RRconst'])}% under a common RR) than observed ones ({pct(sim.sigRR['observed'])}%)."]
+
+    low = pp["lowest_spread"]
+    parts += ["## Spread of control-group risk",
+              f"The plan expected disagreement to rise with the spread of control-group risk. It did not: observed rates were {S('ctrl_sd_cat', '<=0.05')}%, {S('ctrl_sd_cat', '0.05-0.10')}% and {S('ctrl_sd_cat', '>0.10')}% in the three groups. "
+              "By the plan's reading rule, an observed rate above both constant-effect simulations counts as evidence of divergence driven by heterogeneity or baseline risk. "
+              f"This happened in the group with the least spread, in the planned run ({pct(bc.observed['<=0.05'])}% against {pct(bc.RRconst['<=0.05'])}% and {pct(bc.RDconst['<=0.05'])}%) and in the matched run "
+              f"({pct(mcat.observed['<=0.05'])}% against {pct(mcat.RRconst['<=0.05'])}% and {pct(mcat.RDconst['<=0.05'])}%). In the matched run the differences were {pts(low['RR'])} and {pts(low['RD'])}; "
+              "both intervals include zero, so we do not regard this as clear evidence. Because the simulated rate barely responds to planted variation (Table S10), the reading rule carries little weight."]
+    assert low["RR"]["lo"] < 0 < low["RR"]["hi"] and low["RD"]["lo"] < 0 < low["RD"]["hi"]
+
+    gp = pp["i2_gap"]
+    ci_ = lambda r: f"{100 * r['est']:.1f}%"
+    parts += ["## Heterogeneity",
+              f"The RD was more heterogeneous than the RR (median I\u00b2 {het.median_I2_RD:.1f}% against {het.median_I2_RR:.1f}%; RD I\u00b2 more than 5 points higher in {pct(het.share_RD_gt_RR_by5)}% of analyses and lower in {pct(het.share_RR_gt_RD_by5)}%). "
+              f"Estimated between-study variance was zero in {pct(het.share_tau2_0_RR)}% of analyses for the RR and {pct(het.share_tau2_0_RD)}% for the RD. "
+              f"Disagreement did not rise with the I\u00b2 of the RR (25% or less, {S('I2_cat', '<=25')}%; above 25% to 75%, {S('I2_cat', '25-75')}%; above 75%, {S('I2_cat', '>75')}%). "
+              f"It did differ by the gap between the two I\u00b2 values (post hoc, Table S8): {ci_(gp['within_5'])} where they were within 5 points and {ci_(gp['higher_over_25'])} where that of the RD was higher by more than 25. "
+              "This is an association; the simulations did not save I\u00b2, so we do not know how much of it chance alone would produce."]
+
+    lr = pp["control_risk_at_most_0.10"]
+    parts += ["## Why the RR of the commoner outcome agrees with the RD",
+              "When events are rare, the log RR of the non-event, log((1 - p1)/(1 - p0)), is approximately -RD/(1 - p0), where p1 and p0 are the risks with treatment and control: it is close to a rescaled RD. "
+              f"In the {lr['events']['n']:,} analyses with pooled control-group risk of 0.10 or less, the RR of non-events disagreed with the RD about significance in {pct(lr['non_events']['est'])}% "
+              f"(median difference in absolute z {lr['non_events']['median_abs_z_difference']:.2f}), against {pct(lr['events']['est'])}% ({lr['events']['median_abs_z_difference']:.2f}) for the RR of events (post hoc)."]
+
+    q7 = csv("sum_q7.csv").iloc[0]
+    kap = csv("sum_kappa.csv").iloc[0]
+    prim = csv("sum_primary.csv").set_index("measure")
+    parts += ["## Other planned results",
+              f"The two measures agreed on significance in {pct(kap.agreement)}% of analyses (kappa {kap.kappa:.2f}). The median ratio of the absolute z statistics (RD to RR) was {q7.median_abs_zRD_over_zRR:.2f}. "
+              f"Among analyses with a significant RR, the RD interval included no difference in {pct(q7.share_rd_ci_includes_null)}%; among those with a significant RD, the RR interval included no difference in {pct(q7.share_rr_ci_includes_null_among_rd_sig)}%. "
+              f"The importance rule labelled similar shares of analyses important on each scale (RR {pct(prim.est['rrimp'])}%, RD {pct(prim.est['rdimp'])}%) but not the same ones, largely by definition, since the RD equals the relative change multiplied by the baseline risk. "
+              f"As planned negative controls, the RR of non-events differed from the RD in significance in {y('RR of non-events vs RD, REML random effects')}%, and the RR from the OR in {y('RR vs OR, REML random effects')}%."]
+
+    cnt = {r.get("Var1"): r["Freq"] for r in mech["review_measure_counts"]}
+    rate = {r["measure"]: r["rate"] for r in mech["sigx_by_review_measure"]}
+    parts += ["## Other analytic choices",
+              f"The stored effect measure of the review was the RR in {cnt['RR']:,} analyses, the OR in {cnt['OR']} and the RD in {cnt['RD']}; the RR and RD disagreed about significance in {pct(rate['RR'])}%, {pct(rate['OR'])}% and {pct(rate['RD'])}% of these (post hoc). "
+              f"On the same analyses (Figure S1; the comparisons here other than RR against OR are post hoc), switching from the RR to the OR changed the significance verdict in {y('RR vs OR, REML random effects')}%, "
+              f"and switching from REML to DerSimonian-Laird changed the RR verdict in {y('RR: REML vs DerSimonian-Laird')}%. Larger changes came from applying the Hartung-Knapp adjustment to the RR ({y('RR: REML without vs with Hartung-Knapp')}%), "
+              f"from moving the RR from REML to Mantel-Haenszel fixed-effect pooling ({y('RR: REML random effects vs Mantel-Haenszel fixed effect')}%; {y('RD: REML random effects vs Mantel-Haenszel fixed effect')}% for the RD), "
+              f"and from counting non-events instead of events in the RR ({y('RR of events vs RR of non-events, REML')}%).",
+              "![dot plot of twelve comparisons of analytic choices.](figures/fig4_comparisons.png)",
+              "**Figure S1.** Share of analyses in which the significance verdict differs between two analytic choices. Orange: RR against RD. Blue: other choices.",
+              "![two scatter plots of z statistics, RR against RD; broad cloud under inverse-variance random effects, close to a line under Mantel-Haenszel fixed effect.](figures/fig3_zscores.png)",
+              "**Figure S2.** Verdict on the RR plotted against verdict on the RD for every analysis. z is the estimate divided by its standard error; dashed lines mark the 5% significance limits; values beyond 8 are drawn at the edge.",
+              "![grouped bar chart of observed and simulated disagreement in three groups of control-group risk spread.](figures/fig2_simulation.png)",
+              "**Figure S3.** Observed disagreement in significance and disagreement in the signal-matched simulations (post hoc), by spread of control-group risk, all 2,877 analyses."]
+
+
 def main():
     cmp_ = json.loads((RES / "compare_runs.json").read_text(encoding="utf-8"))
     py = json.loads((RES / "independent_python.json").read_text(encoding="utf-8"))
@@ -43,9 +125,9 @@ def main():
                   ["Simulation benchmark", "1,500 analyses, 100 replicates, pooled estimate as truth",
                    "Run as planned (Table S4a). Post hoc: all 2,877 analyses, 40 replicates, smoothed control risks, effects also multiplied by 0.8, 0.7 and 0.6 (Table S4b). The planned run could not give an event to a study with no control events under a common RR."],
                   ["Negative control: RR of non-events against RD", "Planned", "Reported as planned (Table S5)."],
-                  ["Heterogeneity by measure; RD against RR z statistics", "Planned", "Reported as planned, in the article."],
-                  ["Human check of 40 analyses", "Planned, not awaited", "Not done. The rule for judging agreement was written on 17 December 2026, before any completed sheet was returned (code/HUMAN_CHECK.md)."],
-                  ["Added after results (post hoc)", "-", "Inverse-variance fixed-effect pooling; comparisons between analytic choices other than the two planned negative controls (Table S5); paired observed minus simulated difference; signal-matched simulation; direction disagreement by significance; margin from the significance limit; after review of a draft, Mantel-Haenszel random effects, rarer against commoner outcome, difference in I-squared, and the lowest-spread difference (Table S8); after a further review, one copy of each set of exact copies (Table S9)."],
+                  ["Heterogeneity by measure; RD against RR z statistics", "Planned", "Reported as planned, in this supplement."],
+                  ["Human check of 40 analyses", "Planned, not awaited", "Not done. The rule for judging agreement was written on 17 December 2026, before any completed sheet existed, and is released with the code."],
+                  ["Added after results (post hoc)", "-", "Inverse-variance fixed-effect pooling; comparisons between analytic choices other than the two planned negative controls (Table S5); paired observed minus simulated difference; signal-matched simulation; direction disagreement by significance; margin from the significance limit; after review of a draft, Mantel-Haenszel random effects, rarer against commoner outcome, difference in I-squared, and the lowest-spread difference (Table S8); later, one copy of each set of exact copies (Table S9) and planted between-study variation as a positive control for the simulations (Table S10)."],
                   ["Expectation not met", "Disagreement would rise with spread of control risk and with heterogeneity", "It did not (Table S3)."],
                   ["Expectation not met", "Direction agreement near 100% outside sparse data; otherwise investigate a data fault",
                    "Direction differed in 4.2% of analyses with no zero cell. Investigated: the second program reproduces it, and it is absent under Mantel-Haenszel fixed-effect pooling, so it comes from inverse-variance weighting."],
@@ -143,21 +225,19 @@ def main():
     parts += ["## Table S8. Post hoc analyses added after review of a draft",
               table(["Group or method", "Analyses", "One significant, one not, % (95% interval)"], rows)]
 
-    flags = pd.read_csv(ROOT / "inputs" / "true_analyses_fault_flags.csv")
-    b = flags[flags.fixed_type == "binary"]
-    parts += ["## The two data-reading faults",
-              "An analysis is one combination of review file, comparison and analysis number. An earlier version of our data reader had two faults. "
-              "First, it judged the type of data from which columns held any value, not from what they contained; unused columns often hold zero, so a continuous analysis could be read as binary data with no events. "
-              "Second, it grouped rows by analysis number alone; numbering restarts in each comparison, so analyses from different comparisons were pooled. "
-              f"The corrected reader, whose classification table is not released, finds {len(flags):,} analyses, of which {len(b):,} are binary. "
-              f"Of these binary analyses, {int(b.merged_in_old.sum()):,} had been merged with another by the earlier reader and {int(b.type_misread_in_old.sum()):,} had been read as another data type."]
+    parts += ["## How analyses were identified",
+              "An analysis is one combination of review file, comparison and analysis number; numbering restarts in each comparison, so both are needed. "
+              "The data type was judged from the values in an analysis, not from which columns were filled, because unused columns often hold zero. "
+              "The reader and the script that builds the analysis table (code/loader_fixed.py and code/00c_build_inputs.py) are released; the table itself is not. "
+              "The script first checks every data file against a released manifest (results/data_manifest.csv: file name, review DOI and SHA-256 value). "
+              "The data are those of Pairwise70 version 2.0.0, public commit c9115b3acde1a0c4df2834de3b57ce1f74322f85."]
 
     # items of Table 1 of Murad and Wang, one by one
     items = [("Title", "Title", "Title"), ("Abstract", "Structured summary", "Abstract; no separate data-sources heading (in Methods)"),
              ("Introduction", "Rationale", "Introduction"), ("Introduction", "Objectives and hypothesis", "Introduction, last paragraph (questions; the plan states one expectation, Results)"),
-             ("Methods", "Protocol", "Methods, Design; code/PLAN_public.txt; not registered"), ("Methods", "Eligibility criteria with rationale", "Methods, Data"),
+             ("Methods", "Protocol", "Methods, Design; the written plan is released with the code; not registered"), ("Methods", "Eligibility criteria with rationale", "Methods, Data"),
              ("Methods", "Information sources and search date", "Methods, Data (fixed collection; dates of retrieval [OWNER TO CONFIRM]); Literature search"),
-             ("Methods", "Full electronic search strategy", "No search was used to select data. Literature queries: code/00_novelty_queries.py"),
+             ("Methods", "Full electronic search strategy", "No search was used to select data. The literature queries are released with the code"),
              ("Methods", "Study selection process", "Methods, Data; by program, no human reviewers"), ("Methods", "Data collection process", "Methods, Data and Verification"),
              ("Methods", "Data items, assumptions, imputations", "Methods, Data and Pooling (zero-cell correction)"),
              ("Methods", "Risk of bias in individual studies", "Not assessed; not used in the analysis"), ("Methods", "Summary measures", "Methods, Pooling and Outcomes"),
@@ -165,7 +245,7 @@ def main():
              ("Results", "Study selection with flow diagram and agreement", "Figure 1; no human agreement statistic (program comparison in Table S6)"),
              ("Results", "Study characteristics with citations", "Partly: summary in Results; reviews not listed or cited one by one (per-analysis files are not released)"),
              ("Results", "Risk of bias within studies", "Not assessed"), ("Results", "Results of individual studies", "Not reported one by one; per-analysis files and study counts are not released"),
-             ("Results", "Synthesis with precision", "Results; Tables 1 and 2; fit of the simulation in Table S4b"), ("Results", "Additional analyses", "Tables S2, S3, S5, S8 and S9"),
+             ("Results", "Synthesis with precision", "Results; Tables 1 and 2; fit of the simulation in Table S4b"), ("Results", "Additional analyses", "Tables S2, S3, S5, S8, S9 and S10"),
              ("Discussion", "Summary of evidence and certainty", "Main findings; Relation to earlier work; Limitations"), ("Discussion", "Limitations", "Limitations"),
              ("Discussion", "Conclusions and implications", "Implications; Conclusions"), ("Funding", "Funding and role of funders", "Declarations [OWNER TO CONFIRM]")]
     parts += ["## Table S7. Reporting items for meta-epidemiological research (Murad and Wang, 2017, Table 1; item wording shortened)",
@@ -194,6 +274,8 @@ def main():
     parts[-2:-2] = ["## Table S9. All analyses against one copy of each set of exact copies (post hoc; 95% intervals)",
                     table(["Quantity", "All analyses", "One copy of each"], rows),
                     f"An exact copy has identical two-by-two counts in every informative study as an earlier analysis of the same review (any version). {num(x['analyses_in_a_set_with_copies'])} analyses belonged to a set with at least one copy; {num(x['analyses_removed'])} were removed. Mantel-Haenszel rows use the analyses with a defined estimate. Simulations were not re-run."]
+
+    detail(parts, x, post, pp)
 
     parts += ["## Literature search",
               "This was a targeted search, not a systematic review. On 9 December 2026: 30 PubMed queries and 5 queries each of Crossref and OpenAlex "

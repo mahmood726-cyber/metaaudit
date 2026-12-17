@@ -69,6 +69,8 @@ def blocks(text):
             caption = None
 
     for line in text.split("\n"):
+        if line.startswith(("![", "**Figure ")):   # the figure element is inserted once, below
+            continue
         if line.startswith("- "):
             items.append(line[2:])
             continue
@@ -89,8 +91,8 @@ def blocks(text):
     return "".join(out)
 
 
-fig_line = re.search(r"^\*\*Figure 1\.\*\* (.+)$", S["Figure legend"], flags=re.M).group(1)
-legend, alt = fig_line.split("Alternative text:")
+alt = re.search(r"^!\[(.*)\]\(figures/figure1_observed\.png\)$", md, flags=re.M).group(1)
+legend = re.search(r"^\*\*Figure 1\.\*\* (.+)$", md, flags=re.M).group(1)
 figure = (f'<fig id="f1" position="float"><label>Figure 1</label><caption><p>{inline(legend.strip())}</p></caption>'
           f"<alt-text>{escape(alt.strip())}</alt-text><graphic xlink:href=\"{FIGS['1']}.tif\"/></fig>")
 
@@ -189,7 +191,7 @@ if "--check" in sys.argv:
     # every number in the manuscript (status line to end) must be in the XML at least as often
     num = lambda t: Counter(re.findall(r"\d+(?:[.,]\d+)*", t))
     plain = " ".join(tree.getroot().xpath("//text()"))
-    src = re.sub(r"^\d+\. ", "", md[md.index("## Abstract"):], flags=re.M)
+    src = re.sub(r"^\d+\. ", "", re.sub(r"^!\[.*$", "", md[md.index("## Abstract"):], flags=re.M), flags=re.M)
     missing = num(src) - num(plain)
     report = [f"DTD {'valid' if valid else 'INVALID'}",
               f"PMC Style Checker ran: {next(res.iter('article'), None) is not None}; errors {len(found['error'])}, warnings {len(found['warning'])}",

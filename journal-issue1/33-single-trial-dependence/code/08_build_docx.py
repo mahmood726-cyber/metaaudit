@@ -32,7 +32,8 @@ def build(name):
                         run.font.size = Pt(9)
         rows.clear()
 
-    for line in (PAPER / f"{name}.md").read_text(encoding="utf-8").splitlines():
+    lines = (PAPER / f"{name}.md").read_text(encoding="utf-8").splitlines()
+    for line in lines:
         if line.startswith("|"):
             cells = [c.strip() for c in line.strip("|").split("|")]
             if not all(re.fullmatch(r":?-+:?", c) for c in cells):
@@ -43,9 +44,13 @@ def build(name):
             continue
         h = re.match(r"(#+) (.*)", line)
         fig = re.match(r"\*\*Figure (S?\d)\.\*\*", line)
-        if h:
+        image = re.match(r"!\[(.*)\]\((.*)\)\s*$", line)
+        if image:
+            d.add_picture(str(PAPER / image.group(2)), width=Inches(6.0))
+            d.inline_shapes[-1]._inline.docPr.set("descr", image.group(1))
+        elif h:
             d.add_heading(h.group(2), level=len(h.group(1)) - 1)
-        elif fig:
+        elif fig and name != "manuscript":
             d.add_picture(str(PAPER / "figures" / f"{FIGS[fig.group(1)]}.png"),
                           width=Inches(6.0 if fig.group(1) != "S2" else 3.8))
             alt = line.split("Alternative text:", 1)[-1].strip()

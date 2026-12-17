@@ -225,6 +225,24 @@
   "issue": "5",
   "pages": "1148-57"
  },
+ "25117131": {
+  "source": "PubMed",
+  "pmid": "25117131",
+  "doi": "10.1001/jama.2014.8166",
+  "title": "Association between analytic strategy and estimates of treatment outcomes in meta-analyses.",
+  "authors": [
+   "Dechartres A",
+   "Altman DG",
+   "Trinquart L",
+   "Boutron I",
+   "Ravaud P"
+  ],
+  "journal": "JAMA",
+  "year": "2014",
+  "volume": "312",
+  "issue": "6",
+  "pages": "623-30"
+ },
  "10.1080/19466315.2022.2050291": {
   "source": "Crossref",
   "doi": "10.1080/19466315.2022.2050291",
@@ -265,5 +283,17 @@
    "Yoav Benjamini"
   ],
   "year": "2015"
+ },
+ "2607.23174": {
+  "source": "arXiv",
+  "arxiv": "2607.23174",
+  "title": "Do decisions about outliers and influential effects matter? Evidence from 358 behavioral science meta-analyses",
+  "authors": [
+   "Tomas Havranek",
+   "Zuzana Irsova",
+   "Martina Luskova",
+   "T. D. Stanley"
+  ],
+  "year": "2026"
  }
 }

@@ -54,11 +54,11 @@ one = se["i_one_per_review"]
 need(f"Of {n(el['eligible_analyses'])} eligible analyses from {el['eligible_reviews']} reviews, ")
 a, o, cp, cc = dw["all_analyses"], dw["one_copy"], dw["copies"], dw["concentration"]
 sh = st["largest_weight"]
-need(f"2,187 from {fl['primary_reviews']} reviews were significant. Removing one study removed significance in {p['dependent']} ({f(p['O'])}%, 95% CI {ci(p['O_ci'])}).")
-need(f"the proportion was {f(a['per_review']['pct'])}% ({ci(a['per_review']['ci'])}). Of the significant analyses, {cp['significant']} were exact copies")
+need(f"2,187 from {fl['primary_reviews']} reviews were significant. Removing at least one study removed significance in {p['dependent']} ({f(p['O'])}%, 95% CI {ci(p['O_ci'])}).")
+need(f"the proportion was {f(a['per_review']['pct'])}% ({ci(a['per_review']['ci'])}). Of the significant analyses, {cp['significant']} were exact copies within their review")
 need(f"with one copy of each, the proportion was {o['primary']['dependent']} of {n(o['primary']['n'])} ({f(o['primary']['O'])}%, {ci(o['primary']['O_ci'])}; post hoc).")
 need(f"Choosing one analysis per review before looking at significance gave {f(fe['pct'])}% (post hoc).")
-need(f"it was {f(st['studies']['3-4']['O'])}% with three or four studies and {f(st['studies']['20 or more']['O'])}% with 20 or more; {f(st['p_value']['0.01 to under 0.05']['O'])}% when p was 0.01 to under 0.05 and {f(st['p_value']['under 0.001']['O'])}% when p was under 0.001; and {f(sh['under 25%']['O'])}% when the largest study had under 25% of the weight and {f(sh['50% or more']['O'])}% when it had half or more.")
+need(f"Among all significant analyses, copies included, it was {f(st['studies']['3-4']['O'])}% with three or four studies and {f(st['studies']['20 or more']['O'])}% with 20 or more; {f(st['p_value']['0.01 to under 0.05']['O'])}% when p was 0.01 to under 0.05 and {f(st['p_value']['under 0.001']['O'])}% when p was under 0.001; and {f(sh['under 25%']['O'])}% when the largest study had under 25% of the weight and {f(sh['50% or more']['O'])}% when it had half or more.")
 need(f"Of the eligible analyses, {n(cp['eligible'])} were exact copies of an earlier analysis in the same review ({cp['reviews_with_copies']} reviews had copies), leaving {n(cp['distinct'])} distinct ones. Among the significant analyses, {cp['significant']} ({f(100 * cp['significant'] / p['n'])}%) were copies, leaving {n(cp['significant_distinct'])}.")
 need(f"ten reviews held {cc['top10_analyses']} ({f(cc['top10_pct_of_significant'])}%) of the significant analyses, one of them {cc['largest_review_analyses']}, and dependence was {f(cc['top10_dependent_pct'])}% in those ten and {f(cc['other_dependent_pct'])}% in the rest.")
 need(f"{o['primary']['dependent']} of {n(o['primary']['n'])} were dependent ({f(o['primary']['O'])}%, {ci(o['primary']['O_ci'])}), and the average over reviews was {f(o['per_review']['pct'])}% ({ci(o['per_review']['ci'])}).")
@@ -207,7 +207,8 @@ CONSTANTS = {  # protocol settings, versions, dates, rounded words, and numbers 
     "14", "15", "18", "19", "20", "25", "30", "50", "60", "75", "81", "95", "100", "167", "403", "500", "595", "591",
     "906", "1,000", "21", "98", "96", "132", "73", "1,011", "2024", "2025",  # 1,011: ref 11; 2024, 2025: public data documentation
     "501",  # 501: quoted from the public documentation of the data collection
-    "43", "41363177", "16", "2,000", "6,000", "3,758", "29", "21", "6.5.1", "4.6.0", "5.0.1", "1e-10", "2026", "2017", "2015", "18:11:58"}
+    "43", "41363177", "163", "47", "92", "28", "71", "358", "11.5", "30",  # refs 8 and 13, abstracts
+     "16", "2,000", "6,000", "3,758", "29", "21", "6.5.1", "4.6.0", "5.0.1", "1e-10", "2026", "2017", "2015", "18:11:58"}
 
 
 def body(doc):
@@ -215,7 +216,7 @@ def body(doc):
     doc = re.sub(r"10\.\d{4,}/\S+|public commit c9115b3", " ", doc)
     doc = re.sub(r"`[^`]*`", " ", doc)
     doc = re.sub(r"\[\d+(?:[–,-] ?\d+)*\]", " ", doc)  # citation numbers
-    doc = re.sub(r"2026-12-12T18:11:58Z|12 December 2026|16 December 2026|17 December 2026|version 2\.0\.0|Claude Sonnet 5\.5|18:11:58|R 4\.6\.0|metafor 5\.0\.1|SHA-256", " ", doc)
+    doc = re.sub(r"2607\.23174|A 2026 preprint|2026-12-12T18:11:58Z|12 and 17 December|12 December 2026|16 December 2026|17 December 2026|version 2\.0\.0|Claude Sonnet 5\.5|18:11:58|R 4\.6\.0|metafor 5\.0\.1|SHA-256", " ", doc)
     doc = re.sub(r"^#+ S\d+\.|\bS\d+\b|\bD\d\b|^\d+\. |Figure S?\d|Tables? S?\d(?: to S?\d| and S?\d)?", " ", doc, flags=re.M)
     return doc
 

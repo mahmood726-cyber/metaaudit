@@ -1,0 +1,6 @@
+3cc608a12ed93361173467480b1962de3d8f0f175f9e4adb1a47ed3d25e114b5 *PROTOCOL.md
+recorded_utc 2026-12-12T18:11:58Z
+engine_at_registration:
+6cf96d00c54076f326c195096e5c96442572342ea7665f30f4aa5e8f03bd5701 *code/engine.py
+fb97e3e600cbcf1c3eea0e5e5ca384f4cea6c044b4145a00e6609044401ec032 *code/00_pilot_calibration.py
+49269a5107993dd2bb9c22fab4f3d26a71d2340b61e658047679205f23096741 *results/pilot_calibration.json

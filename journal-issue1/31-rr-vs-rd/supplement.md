@@ -12,9 +12,9 @@ Risk ratio or risk difference? A meta-epidemiological study of how often statist
 | Threshold sensitivity | RD 0.01 or 0.05; RR 0.90 to 1.11 | Run as two combinations (RD 0.01 with RR 0.90 to 1.11; RD 0.05 with RR 0.80 to 1.25), not all crossings. |
 | Simulation benchmark | 1,500 analyses, 100 replicates, pooled estimate as truth | Run as planned (Table S4a). Post hoc: all 2,877 analyses, 40 replicates, smoothed control risks, effects also multiplied by 0.8, 0.7 and 0.6 (Table S4b). The planned run could not give an event to a study with no control events under a common RR. |
 | Negative control: RR of non-events against RD | Planned | Reported as planned (Table S5). |
-| Heterogeneity by measure; RD against RR z statistics | Planned | Reported as planned, in the article. |
-| Human check of 40 analyses | Planned, not awaited | Not done. The rule for judging agreement was written on 17 December 2026, before any completed sheet was returned (code/HUMAN_CHECK.md). |
-| Added after results (post hoc) | - | Inverse-variance fixed-effect pooling; comparisons between analytic choices other than the two planned negative controls (Table S5); paired observed minus simulated difference; signal-matched simulation; direction disagreement by significance; margin from the significance limit; after review of a draft, Mantel-Haenszel random effects, rarer against commoner outcome, difference in I-squared, and the lowest-spread difference (Table S8); after a further review, one copy of each set of exact copies (Table S9). |
+| Heterogeneity by measure; RD against RR z statistics | Planned | Reported as planned, in this supplement. |
+| Human check of 40 analyses | Planned, not awaited | Not done. The rule for judging agreement was written on 17 December 2026, before any completed sheet existed, and is released with the code. |
+| Added after results (post hoc) | - | Inverse-variance fixed-effect pooling; comparisons between analytic choices other than the two planned negative controls (Table S5); paired observed minus simulated difference; signal-matched simulation; direction disagreement by significance; margin from the significance limit; after review of a draft, Mantel-Haenszel random effects, rarer against commoner outcome, difference in I-squared, and the lowest-spread difference (Table S8); later, one copy of each set of exact copies (Table S9) and planted between-study variation as a positive control for the simulations (Table S10). |
 | Expectation not met | Disagreement would rise with spread of control risk and with heterogeneity | It did not (Table S3). |
 | Expectation not met | Direction agreement near 100% outside sparse data; otherwise investigate a data fault | Direction differed in 4.2% of analyses with no zero cell. Investigated: the second program reproduces it, and it is absent under Mantel-Haenszel fixed-effect pooling, so it comes from inverse-variance weighting. |
 | Expectation not met | Large disagreement when all control risks are below 0.02 | 8.7% in that group. |
@@ -140,10 +140,10 @@ With a 0.5 correction also applied inside the Mantel-Haenszel fixed-effect poole
 | Abstract | Structured summary | Abstract; no separate data-sources heading (in Methods) |
 | Introduction | Rationale | Introduction |
 | Introduction | Objectives and hypothesis | Introduction, last paragraph (questions; the plan states one expectation, Results) |
-| Methods | Protocol | Methods, Design; code/PLAN_public.txt; not registered |
+| Methods | Protocol | Methods, Design; the written plan is released with the code; not registered |
 | Methods | Eligibility criteria with rationale | Methods, Data |
 | Methods | Information sources and search date | Methods, Data (fixed collection; dates of retrieval [OWNER TO CONFIRM]); Literature search |
-| Methods | Full electronic search strategy | No search was used to select data. Literature queries: code/00_novelty_queries.py |
+| Methods | Full electronic search strategy | No search was used to select data. The literature queries are released with the code |
 | Methods | Study selection process | Methods, Data; by program, no human reviewers |
 | Methods | Data collection process | Methods, Data and Verification |
 | Methods | Data items, assumptions, imputations | Methods, Data and Pooling (zero-cell correction) |
@@ -155,7 +155,7 @@ With a 0.5 correction also applied inside the Mantel-Haenszel fixed-effect poole
 | Results | Risk of bias within studies | Not assessed |
 | Results | Results of individual studies | Not reported one by one; per-analysis files and study counts are not released |
 | Results | Synthesis with precision | Results; Tables 1 and 2; fit of the simulation in Table S4b |
-| Results | Additional analyses | Tables S2, S3, S5, S8 and S9 |
+| Results | Additional analyses | Tables S2, S3, S5, S8, S9 and S10 |
 | Discussion | Summary of evidence and certainty | Main findings; Relation to earlier work; Limitations |
 | Discussion | Limitations | Limitations |
 | Discussion | Conclusions and implications | Implications; Conclusions |
@@ -210,9 +210,60 @@ Reference: Murad MH, Wang Z. Guidelines for reporting meta-epidemiological metho
 
 An exact copy has identical two-by-two counts in every informative study as an earlier analysis of the same review (any version). 778 analyses belonged to a set with at least one copy; 499 were removed. Mantel-Haenszel rows use the analyses with a defined estimate. Simulations were not re-run.
 
-## The two data-reading faults
+## How analyses were identified
 
-An analysis is one combination of review file, comparison and analysis number. An earlier version of our data reader had two faults. First, it judged the type of data from which columns held any value, not from what they contained; unused columns often hold zero, so a continuous analysis could be read as binary data with no events. Second, it grouped rows by analysis number alone; numbering restarts in each comparison, so analyses from different comparisons were pooled. The corrected reader, whose classification table is not released, finds 21,288 analyses, of which 11,903 are binary. Of these binary analyses, 9,997 had been merged with another by the earlier reader and 1 had been read as another data type.
+An analysis is one combination of review file, comparison and analysis number; numbering restarts in each comparison, so both are needed. The data type was judged from the values in an analysis, not from which columns were filled, because unused columns often hold zero. The reader and the script that builds the analysis table (code/loader_fixed.py and code/00c_build_inputs.py) are released; the table itself is not. The script first checks every data file against a released manifest (results/data_manifest.csv: file name, review DOI and SHA-256 value). The data are those of Pairwise70 version 2.0.0, public commit c9115b3acde1a0c4df2834de3b57ce1f74322f85.
+
+## Table S10. Planted between-study variation: positive control for the simulations (post hoc)
+
+| Truth and planted variation | SD of study effects | Analyses | RR significant, % | RD significant, % | One significant, one not, % | Share of those significant on either that are significant on one only, % | Rise over no variation, points (95% interval) |
+|---|---|---|---|---|---|---|---|
+| Common RR, variation in log RR | 0 | 2,877 | 37.0 | 30.6 | 11.9 | 30.0 | - |
+| Common RR, variation in log RR | 0.1 | 2,877 | 35.8 | 29.4 | 12.4 | 31.9 | 0.4 (0.1 to 0.7) |
+| Common RR, variation in log RR | 0.3 | 2,877 | 30.9 | 24.9 | 12.2 | 35.8 | 0.2 (-0.3 to 0.7) |
+| Common RR, variation in log RR | 0.5 | 2,877 | 27.0 | 21.1 | 12.3 | 40.8 | 0.4 (-0.2 to 1.0) |
+| Common RD, variation in RD | 0 | 2,877 | 31.2 | 37.8 | 11.7 | 28.9 | - |
+| Common RD, variation in RD | 0.01 | 2,877 | 31.0 | 37.1 | 12.1 | 30.1 | 0.4 (0.1 to 0.8) |
+| Common RD, variation in RD | 0.03 | 2,877 | 29.8 | 34.9 | 12.4 | 32.3 | 0.8 (0.1 to 1.5) |
+| Common RD, variation in RD | 0.05 | 2,877 | 28.5 | 32.8 | 12.7 | 34.4 | 1.1 (0.1 to 2.0) |
+
+Effects were the pooled estimates multiplied by 0.7, as in the matched run, plus a normally distributed study effect drawn afresh in each of 40 replicates per analysis. Intervals resample reviews. Reading rule, written before the run: the benchmark responds to a planted variation if disagreement exceeds the value without variation by more than 1.5 points. No planted variation met it. The share of significant results that were significant on one measure only did rise, but planted variation also lowered the frequency of significance, so that share is not a like-for-like comparison. The observed rate was 10.9%.
+
+## Planned simulation and its weaknesses
+
+In the planned run (Table S4a), verdicts differed in 12.5% of replicates under one common RR, 12.6% under one common RD and 3.5% with no effect. On the same analyses, observed minus simulated was -1.5 points (95% interval -3.2 to 0.3) for the common RR and -1.6 points (95% interval -3.2 to 0.1) for the common RD. Two weaknesses were seen only after the results. Under a common RR, a study with no observed control events was given a treatment risk of zero, so it could never contribute. And simulated results were more often significant (RR 47.4% under a common RR) than observed ones (36.1%).
+
+## Spread of control-group risk
+
+The plan expected disagreement to rise with the spread of control-group risk. It did not: observed rates were 11.1%, 8.0% and 12.3% in the three groups. By the plan's reading rule, an observed rate above both constant-effect simulations counts as evidence of divergence driven by heterogeneity or baseline risk. This happened in the group with the least spread, in the planned run (12.0% against 11.0% and 10.8%) and in the matched run (11.1% against 10.5% and 9.1%). In the matched run the differences were 0.6 points (95% interval -1.4 to 2.7) and 2.0 points (95% interval -0.2 to 3.9); both intervals include zero, so we do not regard this as clear evidence. Because the simulated rate barely responds to planted variation (Table S10), the reading rule carries little weight.
+
+## Heterogeneity
+
+The RD was more heterogeneous than the RR (median I² 26.0% against 6.8%; RD I² more than 5 points higher in 41.5% of analyses and lower in 12.6%). Estimated between-study variance was zero in 46.3% of analyses for the RR and 39.0% for the RD. Disagreement did not rise with the I² of the RR (25% or less, 11.2%; above 25% to 75%, 11.5%; above 75%, 7.4%). It did differ by the gap between the two I² values (post hoc, Table S8): 3.9% where they were within 5 points and 23.9% where that of the RD was higher by more than 25. This is an association; the simulations did not save I², so we do not know how much of it chance alone would produce.
+
+## Why the RR of the commoner outcome agrees with the RD
+
+When events are rare, the log RR of the non-event, log((1 - p1)/(1 - p0)), is approximately -RD/(1 - p0), where p1 and p0 are the risks with treatment and control: it is close to a rescaled RD. In the 1,348 analyses with pooled control-group risk of 0.10 or less, the RR of non-events disagreed with the RD about significance in 0.8% (median difference in absolute z 0.02), against 12.0% (0.34) for the RR of events (post hoc).
+
+## Other planned results
+
+The two measures agreed on significance in 89.1% of analyses (kappa 0.76). The median ratio of the absolute z statistics (RD to RR) was 1.00. Among analyses with a significant RR, the RD interval included no difference in 20.2%; among those with a significant RD, the RR interval included no difference in 10.4%. The importance rule labelled similar shares of analyses important on each scale (RR 52.1%, RD 53.3%) but not the same ones, largely by definition, since the RD equals the relative change multiplied by the baseline risk. As planned negative controls, the RR of non-events differed from the RD in significance in 3.3%, and the RR from the OR in 2.6%.
+
+## Other analytic choices
+
+The stored effect measure of the review was the RR in 2,607 analyses, the OR in 237 and the RD in 33; the RR and RD disagreed about significance in 10.9%, 11.8% and 9.1% of these (post hoc). On the same analyses (Figure S1; the comparisons here other than RR against OR are post hoc), switching from the RR to the OR changed the significance verdict in 2.6%, and switching from REML to DerSimonian-Laird changed the RR verdict in 2.4%. Larger changes came from applying the Hartung-Knapp adjustment to the RR (12.2%), from moving the RR from REML to Mantel-Haenszel fixed-effect pooling (11.9%; 17.1% for the RD), and from counting non-events instead of events in the RR (12.9%).
+
+![dot plot of twelve comparisons of analytic choices.](figures/fig4_comparisons.png)
+
+**Figure S1.** Share of analyses in which the significance verdict differs between two analytic choices. Orange: RR against RD. Blue: other choices.
+
+![two scatter plots of z statistics, RR against RD; broad cloud under inverse-variance random effects, close to a line under Mantel-Haenszel fixed effect.](figures/fig3_zscores.png)
+
+**Figure S2.** Verdict on the RR plotted against verdict on the RD for every analysis. z is the estimate divided by its standard error; dashed lines mark the 5% significance limits; values beyond 8 are drawn at the edge.
+
+![grouped bar chart of observed and simulated disagreement in three groups of control-group risk spread.](figures/fig2_simulation.png)
+
+**Figure S3.** Observed disagreement in significance and disagreement in the signal-matched simulations (post hoc), by spread of control-group risk, all 2,877 analyses.
 
 ## Literature search
 

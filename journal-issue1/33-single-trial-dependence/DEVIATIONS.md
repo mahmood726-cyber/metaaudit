@@ -104,3 +104,10 @@ sentences of D3.
 - The paper states that an author maintains the data package and that the public package documentation does not describe the download correctly.
 - The availability statements were rewritten to match what the public copy holds. The status line at the head of the article was removed; the same facts remain in the AI statement and Limitations.
 - The rule for judging the human check was written (`code/HUMAN_CHECK.md`), before any completed sheet existed.
+
+## D11. Prior work, wording and release list (17 December 2026; no analysis was rerun)
+
+- Two references were added after a further AI review: Dechartres et al. 2014 (read as PubMed abstract) and Havranek et al. 2026, a preprint (read as arXiv abstract and parts of the full text). The sentence on what the search did not find was narrowed to match.
+- The abstract now says "at least one study" and that the stratum figures are over all significant analyses, copies included.
+- `results/results.json` (aggregate values; no review or study identifiers) and `PROTOCOL.sha256` are now part of the public copy, so Tables 1 and 2 can be rebuilt and the number check run from it. This supersedes the statement in D10 that they are held back.
+- The Word file now places Figure 1 after Table 1.

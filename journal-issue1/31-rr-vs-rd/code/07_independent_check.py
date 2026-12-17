@@ -3,7 +3,7 @@
 It re-reads the raw .rda files, re-applies the study exclusions and the eligibility rule, computes the
 study effects, pools them (own restricted-likelihood search for tau2; own Mantel-Haenszel formulas) and
 compares the results with the R/metafor output in results/primary_set.csv. The list of which analyses are
-binary is taken from an earlier study of a data-reading fault, copied to inputs/ (that list is an input here, not re-derived).
+binary is taken from inputs/, built by 00c_build_inputs.py (that list is an input here, not re-derived).
 
 Usage: PAIRWISE70_DIR=<folder of .rda> python 07_independent_check.py
 """
