@@ -154,6 +154,7 @@ def build_checks():
     hkdir = sens[(sens.analysis == "HKSJ (knha, no floor)") & (sens.measure == "dir")].est.iloc[0]
     add(f"| Inverse variance, REML with Hartung-Knapp | {int(hk.n):,} | {f(hkdir)} | {f(hk.est)} ({iv(hk)}) |")
     add(f"with REML, disagreement was {f(prim.est['sigx'])}%.")
+    add(f"larger heterogeneity on the RD scale (median I² {het.median_I2_RD:.1f}% against {het.median_I2_RR:.1f}% for the RR; Supplement)")
     # rarity and heterogeneity
     a_, b_ = rar["event_rarer"], rar["event_commoner"]
     add(f"Where the counted event was the rarer outcome ({a_['events']['n']:,} analyses), the RR of events disagreed with the RD in {pc(a_['events'])}% and the RR of non-events in {pc(a_['non_events'])}%. "

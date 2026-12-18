@@ -159,8 +159,8 @@ No checklist fits this design exactly. The items below are adapted from meta-epi
 | Flow of analyses | S2 |
 | Results with precision | Table 1, Table 2, Tables S1 to S6 |
 | Limitations | Discussion |
-| Funding, competing interests, ethics | To be confirmed by the owner |
-| Data and code availability | Stated; repository to be confirmed |
+| Funding, competing interests, ethics | Declarations [OWNER TO CONFIRM] |
+| Data and code availability | Declarations; repository [OWNER TO CONFIRM] |
 
 ## S12. Human check that remains to be done
 
@@ -184,10 +184,10 @@ A copy is an analysis with the same set of study estimates and variances as an e
 
 ## S14. Deviations
 
-See `DEVIATIONS.md` (D1 to D10).
+See `DEVIATIONS.md` (D1 to D12).
 
 ## S15. Input data and how to re-run
 
 The input is 595 files from the Pairwise70 package (version 2.0.0, public commit c9115b3). The package's public documentation does not describe the download correctly (see Methods). `results/data_manifest.csv` gives each file's name, review DOI, size and SHA-256 value. The files are Cochrane content and are not distributed with this article.
 
-With the data folder in the environment variable `PAIRWISE70_DIR` and a scratch folder `<s>` outside the paper folder, from the paper folder: `python code/00_pilot_calibration.py`; `python code/01_prepare.py <s>`; `python code/02_run.py <s> main`, then the same with `repeated`, `neg1` to `neg5` and `pos`; `python code/03_validate.py <s> <path to Rscript>`; `python code/04_analyze.py`; `python code/05_figures.py`; `python code/06_human_sample.py <s>`; `python code/07_resolve_refs.py`; `python code/09_manifest.py <s>`; `python code/10_posthoc.py <s>`; `python code/11_planted_shifts.py <s>`; `python code/12_duplicates_weighting.py <s>`; `python code/08_build_docx.py`; `python code/13_build_jats.py`; `python code/verify_numbers.py`. The data loader (`code/loader_fixed.py`) is released. The analysis table it is checked against and the per-analysis files are not (see Data availability), so the public copy lacks files that these commands read. Software versions are listed in `code/requirements.txt`, and `README.md` gives the order of the scripts.
+With the data folder in the environment variable `PAIRWISE70_DIR` and a scratch folder `<s>` outside the paper folder, from the paper folder: `python code/00_pilot_calibration.py`; `python code/01_prepare.py <s>`; `python code/02_run.py <s> main`, then the same with `repeated`, `neg1` to `neg5` and `pos`; `python code/03_validate.py <s> <path to Rscript>`; `python code/04_analyze.py`; `python code/05_figures.py`; `python code/06_human_sample.py <s>`; `python code/07_resolve_refs.py`; `python code/09_manifest.py <s>`; `python code/10_posthoc.py <s>`; `python code/11_planted_shifts.py <s>`; `python code/12_duplicates_weighting.py <s>`; `python code/08_build_docx.py`; `python code/13_build_jats.py`; `python code/verify_numbers.py`. The data loader (`code/loader_fixed.py`) is released. The analysis table it is checked against and the per-analysis files are not (see Data availability), so the public copy lacks files that these commands read. Software versions are listed in `code/requirements.txt`; the commands above are in the order in which the scripts are run.

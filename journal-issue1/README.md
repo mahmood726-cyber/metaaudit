@@ -10,12 +10,12 @@ Nothing here is peer reviewed or accepted. All drafting and review so far was by
 - **Open:** Owner facts; correct the two published articles; licence wording; editorial-role wording; nobody has re-run it by hand.
 
 ## 31-rr-vs-rd
-- **Status:** REVISED 17 Dec after an AI gate review (minor revision); the revisions are not yet re-reviewed
+- **Status:** REVISED 18 Dec after a third AI review (minor revision); AI review is not peer review
 - **Done:** Risk ratio vs risk difference: how often the verdict differs, and how this depends on pooling method and event rarity.
 - **Open:** 40-analysis human check; spot-check Mantel-Haenszel random effects in RevMan; owner facts; Cochrane permission details.
 
 ## 33-single-trial-dependence
-- **Status:** REVISED 17 Dec after an AI gate review (minor revision); the revisions are not yet re-reviewed
+- **Status:** REVISED 18 Dec after a third AI review (minor revision); AI review is not peer review
 - **Done:** How often a significant Cochrane meta-analysis loses significance when one study is removed. States how the data were downloaded.
 - **Open:** Human check; owner facts; Cochrane permission details.
 

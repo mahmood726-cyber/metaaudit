@@ -111,3 +111,8 @@ sentences of D3.
 - The abstract now says "at least one study" and that the stratum figures are over all significant analyses, copies included.
 - `results/results.json` (aggregate values; no review or study identifiers) and `PROTOCOL.sha256` are now part of the public copy, so Tables 1 and 2 can be rebuilt and the number check run from it. This supersedes the statement in D10 that they are held back.
 - The Word file now places Figure 1 after Table 1.
+
+## D12. Statements about released files and declarations (17 December 2026; no analysis was rerun)
+
+- Methods said that the stored list of analyses accompanies the code. It is not released; the sentence now says so.
+- An instruction left in Competing interests was replaced by an [OWNER TO CONFIRM] item, and the supplement no longer points to a README that is not in the released copy.
