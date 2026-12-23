@@ -13,14 +13,13 @@
 **Keywords:** Meta-Analysis as Topic; Risk; Odds Ratio; Data Interpretation, Statistical; Systematic Reviews as Topic
 
 ## Abstract
+**Background:** Trials with yes-or-no outcomes can be combined as a risk ratio (how many times more or less likely an event is) or as a risk difference (how many more or fewer people in 100 have it). The same counts can be significant on one measure only. We measured how often, and how this depends on the pooling method and the counted event.
 
-**Background:** Trials with yes-or-no outcomes can be combined as a risk ratio (how many times more or less likely an event is) or as a risk difference (how many more or fewer people in 100 have it). The same counts can give a statistically significant result on one measure and not on the other. We measured how often this happens, and how it depends on the pooling method and on how common the counted event is.
+**Methods:** We re-analysed 2,877 Cochrane meta-analyses (three or more studies each) from a collection whose selection is not documented. The main analysis used inverse-variance random-effects pooling. We also simulated data with the same true effect in every study. The plan was unregistered; later analyses are labelled post hoc.
 
-**Methods:** We re-analysed 2,877 Cochrane meta-analyses of at least three studies, taken from a data collection whose selection is not documented, using the same studies for both measures. The main analysis used inverse-variance random-effects pooling. We also simulated data with the same true effect in every study. The plan was written beforehand but not registered; analyses added later are labelled post hoc.
+**Results:** Significance verdicts differed in 10.9% of analyses (95% interval 9.2 to 12.7), and in 9.9% without exact copies of analyses (post hoc). In 90% of disagreements at least one z statistic was within 0.5 of the significance limit (post hoc). The measures were never both significant in opposite directions. Direction differed in 6.6% (5.4 to 7.7), but in 8.2% when only the first analysis of each review was used, so that result is not stable. The importance verdict differed in 31.3% (28.1 to 34.5). Five of six pooling methods gave significance disagreement of 10.4% to 13.3%; Mantel-Haenszel fixed-effect pooling gave 0.5%. Post hoc, disagreement was 11.4% when the risk ratio always counted the rarer outcome and 2.8% when it always counted the commoner one. Simulations with a constant effect, calibrated post hoc, also produced disagreement (12.1% and 11.7%; 3.5% with no effect); added between-study variation raised it by at most 1.1 points (post hoc), so they cannot show whether effects varied.
 
-**Results:** Significance verdicts differed in 10.9% of analyses (95% interval 9.2 to 12.7), and in 9.9% without exact copies of analyses (post hoc). The two measures were never both significant in opposite directions. Direction differed in 6.6% (5.4 to 7.7), and the importance verdict (risk ratio outside 0.80 to 1.25 versus risk difference of at least 2 percentage points) in 31.3% (28.1 to 34.5). Five of six pooling methods gave significance disagreement of 10.4% to 13.3%; Mantel-Haenszel fixed-effect pooling, where both measures share one numerator, gave 0.5%. Post hoc, disagreement was 11.4% when the risk ratio always counted the rarer outcome and 2.8% when it always counted the commoner one, as arithmetic largely predicts. Simulations with a constant effect also produced disagreement, but adding variation between studies to them raised it by at most 1.1 points (post hoc), so they cannot show whether effects varied.
-
-**Conclusions:** With inverse-variance random-effects pooling, about one analysis in nine was significant on one measure only. Disagreement arises even when the simulated effect is constant, so a changed verdict is not by itself evidence that the treatment effect varies. Reviews should fix the measure, the counted outcome and the pooling method in advance.
+**Conclusions:** With inverse-variance random-effects pooling, 10 to 11% of analyses (one in nine to one in ten) were significant on one measure only. This depended on which outcome the risk ratio counted as much as on the pooling method. Disagreement can arise even when the simulated effect is constant, so a changed verdict is not by itself evidence that the treatment effect varies. Reviews should fix the measure, the counted outcome and the pooling method in advance.
 
 ## Introduction
 
@@ -48,6 +47,20 @@ We added 0.5 to all four cells of a study only if one was zero. The primary anal
 
 The three primary outcomes were: (1) pooled log RR and RD have different signs; (2) one is significant and the other is not; (3) the RR is outside 0.80 to 1.25 while the absolute RD is below 0.02, or the reverse. These thresholds are conventions, not clinical judgements. Proportions have 95% intervals from resampling whole reviews. As planned, we repeated them using one analysis per review and averaging within reviews. Planned sensitivity analyses and subgroups are in Tables S2 and S3. Post hoc, we kept one of each set of exact copies (analyses of the same review with identical counts in every informative study), and compared results by whether the counted event was the rarer outcome (pooled control-group risk of 0.5 or less) or the commoner one.
 
+### Why the two measures weight studies differently
+
+Table 3 shows an invented example (not from any review) with four studies. Each study has a risk ratio and a risk difference. In inverse-variance pooling each study is weighted by the inverse of the variance of its own estimate. The variance of the log RR is 1/a - 1/n1 + 1/c - 1/n2 (a and c events among n1 treated and n2 control participants), so a study with few events has a large variance and little weight. The variance of the RD is p1(1 - p1)/n1 + p2(1 - p2)/n2, which is small when events are rare. Study D, with one event in each group, therefore carries almost no weight for the RR but about half of the weight for the RD. Here the RR is significant and the RD is not. The example uses fixed-effect pooling so that it can be followed by hand; the main analysis adds a between-study variance to each variance.
+
+**Table 3.** Invented example: the same four studies pooled as RR and as RD (inverse-variance, fixed effect)
+
+| Study | Events/participants, treated | Events/participants, control | Study RR | Study RD (per 100) | Weight for RR, % | Weight for RD, % |
+|---|---|---|---|---|---|---|
+| A | 240/400 | 200/400 | 1.20 | 10 | 53.9 | 23.4 |
+| B | 180/300 | 150/300 | 1.20 | 10 | 40.4 | 17.6 |
+| C | 25/100 | 50/100 | 0.50 | -25 | 5.6 | 6.6 |
+| D | 1/60 | 1/60 | 1.00 | 0 | 0.1 | 52.5 |
+| Pooled | | | 1.14 (1.04 to 1.25) | 2.5 (-0.9 to 5.8) | 100 | 100 |
+
 ### Simulations
 
 Simulations asked how often the two verdicts differ when the true effect is the same in every study. Simulated data kept the study sizes, were drawn as binomial counts and were analysed as the real data were, with our own REML code. The planned run (1,500 sampled analyses) proved to be flawed and more often significant than the observed data; it is reported in the Supplement (Table S4a). The post hoc run used all 2,877 analyses with 40 replicates, smoothed control-group risks, (events + 0.5)/(participants + 1), and one common log RR or RD equal to the pooled estimate multiplied by 1, 0.8, 0.7 or 0.6. The factor matching the observed frequency of significance, 0.7, was chosen after seeing the results. A post hoc positive control added a normally distributed study effect to the matched simulations (standard deviation 0.1, 0.3 or 0.5 on the log RR; 0.01, 0.03 or 0.05 on the RD). The rule, written before the run, was that the simulations respond to such variation if disagreement rises by more than 1.5 points.
@@ -62,9 +75,9 @@ A second program, written in Python without metafor, re-read the raw files and r
 
 Of 11,903 binary analyses, 4,933 had at least three informative studies and 2,877 of these had a single estimate (Figure 1). They came from 342 reviews. The median number of studies was 5 (interquartile range 3 to 9), 1,469 analyses had at least one zero cell, and the median control-group risk was 11.3%.
 
-![flow diagram from 11,903 binary analyses to 2,877 analysed.](figures/fig1_flow.png)
+![Flow diagram in three boxes. 11,903 binary analyses; 6,970 excluded for fewer than three studies with usable counts and information on the risk ratio, leaving 4,933; 2,056 excluded for two or more subgroups or a study listed twice, leaving 2,877 analysed.](figures/fig1_flow.png)
 
-**Figure 1.** Selection of analyses.
+**Figure 1.** Selection of analyses. Of 11,903 binary analyses, 6,970 were excluded because fewer than three studies remained (6,378 had fewer than three studies with usable counts; 592 fell below three after studies with no events, or only events, in both groups were dropped), leaving 4,933. Of these, 2,056 were excluded (1,131 with two or more subgroups, 925 with a study listed twice), leaving 2,877 analyses from 342 reviews.
 
 ### How often the two measures disagreed
 
@@ -114,11 +127,19 @@ We had meant to compare these rates with the observed 10.9%, to see whether effe
 
 ### Main findings
 
-With inverse-variance random-effects pooling, RR and RD from the same studies disagreed about significance in about one Cochrane analysis in nine, or one in ten without exact copies. They never supported significant effects in opposite directions. Simulated data with a constant effect also produced disagreement, but the simulations cannot tell whether effects varied in the real analyses. Disagreement was much less frequent with Mantel-Haenszel fixed-effect pooling, but not with Mantel-Haenszel random effects, and much less frequent when the RR counted the commoner outcome.
+With inverse-variance random-effects pooling, RR and RD from the same studies disagreed about significance in 10 to 11% of Cochrane analyses (one in nine, or one in ten without exact copies). They never supported significant effects in opposite directions. Simulated data with a constant effect also produced disagreement, but the simulations cannot tell whether effects varied in the real analyses. Disagreement was much less frequent with Mantel-Haenszel fixed-effect pooling, but not with Mantel-Haenszel random effects, and much less frequent when the RR counted the commoner outcome.
 
 ### Relation to earlier work
 
 The absence of significant conclusions in opposite directions repeats what was found for OR and RD in 125 meta-analyses [3], and larger heterogeneity on the RD scale (median I² 26.0% against 6.8% for the RR; Supplement) repeats several studies [3-5,7]. Earlier work described changes of significance between measures as uncommon [3,6]. We add the size of the disagreement in a larger set and the contrast between pooling methods. Weights explain part of that contrast. A study with very few events has a large variance for the log RR but a small one for the RD, so the two inverse-variance results can emphasise different studies; Engels and colleagues traced their two exceptions to study weights [3]. Weighted least-squares estimators of the RR and RD are known to be biased with sparse data, unlike Mantel-Haenszel fixed-effect estimators [12,14,15], results also depend on zero-cell corrections [13], and simulations under a constant effect found inverse-variance pooling less reliable than Mantel-Haenszel fixed-effect pooling for rare events [21].
+
+### Disagreement near the significance limit
+
+A disagreement in significance is a property of two dichotomised tests, not of the estimates themselves. Two nearly identical results on either side of P = 0.05 count as a disagreement, so the rate must depend on how many analyses have a P value near 0.05. In 90% of the disagreements at least one z statistic was within 0.5 of the limit (post hoc). The 10.9% therefore describes how often a verdict near the threshold flips between measures. It does not mean that the two measures describe different effects.
+
+### Collapsibility, portability and guidance
+
+The RR and RD answer different questions and behave differently when baseline risk varies between studies. A constant RR implies an RD that changes with baseline risk, and the reverse; which of them is closer to constant is an empirical question, and relative measures were on average more consistent in earlier work [4,5]. Whether a pooled relative measure can be carried to a population with another baseline risk is debated [8-10], and the odds ratio, the RR and the RD are not interchangeable for that purpose. Cochrane Handbook chapter 10, as we read it on 23 December 2026, advises against pooling risk differences by default because relative measures are on average more consistent, and the GRADE guidance pools a relative measure and applies it to baseline risk [2]. Our data cannot say which scale is closer to constant, because that would need ground truth, and we did not examine baseline-risk variation beyond the spread of control-group risk (Table S3). They show that the two measures weight the same studies differently (Table 3) and that a verdict near the threshold can then change with the scale. Differing verdicts can therefore be expected without any error in either analysis, although in our data disagreement did not rise with the spread of control-group risk (Table S3).
 
 ### Implications
 
@@ -128,15 +149,17 @@ Mantel-Haenszel fixed-effect tests on the two scales nearly coincide, but that a
 
 ### Limitations
 
-The plan was not registered and its timing cannot be verified. The data are one derived collection of Cochrane reviews whose selection, provenance and completeness we have not established. Only 2,877 of 11,903 binary analyses were eligible, mostly because most have fewer than three informative studies; including subgrouped analyses changed little. Analyses from one review often share studies, and only exact copies were removed. We did not know whether events were benefits or harms, and applied each method to every analysis, not the measure and model each review chose. Significance at 5% is a crude summary: in 90% of disagreements at least one z statistic was within 0.5 of the significance limit (post hoc). The importance thresholds are generic. The simulations take estimated effects as truth, and the matching factor was chosen after seeing the results. Whether disagreement exceeds what a constant effect produces remains unanswered, because the simulations barely responded to planted variation. The Mantel-Haenszel random-effects results come from our implementation. We did not study bivariate or binomial mixed models. No human has checked the analysis against the source reviews.
+This is a descriptive study: with no ground truth it cannot say which verdict is right, only how often two dichotomised tests differ, and its intervals, from resampling reviews, describe this collection and not Cochrane analyses in general. The plan was not registered and its timing cannot be verified. The data are one derived collection of Cochrane reviews whose selection, provenance and completeness we have not established. Only 2,877 of 11,903 binary analyses were eligible, mostly because most have fewer than three informative studies; including subgrouped analyses changed little. Analyses from one review often share studies, and only exact copies were removed. We did not know whether events were benefits or harms, and applied each method to every analysis, not the measure and model each review chose. Significance at 5% is a crude summary: in 90% of disagreements at least one z statistic was within 0.5 of the significance limit (post hoc). The importance thresholds are generic. The simulations take estimated effects as truth, and the matching factor was chosen after seeing the results. Whether disagreement exceeds what a constant effect produces remains unanswered, because the simulations barely responded to planted variation. The Mantel-Haenszel random-effects results come from our implementation, and a second implementation written by the same AI system from the same published algorithm reproduced them (Table S6); neither is Review Manager. We did not study bivariate or binomial mixed models. No human has checked the analysis against the source reviews.
 
 ## Conclusions
 
-The choice between RR and RD changed the significance verdict in roughly one inverse-variance random-effects meta-analysis in nine (one in ten without exact copies), with no case of significant effects in opposite directions. Simulated data with a constant effect also produced such differences. The rate was much lower with Mantel-Haenszel fixed-effect pooling, or when the RR counted the commoner outcome. Measure, event and method should be fixed together and in advance.
+The choice between RR and RD changed the significance verdict in 10 to 11% of inverse-variance random-effects meta-analyses (one in nine, or one in ten without exact copies), with no case of significant effects in opposite directions. This rate depended on the counted event (11.4% against 2.8%) and on the pooling method (0.5% for Mantel-Haenszel fixed effect, 10.4% to 13.3% for five others) to a similar degree; both are choices that a review makes, often without stating them. Simulated data with a constant effect also produced such differences. Measure, event and method should be fixed together and in advance.
 
 ## Declarations
 
 **Ethics approval and consent:** Not sought; the study used aggregate counts from published systematic reviews and involved no individual participant data [OWNER TO CONFIRM: that no approval is required at the author's institution].
+
+**Reporting guidelines:** The reporting items for meta-epidemiological studies [22] are addressed one by one in Table S7. The simulations follow the aims, data-generating mechanisms, estimands, methods and performance measures framework [23], laid out in Table S11. No guideline fits an analysis of this design exactly (STROBE concerns observational studies of people), so both are adaptations.
 
 **Funding:** [OWNER TO CONFIRM]
 
@@ -173,3 +196,5 @@ The choice between RR and RD changed the significance verdict in roughly one inv
 19. Deeks JJ, Higgins JPT, on behalf of the Cochrane Statistical Methods Group. Statistical algorithms in Review Manager. May 2022. Accessed 16 December 2026. Available from https://documentation.cochrane.org/revman-kb/files/210600101/210600103/1/1654774257333/Statistical_methods_in_revman.pdf
 20. Deeks JJ, Higgins JP, Altman DG, McKenzie JE, Veroniki AA, Simmonds M, editors. Chapter 10: Analysing data and undertaking meta-analyses (last updated November 2026). In: Higgins JP, Thomas J, Chandler J, Cumpston M, Li T, Page MJ, et al., editors. Cochrane Handbook for Systematic Reviews of Interventions, version 6.5.1. Cochrane; 2026. Accessed 16 December 2026. Available from https://www.cochrane.org/authors/handbooks-and-manuals/handbook/current/chapter-10
 21. Piaget-Rossel R, Taffé P. Meta-analysis of rare events under the assumption of a homogeneous treatment effect. Biom J. 2019;61(6):1557-1574. PMID: 31172565. doi: 10.1002/bimj.201800381
+22. Murad MH, Wang Z. Guidelines for reporting meta-epidemiological methodology research. Evid Based Med. 2017;22(4):139-142. PMID: 28701372. doi: 10.1136/ebmed-2017-110713
+23. Morris TP, White IR, Crowther MJ. Using simulation studies to evaluate statistical methods. Stat Med. 2019;38(11):2074-2102. PMID: 30652356. doi: 10.1002/sim.8086

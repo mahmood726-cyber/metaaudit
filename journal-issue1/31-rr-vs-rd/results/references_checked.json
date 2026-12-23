@@ -1,6 +1,6 @@
 {
- "n_references": 21,
- "n_supplement_references": 1,
+ "n_references": 23,
+ "n_supplement_references": 2,
  "n_failed": 0,
  "cited_not_listed": [],
  "listed_not_cited": [],
@@ -242,6 +242,30 @@
    "crossref_title": "Meta‐analysis of rare events under the assumption of a homogeneous treatment effect"
   },
   {
+   "n": 22,
+   "pmid": "28701372",
+   "doi": "10.1136/ebmed-2017-110713",
+   "ok": true,
+   "pubmed_title": "Guidelines for reporting meta-epidemiological methodology research.",
+   "title_match": 1.0,
+   "year_match": true,
+   "pubmed_doi": "10.1136/ebmed-2017-110713",
+   "doi_matches_pubmed": true,
+   "crossref_title": "Guidelines for reporting meta-epidemiological methodology research"
+  },
+  {
+   "n": 23,
+   "pmid": "30652356",
+   "doi": "10.1002/sim.8086",
+   "ok": true,
+   "pubmed_title": "Using simulation studies to evaluate statistical methods.",
+   "title_match": 1.0,
+   "year_match": true,
+   "pubmed_doi": "10.1002/sim.8086",
+   "doi_matches_pubmed": true,
+   "crossref_title": "Using simulation studies to evaluate statistical methods"
+  },
+  {
    "n": 0,
    "pmid": "28701372",
    "doi": "10.1136/ebmed-2017-110713",
@@ -252,6 +276,18 @@
    "pubmed_doi": "10.1136/ebmed-2017-110713",
    "doi_matches_pubmed": true,
    "crossref_title": "Guidelines for reporting meta-epidemiological methodology research"
+  },
+  {
+   "n": 0,
+   "pmid": "30652356",
+   "doi": "10.1002/sim.8086",
+   "ok": true,
+   "pubmed_title": "Using simulation studies to evaluate statistical methods.",
+   "title_match": 1.0,
+   "year_match": true,
+   "pubmed_doi": "10.1002/sim.8086",
+   "doi_matches_pubmed": true,
+   "crossref_title": "Using simulation studies to evaluate statistical methods"
   }
  ]
 }

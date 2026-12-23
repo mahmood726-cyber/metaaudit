@@ -1,0 +1,22 @@
+{
+ "published": {
+  "n": 2817,
+  "reviews": 372,
+  "pearson_r": -0.005,
+  "cluster_ci": [
+   -0.051,
+   0.036
+  ],
+  "resamples_used": 2000
+ },
+ "corrected": {
+  "n": 2156,
+  "reviews": 219,
+  "pearson_r": -0.051,
+  "cluster_ci": [
+   -0.083,
+   -0.005
+  ],
+  "resamples_used": 2000
+ }
+}

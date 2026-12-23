@@ -1,0 +1,22 @@
+ref,doi,pmid,crossref,pubmed,status
+1,10.1186/s13059-016-1044-7,27552985,resolved,agrees on DOI,DOI resolved
+2,10.1371/journal.pcbi.1008984,34329294,resolved,agrees on DOI,DOI resolved
+3,10.1186/s12874-017-0431-4,29179685,resolved,agrees on DOI,DOI resolved
+4,10.1001/jama.298.4.430,17652297,resolved,agrees on DOI,DOI resolved
+5,none (URL only),,n/a,n/a,"URL only, no DOI; journal page title matched"
+6,none (URL only),,n/a,n/a,"URL only, no DOI; journal page title matched"
+7,10.1016/0197-2456(86)90046-2,,resolved,no PMID given,DOI resolved
+8,10.1002/sim.791,,resolved,no PMID given,DOI resolved
+9,10.1002/sim.1262,,resolved,no PMID given,DOI resolved
+10,10.1186/1471-2288-14-25,24548571,resolved,agrees on DOI,DOI resolved
+11,10.1186/s12874-015-0091-1,26573817,resolved,agrees on DOI,DOI resolved
+12,10.1111/j.1467-985X.2008.00552.x,19381330,resolved,agrees on DOI,DOI resolved
+13,10.1136/ebmed-2017-110713,28701372,resolved,agrees on DOI,DOI resolved
+14,10.1016/S0140-6736(07)61602-X,,resolved,no PMID given,DOI resolved
+15,10.18637/jss.v036.i03,,resolved,no PMID given,DOI resolved
+16,10.1002/jrsm.1316,,resolved,no PMID given,DOI resolved
+17,10.1016/j.jclinepi.2004.11.024,15939227,resolved,agrees on DOI,DOI resolved
+18,10.1017/S0033291721003767,34749836,resolved,agrees on DOI,DOI resolved
+19,10.1186/s40359-016-0126-3,27241618,resolved,agrees on DOI,DOI resolved
+20,10.1371/journal.pone.0233107,32459806,resolved,agrees on DOI,DOI resolved
+21,10.1186/1471-2288-11-160,22114982,resolved,agrees on DOI,DOI resolved

@@ -20,7 +20,7 @@
 
 **Methods:** We re-read 595 Cochrane review data files with the old and a corrected program, checked the corrected data types against the study results that Cochrane stores, and repeated both articles' analyses. These checks were planned after the faults were found.
 
-**Results:** Of 21,288 analyses, 7,551 (35.5%) had been read as the wrong type of data and 17,587 (82.6%) had been combined with another analysis. The corrected reading reproduced 99.0% of 102,199 stored study results, against 61.7% before. The first article compared two ways of calculating a 95% confidence interval and reported that they disagreed about statistical significance in 8.2% of analyses; after correction this was 15.9% (95% interval 14.8 to 17.0). The figure depends on one of its method choices, a rule stopping the second interval from being narrower than a simpler one: without that rule it was 13.8% before and 15.0% after. In the second article, the typical ratio of the final to the early treatment effect changed from 0.66 to 0.76, the share of effects that shrank from 67.3% to 65.0%, and the share that reversed direction from 25.1% to 19.5%.
+**Results:** Of 21,288 analyses, 7,551 (35.5%) had been read as the wrong type of data and 17,587 (82.6%) had been combined with another analysis. The corrected reading reproduced 99.0% of 102,199 stored study results, against 61.7% before. The first article compared two ways of calculating a 95% confidence interval and reported that they disagreed about statistical significance in 8.2% of analyses; after correction this was 15.9% (95% interval 14.8 to 17.0). The two figures are for different sets of analyses (6,305 before and 13,249 after), because the faults changed which analyses exist. The figure depends on one of its method choices, a rule stopping the second interval from being narrower than a simpler one: without that rule it was 13.8% before and 15.0% after. In the second article, the typical ratio of the final to the early treatment effect changed from 0.66 to 0.76, the share of effects that shrank from 67.3% to 65.0%, and the share that reversed direction from 25.1% to 19.5%.
 
 **Conclusions:** Several published figures in both articles are wrong and need correction. Other known weaknesses of the original analyses remain. The author wrote the program and both articles and sits on the journal's editorial board, so independent editorial handling is required.
 
@@ -28,17 +28,17 @@
 
 Meta-research on the Cochrane Database of Systematic Reviews rests on software that turns each review's tables into analysable data. Errors at this step are easy to miss: the output is still numbers, the code still runs, and every later step treats the numbers as correct. In other fields, spreadsheet software silently converted gene names into dates, and the damage appeared in the supplementary files of many published papers [1,2]. In evidence synthesis, errors in extracting data from trials are frequent and can change conclusions [3,4].
 
-We wrote a loader for the Pairwise70 collection, which holds study-level data from Cochrane reviews, and used it in two short articles published in Synthēsis, on whose editorial board the author sits [5,6]. The first asked whether replacing the DerSimonian-Laird (DL) method [7] by restricted maximum likelihood (REML) with a Hartung-Knapp-Sidik-Jonkman (HKSJ) interval [8-10], floored so that it is never narrower than the usual (Wald) interval at the same between-study variance [11], and with a prediction interval [12], changes the conclusions of Cochrane meta-analyses; it reported that the significance verdict changed in 8.2% of analyses. The second asked whether early pooled effects shrink as evidence accumulates; it reported a median ratio of final to early effect of 0.66 and shrinkage in 67.3%. In December 2026 we found two faults in the loader. Here we describe them, measure how many analyses they touched, check a corrected rule against data stored in the collection, and recompute the figures of both articles. Only these two faults are corrected, so the corrected figures are re-analysed figures, not true values.
+The author wrote a loader for the Pairwise70 collection, which holds study-level data from Cochrane reviews, and used it in two short articles published in Synthēsis, on whose editorial board the author sits [5,6]. The first asked whether replacing the DerSimonian-Laird (DL) method [7] by restricted maximum likelihood (REML) with a Hartung-Knapp-Sidik-Jonkman (HKSJ) interval [8-10], floored so that it is never narrower than the usual (Wald) interval at the same between-study variance [11], and with a prediction interval [12], changes the conclusions of Cochrane meta-analyses; it reported that the significance verdict changed in 8.2% of analyses. The second asked whether early pooled effects shrink as evidence accumulates; it reported a median ratio of final to early effect of 0.66 and shrinkage in 67.3%. In December 2026 we found two faults in the loader. Here we describe them, measure how many analyses they touched, check a corrected rule against data stored in the collection, and recompute the figures of both articles. Only these two faults are corrected, so the corrected figures are re-analysed figures, not true values.
 
 ## Methods
 
 ### Design
 
-This is a re-analysis and software-validation study of secondary aggregate data. No reporting guideline fits it exactly; we used, by analogy, the topics of Murad and Wang [13] and the applicable STROBE items [14] (Supplement). No protocol was registered. The two article pipelines and the corrected loader were fixed in version control before the corrected results existed (details in the Supplement). The old results were already known, and the validation, the single-fault runs and all sensitivity analyses were chosen after the corrected headline was seen (post hoc).
+This is a re-analysis and software-validation study of secondary aggregate data. No reporting guideline fits it exactly; we used, by analogy, the topics of Murad and Wang [13] and the applicable STROBE items [14] (Supplement). No protocol was registered. The two article pipelines and the corrected loader were fixed in version control before the corrected results existed: `cochrane-modern-re` commit 1d0a84f (13 June 2026) and `mem-ecosystem-model` commit 91fb8ac (13 June 2026) for the two pipelines, and MetaAudit commit 18a3559 (8 December 2026, 19:21 UTC) for the corrected loader; the corrected outputs were written on 9 December 2026 (Supplement). The old results were already known, and the validation, the single-fault runs and all sensitivity analyses were chosen after the corrected headline was seen (post hoc). The check of the unmatched binary rows, the exclusion of those analyses and the review-resampled interval for the correlation in the second article were added on 22 December 2026, also post hoc.
 
 ### Corpus and faults
 
-We used the 595 review files of the Pairwise70 collection on the author's computer [OWNER TO CONFIRM: how and when the files were obtained, the licence and terms of use of the underlying Cochrane content, and whether the collection may be shared]: 595 files with 591 distinct Cochrane review identifiers (four reviews appear in two versions, both kept). The collection's README says 501 reviews; we could not reproduce that number. A **true analysis** is one combination of review, comparison (Analysis.group) and analysis number; there are 21,288.
+We used the 595 review files of the Pairwise70 collection on the author's computer [OWNER TO CONFIRM: how and when the files were obtained, the licence and terms of use of the underlying Cochrane content, and whether the collection may be shared]: 595 files with 591 distinct Cochrane review identifiers (four reviews appear in two versions, both kept). The collection's README says 501 reviews; we could not reproduce that number. A **corrected analysis** is one combination of review, comparison (Analysis.group) and analysis number, as the corrected rule defines it; there are 21,288. The type the corrected rule gives is called the corrected type. Neither is shown to be the true one: the validation below supports the type but cannot prove it.
 
 *Fault 1, data type.* The old loader called an analysis binary whenever the columns for event counts existed and held any non-missing value; failing that, continuous if the mean column held any value; failing that, generic inverse variance. Unused columns usually hold 0 rather than a missing value, so a continuous analysis was often read as binary data with no events in either arm. Its study effects then depend on the arm sizes, not on the outcome.
 
@@ -48,11 +48,11 @@ We used the 595 review files of the Pairwise70 collection on the author's comput
 
 ### Validation
 
-Cochrane stores an estimate for most study rows. For every such row we recomputed it from the raw columns under the type assigned by a rule, trying the effect measures of that type and keeping, for each analysis, the one that matched most rows (tolerance and measures in the Supplement). A wrong type rule cannot reproduce the stored value. This checks the data type, not the pooling.
+Cochrane stores an estimate for most study rows. For every such row we recomputed it from the raw columns under the type assigned by a rule, trying the effect measures of that type and keeping, for each analysis, the one that matched most rows (tolerance and measures in the Supplement). A wrong type rule cannot reproduce the stored value. This checks the data type, not the pooling. It cannot discriminate between the rules for binary analyses: the old and the corrected rule give the same type to all but one of them (Table 1), and because the best-matching measure is chosen per analysis from several, a high match rate is expected for any binary analysis whose type is right and is weak evidence by itself. The evidence that separates the rules lies in the continuous and generic inverse variance (GIV) rows (Table 2).
 
 ### Re-analysis of the first article
 
-For each analysis the article's pipeline computes a study effect (log odds ratio for binary data, mean difference for continuous data, the stored effect for generic inverse variance data) and requires at least two studies. It compares DL with a Wald interval (baseline) against REML with a floored HKSJ interval using t on k-1 degrees of freedom, where k is the number of studies. It records whether the verdict on significance changes (one 95% interval excludes no effect and the other does not), whether the direction of the pooled effect changes, and whether the two estimates differ by more than a minimal important difference (available for a minority of analyses). The old and corrected results had been produced with the old and corrected loader. We re-fitted both methods to every analysis in our own script using metafor [15], which reproduced the stored estimates and interval limits to within 1e-9 and the counts of verdict and direction changes exactly. Post hoc, we compared the baseline with eight further estimator and interval combinations, because variance estimators differ in bias and in how often they return zero [16]. We also ran the pipeline with one fault fixed at a time. Intervals for proportions come from resampling whole reviews (2,000 resamples), because analyses within a review are not independent.
+For each analysis the article's pipeline computes a study effect (log odds ratio for binary data, mean difference for continuous data, the stored effect for generic inverse variance data) and requires at least two studies. For binary data 0.5 is added to all four cells of a study when at least one cell is zero (the same rule in the validation, in the second article's script and, by its own function, in the first article's pipeline). It compares DL with a Wald interval (baseline) against REML with a floored HKSJ interval using t on k-1 degrees of freedom, where k is the number of studies. It records whether the verdict on significance changes (one 95% interval excludes no effect and the other does not), whether the direction of the pooled effect changes, and whether the two estimates differ by more than a minimal important difference (available for a minority of analyses). The old and corrected results had been produced with the old and corrected loader. We re-fitted both methods to every analysis in our own script using metafor [15], which reproduced the stored estimates and interval limits to within 1e-9 and the counts of verdict and direction changes exactly. Post hoc, we compared the baseline with eight further estimator and interval combinations, because variance estimators differ in bias and in how often they return zero [16]. We also ran the pipeline with one fault fixed at a time. Intervals for proportions come from resampling whole reviews (2,000 resamples), because analyses within a review are not independent.
 
 ### Re-analysis of the second article
 
@@ -60,15 +60,15 @@ The article's script groups rows by analysis and subgroup number, computes for g
 
 ### Use of AI
 
-An AI system (Claude, Anthropic, through Claude Code) wrote the analysis, checking and figure scripts, ran them and drafted the text, under the author's direction. Its checks of its own work are not independent human verification.
+An AI system (Claude, Anthropic, through Claude Code) wrote the analysis, checking and figure scripts, ran them and drafted the text, under the author's direction. Its checks of its own work are not independent human verification. In this paper "we" is a shorthand for the author together with the AI system working under the author's direction; the AI system is not an author, and the author alone is responsible for the content. "The author" is used where the author's own role matters (writing the loader and the two earlier articles, sitting on the editorial board).
 
 ## Results
 
 ### Analyses touched by the faults
 
-The old grouping produced 7,545 groups from the 21,288 true analyses; 3,844 (50.9%) combined two or more comparisons and 1,433 combined different data types. By the corrected rule the analyses are 11,903 binary, 7,861 continuous and 1,524 generic inverse variance; the old rule called 6,687 of the 7,545 groups binary (Table 1, Figure 1).
+The old grouping produced 7,545 groups from the 21,288 corrected analyses; 3,844 (50.9%) combined two or more comparisons and 1,433 combined different data types. By the corrected rule the analyses are 11,903 binary, 7,861 continuous and 1,524 generic inverse variance; the old rule called 6,687 of the 7,545 groups binary (Table 1, Figure 1).
 
-**Table 1.** Analyses touched by each fault (n = 21,288 true analyses).
+**Table 1.** Analyses touched by each fault (n = 21,288 corrected analyses).
 
 | Group | n | % |
 |---|---|---|
@@ -85,9 +85,9 @@ The old grouping produced 7,545 groups from the 21,288 true analyses; 3,844 (50.
 
 ### Validation of the corrected rule
 
-Under the corrected rule 99.0% of the 102,199 study rows with a stored estimate reproduced Cochrane's value (Table 2, Figure 2). All continuous and generic inverse variance rows matched; 1,005 binary rows did not, and we did not establish why.
+Under the corrected rule 99.0% of the 102,199 study rows with a stored estimate reproduced Cochrane's value (Table 2, Figure 2). For binary analyses the old rule scored the same 98.1%, so this check does not separate the rules there; the discriminating rows are the continuous and GIV ones, where the old rule reproduced 24.3% and 16.0% and the corrected rule all of them. All continuous and generic inverse variance rows matched; 1,005 binary rows (318 analyses) did not. Post hoc, we recomputed the Peto odds ratio from the four counts, which the main check had not done (it used only the stored observed-minus-expected and variance columns, which are empty for these rows): this reproduced 882 of the 1,005 rows, and in 245 of the 318 analyses every row matches a Peto odds ratio. The remaining 123 rows lie in 73 analyses, 117 of them with a zero cell, and we did not test why they differ (a zero-cell rule other than ours is the likely reason). Without the 318 analyses the verdict changed in 16.0% (2,085 of 13,015; 14.9 to 17.2) of corrected analyses and 8.2% (505 of 6,141; 7.2 to 9.3) of old ones, against 15.9% and 8.2% with them (Supplement).
 
-**Table 2.** Study rows reproducing Cochrane's stored estimate, by true data type.
+**Table 2.** Study rows reproducing Cochrane's stored estimate, by data type under the corrected rule.
 
 | Group | Analyses | Rows with a stored estimate | Matched, corrected rule (%) | Matched, old rule (%) |
 |---|---|---|---|---|
@@ -133,7 +133,7 @@ With only the type rule fixed the proportion was 13.4% (838 of 6,276); with only
 
 With the floor the rate was 21.6%, 19.0% and 17.0% for 2, 3 and 4 studies (original run 12.8%, 12.4% and 10.6%), and 11.2% (95% interval 9.8 to 12.6) for 5 or more (original run 6.0%, 5.1 to 7.0). The t interval on very few degrees of freedom explains why the level is high in small analyses, not why it rose: with the floor it also rose with five or more studies.
 
-The corrected run still pools rows from several subgroups. In the 9,773 analyses with a single overall estimate the verdict changed in 16.9%. Excluding the 1,383 continuous analyses stored as standardised mean differences, which the pipeline pools as raw mean differences, it changed in 15.8%. Treating binary outcomes as risk ratios gave 13.1% against 13.0% for odds ratios in the same analyses.
+The corrected run still pools rows from several subgroups. In the 9,773 analyses with a single overall estimate the verdict changed in 16.9%. Excluding the 1,383 continuous analyses stored as standardised mean differences, which the pipeline pools as raw mean differences, it changed in 15.8%. Treating binary outcomes as risk ratios gave 13.1% against 13.0% for odds ratios in the same analyses. This matters for the scale: in the validation the measure that reproduced most stored rows was the risk ratio in 9,829 of the 11,206 binary analyses (87.7%), the odds ratio in 1,258 (11.2%), the risk difference in 115 and the Peto odds ratio in 4, whereas the pipeline pools every binary analysis as a log odds ratio.
 
 ### Second article
 
@@ -157,11 +157,11 @@ The unchanged script reproduced the published output files exactly (3,651 veloci
 
 In the "Original run" column, median studies per year and the correlation of -0.005 come from the stored output files; they are not in the article. The other values are stated in the article.
 
-The article also reported that decay was independent of velocity (r = -0.002) and of the publication-bias score (r = +0.001), and that velocity and bias were weakly correlated (r = -0.19). On the published data we obtain -0.005 for velocity with the decay ratio (95% interval -0.04 to 0.03; the article's figure legend gives 2,650 complete cases, those that also had a bias score), and on the corrected data -0.051 (-0.09 to -0.01, not allowing for clustering by review): still a very small correlation. The article's statements that decay is uncorrelated with velocity, with |r| below 0.01 in its figure legend, do not hold for the corrected data. Correlations involving the bias score were not recomputed. The article's title and abstract refer to 501 reviews; its own text gives 415 for the velocity trajectories, which matches its output files, and 336 contribute after correction.
+The article also reported that decay was independent of velocity (r = -0.002) and of the publication-bias score (r = +0.001), and that velocity and bias were weakly correlated (r = -0.19). On the published data we obtain -0.005 for velocity with the decay ratio (95% interval -0.04 to 0.03; the article's figure legend gives 2,650 complete cases, those that also had a bias score), and on the corrected data -0.051 (-0.09 to -0.01, not allowing for clustering by review): still a very small correlation. Post hoc, resampling whole reviews (2,000 resamples) gives -0.051 to 0.036 for the published data and -0.083 to -0.005 for the corrected data, so the corrected correlation stays negative but its interval almost reaches zero. The article's statements that decay is uncorrelated with velocity, with |r| below 0.01 in its figure legend, do not hold for the corrected data. Correlations involving the bias score were not recomputed. The article's title and abstract refer to 501 reviews; its own text gives 415 for the velocity trajectories, which matches its output files, and 336 contribute after correction.
 
 ## Discussion
 
-The type rule failed because it asked which columns exist, not what they hold, in data where unused columns are filled with zeros, and the grouping fault compounded it. Together they touched about nine in ten analyses. In the first article the share of changed verdicts is 15.9% against the published 8.2% with its floor, and 15.0% against 13.8% without it. About two thirds of the changes occur in analyses with two to four studies, where the t critical value on one to three degrees of freedom makes a change likely, although with the floor the rise after correction is also seen with five or more studies. We have not explained the whole difference between the old and corrected rates (Supplement). The second article's central finding of shrinkage survives, with a smaller average shrinkage and fewer sign reversals.
+The type rule failed because it asked which columns exist, not what they hold, in data where unused columns are filled with zeros, and the grouping fault compounded it. Together they touched about nine in ten analyses. In the first article the share of changed verdicts is 15.9% against the published 8.2% with its floor, and 15.0% against 13.8% without it. About two thirds of the changes occur in analyses with two to four studies (67.8%, 1,430 of 2,108; Supplement, Estimators and intervals), where the t critical value on one to three degrees of freedom makes a change likely, although with the floor the rise after correction is also seen with five or more studies. We have not explained the whole difference between the old and corrected rates (Supplement). The second article's central finding of shrinkage survives, with a smaller average shrinkage and fewer sign reversals.
 
 ### A general lesson
 
@@ -169,7 +169,7 @@ Three features made the fault silent. The wrong type produced numbers, not error
 
 ### Relation to earlier work
 
-Our searches were targeted, not systematic, and found no study of errors of this kind in code that reads extracted data.
+Our searches were targeted, not systematic, and found no study of errors of this kind in code that reads extracted data. Related work concerns other points in the chain from trial report to pooled estimate. In a re-extraction of the data of 34 reviews of one Cochrane group, errors were found in 20, and all errors in handling the data changed summary results but none changed a review conclusion [17]. In an umbrella review of meta-analyses of depression and inflammatory biomarkers, 118 of 521 primary studies (22.6%) had extraction errors and 11 of 37 pooled effect sizes changed by more than 0.1 after correction [18]. In 33 psychology meta-analyses, almost half of 500 sampled primary effect sizes (224) could not be reproduced from the reported information, with small discrepancies in means, intervals or heterogeneity estimates in 13 of the 33 [20], and the sharing of data and calculations has been proposed as a remedy [19]. Those studies examine what people extract or report; ours examines software that reads the stored data afterwards. The collection read here also has features that make a silent fault consequential: most analyses of the Cochrane Database of Systematic Reviews hold few studies, the median being three in a 2008 sample [21], and a type or grouping fault changes the number of studies directly.
 
 ### Implications for the published articles
 
@@ -181,7 +181,7 @@ Table 6 lists the statements that the corrected analysis affects. The study does
 |---|---|---|---|
 | First: significance verdict changes | 8.2% | 15.9% (95% interval 14.8 to 17.0) | Wrong; replace |
 | First: "one in twelve" analyses change verdict | one in twelve | about one in six | Wrong; replace |
-| First: direction changes | 0.6% | 0.5% | Both small; wording to be checked |
+| First: direction changes | 0.6% | 0.5% (62 of 13,249) | Little changed. The article's 0.6% was found in its text, but the sentence around it was not compared with this row; the owner is to check that it needs no change |
 | First: clinically important changes | 3.9% | 2.9% (38 of 1,332) | Changed; rests on few analyses |
 | First: analyses and reviews | 6,386; 582 | 13,308; 571 | Wrong; replace |
 | First: effect concentrated in analyses with few studies | stated | 19.9% with fewer than 5 studies, 4.8% with 20 or more | Holds |
@@ -207,9 +207,11 @@ Table 6 lists the statements that the corrected analysis affects. The study does
 
 **Scope of the correction.** Only type and grouping were fixed. The pipeline still pools rows from several subgroups in 26.6% of analyses, pools standardised mean differences as raw mean differences, and pools every binary analysis as a log odds ratio. The rates are those of a pipeline corrected on two points, not true rates.
 
-**Validation.** 733 analyses have no stored estimate, and 318 binary analyses have rows our formulas do not reproduce. The check would pass a type error that left the stored estimate reproducible. A sample of 30 analyses for comparison with the published forest plots has not been checked by hand.
+**Validation.** 733 analyses have no stored estimate, and 318 binary analyses have rows our main formulas do not reproduce; the Peto odds ratio computed from counts explains most of them, but 123 rows in 73 analyses remain unexplained. The pipeline pools every binary analysis as an ordinary log odds ratio, including the Peto analyses. The check would pass a type error that left the stored estimate reproducible. A sample of 30 analyses for comparison with the published forest plots has not been checked by hand.
 
 **Partial recomputation.** The reproducibility comparison in the first article, and the bias score and composite index in the second, were not recomputed; the second article's own input folder is absent. Figures in the articles that were drawn from the old data were not redrawn here. Other projects that import the old loader were not recomputed.
+
+**Open items and their class.** Several points need a person other than the author and cannot be closed by the analysis (class H, a short human step). H1: the facts marked [OWNER TO CONFIRM] (authors, funding, ethics wording, provenance and licence of the data, repository and archive, CRediT roles, wording on AI use, how the two articles are corrected). H2: an independent handling editor must be named, since the author sits on the editorial board and wrote the loader and both articles; correction notices for [5,6] are an editorial decision. H3: the 30 analyses in the sample file have not been compared by hand with the published forest plots. H4: no second person has re-run the work on a second machine. H5: whether other projects that import the old loader need their own corrections is not settled. H6: the sentence around the first article's direction-change figure (0.6%) was not compared with Table 6. No point is class X (one that would invalidate the study).
 
 **Independence.** One person wrote the loader, both articles and this re-analysis, the comparisons were chosen after the fault was found, and no outside person has checked the work. All runs were on one computer.
 
@@ -235,7 +237,7 @@ DL, DerSimonian-Laird; HKSJ, Hartung-Knapp-Sidik-Jonkman; REML, restricted maxim
 
 **Data availability:** Per-analysis results (identifiers, assigned types, fault flags, validation results and verdicts) accompany the code. Study-level data come from Cochrane reviews and are not redistributed; each review can be found by its identifier in the Cochrane Library. [OWNER TO CONFIRM: repository, DOI and licence, and whether Pairwise70 may be cited or shared.]
 
-**Code availability:** All scripts are in `code/`, with result files in `results/`: the old and corrected loaders (`loader_old.py`, `loader_fixed.py`), the analysis scripts numbered in run order, the number check (`12_verify_numbers.py`) and the check of the published articles' values (`20_published_articles.py`). Python 3.13 and R 4.6.0 with metafor 5.0.1 were used. [OWNER TO CONFIRM: public repository and archived DOI.]
+**Code availability:** All scripts are in `code/`, with result files in `results/`: the old and corrected loaders (`loader_old.py`, `loader_fixed.py`), the analysis scripts numbered in run order, the number check (`12_verify_numbers.py`) and the check of the published articles' values (`20_published_articles.py`). Python 3.13 and R 4.6.0 with metafor 5.0.1 were used. Automated tests (`tests/`, run with pytest) check the type and grouping rules on small constructed fixtures and run the number check. [OWNER TO CONFIRM: public repository and archived DOI.]
 
 **Use of AI:** See Methods. AI is not an author. [OWNER TO CONFIRM wording, and that the author has checked the content and takes responsibility for it.]
 
@@ -243,17 +245,17 @@ DL, DerSimonian-Laird; HKSJ, Hartung-Knapp-Sidik-Jonkman; REML, restricted maxim
 
 ## Supplementary material
 
-One supplementary document: further methods, further results (Tables S1 and S2, Figures S1 to S3) and reporting topics (Table S3).
+One supplementary document: further methods, further results (Tables S1 and S2, Figures S1 to S3) and reporting topics (Table S3). The main text has Figures 1 and 2; Figures S1 to S3 are used only in the supplement. Alt text for every figure is kept as a separate field in `figures/alt_text.md`, apart from the legends.
 
 ## Figure legends and figures
 
 ![Two bar charts. A: of 21,288 analyses, 2,300 (10.8 per cent) were touched by neither fault, 1,401 (6.6) by the data type fault only, 11,437 (53.7) by merging only and 6,150 (28.9) by both. B: the old rule read 6,267 continuous and 1,219 generic inverse variance analyses as binary, 64 generic inverse variance as continuous and 1 binary as continuous.](figures/figure1_faults.png)
 
-**Figure 1.** Analyses touched by each fault. A: by fault class. B: data type misreads by type pair (true type read as old type).
+**Figure 1.** Analyses touched by each fault. A: by fault class. B: data type misreads by type pair (type under the corrected rule, read as old type).
 
 ![Grouped bars of the percentage of study rows reproducing Cochrane's stored estimate, old rule against corrected rule. Binary analyses: 98.1 and 98.1. Continuous: 24.3 and 100. Generic inverse variance: 16.0 and 100.](figures/figure2_validation.png)
 
-**Figure 2.** Study rows reproducing Cochrane's stored study estimate, by true data type, under the old and the corrected rule.
+**Figure 2.** Study rows reproducing Cochrane's stored study estimate, by data type under the corrected rule, under the old and the corrected rule.
 
 ## References
 
@@ -273,3 +275,8 @@ One supplementary document: further methods, further results (Tables S1 and S2, 
 14. von Elm E, Altman DG, Egger M, Pocock SJ, Gøtzsche PC, Vandenbroucke JP. The Strengthening the Reporting of Observational Studies in Epidemiology (STROBE) statement: guidelines for reporting observational studies. Lancet. 2007;370:1453-1457. doi:10.1016/S0140-6736(07)61602-X.
 15. Viechtbauer W. Conducting meta-analyses in R with the metafor package. J Stat Softw. 2010;36(3):1-48. doi:10.18637/jss.v036.i03.
 16. Langan D, Higgins JPT, Jackson D, Bowden J, Veroniki AA, Kontopantelis E, et al. A comparison of heterogeneity variance estimators in simulated random-effects meta-analyses. Res Synth Methods. 2019;10:83-98. doi:10.1002/jrsm.1316.
+17. Jones AP, Remmington T, Williamson PR, Ashby D, Smyth RL. High prevalence but low impact of data extraction and reporting errors were found in Cochrane systematic reviews. J Clin Epidemiol. 2005;58:741-742. doi:10.1016/j.jclinepi.2004.11.024. PMID: 15939227.
+18. Lee S, Lee KH, Park KM, Park SJ, Kim WJ, Lee J, et al. Impact of data extraction errors in meta-analyses on the association between depression and peripheral inflammatory biomarkers: an umbrella review. Psychol Med. 2023;53:2017-2030 (published online 2021). doi:10.1017/S0033291721003767. PMID: 34749836.
+19. Lakens D, Hilgard J, Staaks J. On the reproducibility of meta-analyses: six practical recommendations. BMC Psychol. 2016;4:24. doi:10.1186/s40359-016-0126-3. PMID: 27241618.
+20. Maassen E, van Assen MALM, Nuijten MB, Olsson-Collentine A, Wicherts JM. Reproducibility of individual effect sizes in meta-analyses in psychology. PLoS One. 2020;15:e0233107. doi:10.1371/journal.pone.0233107. PMID: 32459806.
+21. Davey J, Turner RM, Clarke MJ, Higgins JPT. Characteristics of meta-analyses and their component studies in the Cochrane Database of Systematic Reviews: a cross-sectional, descriptive analysis. BMC Med Res Methodol. 2011;11:160. doi:10.1186/1471-2288-11-160. PMID: 22114982.

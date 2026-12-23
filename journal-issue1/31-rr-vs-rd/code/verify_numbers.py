@@ -34,6 +34,17 @@ def iv(r):
     return f"{f(r.lo)} to {f(r.hi)}"
 
 
+def worked_rows(W):
+    """Rows of Table 3 (invented example) from results/worked_example.json."""
+    rows = []
+    for i, st in enumerate(W["studies"]):
+        rows.append(f"| {st['id']} | {st['events_treated']}/{st['n_treated']} | {st['events_control']}/{st['n_control']} | "
+                    f"{W['study_RR'][i]:.2f} | {100 * W['study_RD'][i]:.0f} | {100 * W['weight_share_RR'][i]:.1f} | {100 * W['weight_share_RD'][i]:.1f} |")
+    pooled = (f"| Pooled | | | {W['pooled_RR']:.2f} ({W['RR_lo']:.2f} to {W['RR_hi']:.2f}) | "
+              f"{100 * W['pooled_RD']:.1f} ({100 * W['RD_lo']:.1f} to {100 * W['RD_hi']:.1f}) | 100 | 100 |")
+    return rows, pooled
+
+
 def planted_checks(add):
     pl = js("sim_planted.json")
     T = pl["scenarios"]
@@ -105,10 +116,10 @@ def build_checks():
     # abstract
     add(f"We re-analysed {n:,} Cochrane meta-analyses")
     add(f"Significance verdicts differed in {f(prim.est['sigx'])}% of analyses (95% interval {iv(prim.loc['sigx'])}), and in {f(o1['sigx']['est'])}% without exact copies of analyses (post hoc).")
-    add(f"Direction differed in {f(prim.est['dir'])}% ({iv(prim.loc['dir'])})")
-    add(f"in {f(prim.est['thr'])}% ({iv(prim.loc['thr'])}).")
-    add(f"Five of six pooling methods gave significance disagreement of {f(min(five))}% to {f(max(five))}%; Mantel-Haenszel fixed-effect pooling, where both measures share one numerator, gave {f(mh.est)}%.")
-    add(f"Post hoc, disagreement was {pc(rar['recoded_to_rarer'])}% when the risk ratio always counted the rarer outcome and {pc(rar['recoded_to_commoner'])}% when it always counted the commoner one, as arithmetic largely predicts.")
+    add(f"Direction differed in {f(prim.est['dir'])}% ({iv(prim.loc['dir'])}), but in {f(first.est['dir'])}% when only the first analysis of each review was used, so that result is not stable.")
+    add(f"The importance verdict differed in {f(prim.est['thr'])}% ({iv(prim.loc['thr'])}).")
+    add(f"Five of six pooling methods gave significance disagreement of {f(min(five))}% to {f(max(five))}%; Mantel-Haenszel fixed-effect pooling gave {f(mh.est)}%.")
+    add(f"Post hoc, disagreement was {pc(rar['recoded_to_rarer'])}% when the risk ratio always counted the rarer outcome and {pc(rar['recoded_to_commoner'])}% when it always counted the commoner one.")
     # introduction, methods
     add(f"{int(elig.binary_analyses):,} analyses were binary")
     add(f"It found the same {py['n_eligible_python']:,} analyses")
@@ -122,7 +133,6 @@ def build_checks():
     add(f"Of {int(elig.binary_analyses):,} binary analyses, {int(elig.k_p1_ge3):,} had at least three informative studies and {n:,} of these")
     add(f"They came from {int(elig.reviews_cd)} reviews. The median number of studies was {k.median():.0f} (interquartile range {k.quantile(.25):.0f} to {k.quantile(.75):.0f}), "
         f"{int(elig.analyses_with_zero_cell):,} analyses had at least one zero cell, and the median control-group risk was {f(ctrl.median_ctrl_mean)}%.")
-    add(f"from {int(elig.binary_analyses):,} binary analyses to {n:,} analysed")
     # main results
     add(f"opposite signs in {int(prim.num['dir'])} analyses ({f(prim.est['dir'])}%)")
     add(f"Significance verdicts differed in {int(prim.num['sigx'])} analyses ({f(prim.est['sigx'])}%): the RR alone was significant in {int(prim.num['sig1only'])} and the RD alone in {int(prim.num['sig2only'])}.")
@@ -176,6 +186,37 @@ def build_checks():
     s_all = sens[(sens.analysis == "S-all (no subgroup rule)") & (sens.measure == "sigx")].est.iloc[0]
     assert abs(s_all - prim.est["sigx"]) < 0.02                                                   # "changed little"
     assert abs(1 / prim.est["sigx"] - 9) < 0.5                                                    # "one in nine"
+    # added 23 December 2026 (F items of REVIEW_fresh_22dec.md)
+    zc, iim, W = js("z_share_check.json"), js("independent_mh_random.json"), js("worked_example.json")
+    assert abs(zc["share"] - zshare) < 0.005 and zc["n_discordant"] == prim.num["sigx"]                    # recomputed from primary_set.csv
+    assert iim["verdict_mismatch_RR"] == iim["verdict_mismatch_RD"] == 0 and iim["n_compared"] == mr["sig"]["n"]
+    assert iim["sigx_python"] == mr["sig"]["num"] == iim["sigx_R"] and iim["dir_python"] == iim["dir_R"] == mr["dir"]["num"]
+    assert max(iim["max_abs_diff_est_RR"], iim["max_abs_diff_est_RD"]) < 1e-9
+    assert round(100 * prim.est["sigx"]) == 11 and round(100 * o1["sigx"]["est"]) == 10                 # "10 to 11%"
+    assert abs(min(five) - 0.104) < 1e-3 and abs(max(five) - 0.133) < 1e-3
+    add(f"In {100 * zshare:.0f}% of disagreements at least one z statistic was within 0.5 of the significance limit (post hoc). The measures were never both")
+    add(f"{100 * zshare:.0f}% of disagreements at least one z statistic was within 0.5 of the significance limit (post hoc).")
+    add(f"Simulations with a constant effect, calibrated post hoc, also produced disagreement ({f(rrm.sigx)}% and {f(rdm.sigx)}%; {f(mnull.sigx)}% with no effect)")
+    add("10 to 11% of analyses (one in nine to one in ten) were significant on one measure only.")
+    add("This depended on which outcome the risk ratio counted as much as on the pooling method.")
+    add("10 to 11% of Cochrane analyses (one in nine, or one in ten without exact copies).")
+    add(f"10 to 11% of inverse-variance random-effects meta-analyses (one in nine, or one in ten without exact copies)")
+    add(f"This rate depended on the counted event ({pc(rar['recoded_to_rarer'])}% against {pc(rar['recoded_to_commoner'])}%) and on the pooling method ({f(mh.est)}% for Mantel-Haenszel fixed effect, {f(min(five))}% to {f(max(five))}% for five others)")
+    A = mech["attrition"]
+    assert A["usable_rows_lt3"] + A["k_p1_lt3_because_dz"] == int(elig.k_lt3) and A["multi_sub"] + A["dup_only"] == int(elig.not_single) and A["k_ge3"] - int(elig.not_single) == n
+    add(f"Of {A['binary']:,} binary analyses, {int(elig.k_lt3):,} were excluded because fewer than three studies remained ({A['usable_rows_lt3']:,} had fewer than three studies with usable counts; {A['k_p1_lt3_because_dz']} fell below three")
+    add(f"leaving {A['k_ge3']:,}. Of these, {int(elig.not_single):,} were excluded ({A['multi_sub']:,} with two or more subgroups, {A['dup_only']} with a study listed twice), leaving {n:,} analyses from {int(elig.reviews_cd)} reviews.")
+    add(f"{A['binary']:,} binary analyses; {int(elig.k_lt3):,} excluded for fewer than three studies with usable counts and information on the risk ratio, leaving {A['k_ge3']:,}; {int(elig.not_single):,} excluded for two or more subgroups or a study listed twice, leaving {n:,} analysed.")
+    rows, pooled = worked_rows(W)
+    for r_ in rows + [pooled]:
+        add(r_)
+    assert W["RR_p"] < 0.05 < W["RD_p"]
+    assert W["weight_share_RR"][3] < 0.005 and 0.4 < W["weight_share_RD"][3] < 0.6               # study D: "almost no weight ... about half"
+    add("as we read it on 23 December 2026")
+    add(f"In {100 * zshare:.0f}% of the disagreements at least one z statistic was within 0.5 of the limit (post hoc). The {f(prim.est['sigx'])}% therefore")
+    add("a second implementation written by the same AI system from the same published algorithm reproduced them (Table S6)")
+    add("Table 3 shows an invented example (not from any review) with four studies.")
+    add("Here the RR is significant and the RD is not.")
     planted_checks(add)
     return c
 

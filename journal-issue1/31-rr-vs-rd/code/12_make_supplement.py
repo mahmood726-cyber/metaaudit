@@ -100,17 +100,18 @@ def detail(parts, x, post, pp):
               f"and switching from REML to DerSimonian-Laird changed the RR verdict in {y('RR: REML vs DerSimonian-Laird')}%. Larger changes came from applying the Hartung-Knapp adjustment to the RR ({y('RR: REML without vs with Hartung-Knapp')}%), "
               f"from moving the RR from REML to Mantel-Haenszel fixed-effect pooling ({y('RR: REML random effects vs Mantel-Haenszel fixed effect')}%; {y('RD: REML random effects vs Mantel-Haenszel fixed effect')}% for the RD), "
               f"and from counting non-events instead of events in the RR ({y('RR of events vs RR of non-events, REML')}%).",
-              "![dot plot of twelve comparisons of analytic choices.](figures/fig4_comparisons.png)",
+              "![Dot plot with 95% intervals of the share of analyses with differing significance verdicts for thirteen comparisons of analytic choices. RR against RD (orange) ranges from 0.5% under Mantel-Haenszel fixed effect to 13.3% under REML with Hartung-Knapp, with 10.9% for the primary analysis; other choices (blue) range from 2.4% to 17.1%.](figures/fig4_comparisons.png)",
               "**Figure S1.** Share of analyses in which the significance verdict differs between two analytic choices. Orange: RR against RD. Blue: other choices.",
-              "![two scatter plots of z statistics, RR against RD; broad cloud under inverse-variance random effects, close to a line under Mantel-Haenszel fixed effect.](figures/fig3_zscores.png)",
+              "![Two scatter plots of the z statistic of the risk difference against that of the risk ratio, with dashed lines at the 5% significance limits. Panel A, inverse-variance random effects: a broad cloud around the diagonal, with the analyses of differing verdicts (orange) clustered near the dashed lines. Panel B, Mantel-Haenszel fixed effect: points lie almost exactly on the diagonal, with few differing verdicts.](figures/fig3_zscores.png)",
               "**Figure S2.** Verdict on the RR plotted against verdict on the RD for every analysis. z is the estimate divided by its standard error; dashed lines mark the 5% significance limits; values beyond 8 are drawn at the edge.",
-              "![grouped bar chart of observed and simulated disagreement in three groups of control-group risk spread.](figures/fig2_simulation.png)",
+              "![Grouped bar chart of the percentage of analyses with differing significance verdicts, observed and simulated (one true risk ratio, one true risk difference, no effect), in three groups by standard deviation of control-group risk: 0.05 or less, above 0.05 to 0.10, above 0.10. Simulated bars for a common effect are within about 4 points of the observed bars; simulated bars with no effect are about 3 to 4%.](figures/fig2_simulation.png)",
               "**Figure S3.** Observed disagreement in significance and disagreement in the signal-matched simulations (post hoc), by spread of control-group risk, all 2,877 analyses."]
 
 
 def main():
     cmp_ = json.loads((RES / "compare_runs.json").read_text(encoding="utf-8"))
     py = json.loads((RES / "independent_python.json").read_text(encoding="utf-8"))
+    imh = json.loads((RES / "independent_mh_random.json").read_text(encoding="utf-8"))
     post = json.loads((RES / "posthoc.json").read_text(encoding="utf-8"))
     parts = ["# Supplement", "Risk ratio or risk difference? A meta-epidemiological study of how often statistical significance depends on the measure in 2,877 re-pooled Cochrane analyses."]
 
@@ -207,7 +208,13 @@ def main():
                   ["Significance verdicts that differ, random effects (RR, RD)", f"{py['re_RR_verdict_mismatch']}, {py['re_RD_verdict_mismatch']}"],
                   ["Significance verdicts that differ, Mantel-Haenszel fixed effect (RR, RD)", f"{py['mh_RR_verdict_mismatch']}, {py['mh_RD_verdict_mismatch']}"],
                   ["Stored study RRs reproduced from counts", f"{py['stored_rr_rows_reproduced']:,} of {py['stored_rr_rows_checked']:,}"],
+                  ["Mantel-Haenszel random effects (post hoc, code/17): analyses compared", f"{imh['n_compared']:,}"],
+                  ["Mantel-Haenszel random effects: largest difference in estimate, RR (log), RD", f"{imh['max_abs_diff_est_RR']:.1e}, {imh['max_abs_diff_est_RD']:.1e}"],
+                  ["Mantel-Haenszel random effects: significance verdicts that differ (RR, RD)", f"{imh['verdict_mismatch_RR']}, {imh['verdict_mismatch_RD']}"],
+                  ["Mantel-Haenszel random effects: analyses with one significant, one not (Python, R)", f"{imh['sigx_python']}, {imh['sigx_R']}"],
+                  ["Mantel-Haenszel random effects: analyses with opposite direction (Python, R)", f"{imh['dir_python']}, {imh['dir_R']}"],
               ]),
+              "The Mantel-Haenszel random-effects rows compare a second implementation, written in Python by the same AI system from the same published algorithm (Review Manager statistical algorithms, reference 19) and run on the raw files, with the R implementation in code/14_posthoc_panel.R. Agreement shows that the two programs compute the same specification; it does not show that Review Manager gives the same numbers.",
               f"With a 0.5 correction also applied inside the Mantel-Haenszel fixed-effect pooled estimate (which then exists for all {py['mh_python']['n']:,} analyses), disagreement was {pct(py['mh_python']['sigx'])}%."]
 
     pp = json.loads((RES / "posthoc_panel.json").read_text(encoding="utf-8"))
@@ -276,6 +283,20 @@ def main():
                     f"An exact copy has identical two-by-two counts in every informative study as an earlier analysis of the same review (any version). {num(x['analyses_in_a_set_with_copies'])} analyses belonged to a set with at least one copy; {num(x['analyses_removed'])} were removed. Mantel-Haenszel rows use the analyses with a defined estimate. Simulations were not re-run."]
 
     detail(parts, x, post, pp)
+
+
+    parts += ["## Table S11. Simulation studies reported by aims, data-generating mechanisms, estimands, methods and performance measures (Morris, White and Crowther, 2019)",
+              table(["Element", "Planned run (Table S4a)", "Post hoc runs (Tables S4b and S10)"], [
+                  ["Aims", "How often the RR and RD verdicts differ when the true effect is the same in every study, compared with the observed rate", "The same, with effects scaled so that the frequency of significance matched the data; whether the simulations respond to planted between-study variation (positive control)"],
+                  ["Data-generating mechanisms", "1,500 sampled analyses; observed study sizes; binomial counts; control-group risks from the data; one common RR or RD equal to the pooled estimate; no effect", "All 2,877 analyses; control-group risks smoothed as (events + 0.5)/(participants + 1); common log RR or RD equal to the pooled estimate multiplied by 1, 0.8, 0.7 or 0.6; no effect; planted normal study effects (SD 0.1, 0.3, 0.5 on the log RR; 0.01, 0.03, 0.05 on the RD)"],
+                  ["Estimands", "Proportion of simulated analyses with differing significance verdicts, and with opposite directions", "The same; and observed minus simulated proportion"],
+                  ["Methods evaluated", "Inverse-variance REML random effects for both measures (own implementation)", "The same"],
+                  ["Performance measures", "Proportion with differing verdicts; Monte Carlo standard error", "The same; rise in disagreement with planted variation against a rule of 1.5 points written before the run"],
+                  ["Replicates and seeds", "100 replicates per analysis; seeds set in code/03_sim.R", "40 replicates per analysis; seeds set in code/03c_sim_matched.R and code/16_sim_planted.R"],
+                  ["Software", "R 4.6.0", "R 4.6.0"],
+                  ["Limits", "Found flawed (more often significant than the observed data; no event could be given to a study with no control events under a common RR)", "Estimated effects are taken as truth; the factor 0.7 was chosen after seeing results; the positive control failed, so the simulations cannot show whether effects varied"],
+              ]),
+              "Reference: Morris TP, White IR, Crowther MJ. Using simulation studies to evaluate statistical methods. Stat Med. 2019;38(11):2074-2102. PMID: 30652356. doi: 10.1002/sim.8086"]
 
     parts += ["## Literature search",
               "This was a targeted search, not a systematic review. On 9 December 2026: 30 PubMed queries and 5 queries each of Crossref and OpenAlex "

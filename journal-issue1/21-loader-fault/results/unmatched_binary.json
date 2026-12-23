@@ -1,0 +1,68 @@
+{
+ "analyses": 318,
+ "reviews": 64,
+ "rows_unmatched_main": 1005,
+ "best_measure_counts": {
+  "PetoOR_from_counts": 245,
+  "RR": 51,
+  "OR": 22
+ },
+ "analyses_all_rows_match_with_peto_counts": 245,
+ "analyses_best_is_peto": 245,
+ "rows_matched_with_peto_added": 1548,
+ "rows_total": 1671,
+ "rows_still_unmatched": 123,
+ "still_unmatched_with_zero_cell": 117,
+ "analyses_with_row_still_unmatched": 73,
+ "binary_rows_total": 52903,
+ "binary_rows_matched_with_peto_added": 52780,
+ "corrected_all": {
+  "n": 13249,
+  "flips": 2108,
+  "pct": 15.91,
+  "ci": [
+   14.8,
+   17.0
+  ]
+ },
+ "corrected_without": {
+  "n": 13015,
+  "flips": 2085,
+  "pct": 16.02,
+  "ci": [
+   14.9,
+   17.2
+  ]
+ },
+ "corrected_only_these": {
+  "n": 234,
+  "flips": 23,
+  "pct": 9.83,
+  "ci": [
+   2.7,
+   17.4
+  ]
+ },
+ "corrected_loaded_in_set": 234,
+ "corrected_loaded_total": 13308,
+ "old_all": {
+  "n": 6305,
+  "flips": 514,
+  "pct": 8.15,
+  "ci": [
+   7.2,
+   9.1
+  ]
+ },
+ "old_without": {
+  "n": 6141,
+  "flips": 505,
+  "pct": 8.22,
+  "ci": [
+   7.2,
+   9.3
+  ]
+ },
+ "old_groups_in_set": 168,
+ "old_groups_total": 6386
+}

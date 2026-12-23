@@ -35,10 +35,10 @@ fx = [vs["fixed_rule_by_type"][t]["row_match_pct"] for t in types]
 mis = vs["misread_under_old_rule"]; tot_old = vs["all_under_old_rule"]["row_match_pct"]
 # old rule on all rows, by TRUE type: need per-type; read from csv
 V = pd.read_csv(R / "validation_by_analysis.csv"); old = [100 * V[V.fixed_type == t].old_match.sum() / V[V.fixed_type == t].n_assess.sum() for t in types]
-x = np.arange(3); ax.bar(x - w/2, old, w, color=C["verm"], label="Old rule"); ax.bar(x + w/2, fx, w, color=C["blue"], label="Fixed rule")
+x = np.arange(3); ax.bar(x - w/2, old, w, color=C["verm"], label="Old rule"); ax.bar(x + w/2, fx, w, color=C["blue"], label="Corrected rule")
 for i in range(3): ax.text(x[i] - w/2, old[i] + 1, f"{old[i]:.1f}", ha="center", fontsize=8); ax.text(x[i] + w/2, fx[i] + 1, f"{fx[i]:.1f}", ha="center", fontsize=8)
-ax.set_xticks(x); ax.set_xticklabels(["Binary", "Continuous", "Generic inverse\nvariance"]); ax.set_ylim(0, 112); ax.set_ylabel("Study rows reproducing Cochrane's\nstored estimate (%)"); ax.legend(frameon=False, loc="lower right", fontsize=8)
-ax.set_xlabel("True data type (by the fixed rule)"); fig.tight_layout(); fig.savefig(F / "figure2_validation.png", dpi=300); plt.close(fig)
+ax.set_xticks(x); ax.set_xticklabels(["Binary", "Continuous", "Generic inverse\nvariance"]); ax.set_ylim(0, 112); ax.set_ylabel("Study rows reproducing Cochrane's\nstored estimate (%)"); ax.legend(frameon=False, loc="lower center", bbox_to_anchor=(0.5, 1.0), ncol=2, fontsize=8)
+ax.set_xlabel("Data type under the corrected rule"); fig.tight_layout(); fig.savefig(F / "figure2_validation.png", dpi=300); plt.close(fig)
 
 # Fig 3: tier-1 flip rate original vs corrected run by data type and k
 fig, ax = plt.subplots(1, 2, figsize=(7.5, 3.2), sharey=True)

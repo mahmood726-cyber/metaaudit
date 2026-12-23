@@ -116,3 +116,7 @@ sentences of D3.
 
 - Methods said that the stored list of analyses accompanies the code. It is not released; the sentence now says so.
 - An instruction left in Competing interests was replaced by an [OWNER TO CONFIRM] item, and the supplement no longer points to a README that is not in the released copy.
+
+## 23 December 2026: no new deviations from PROTOCOL.md
+
+The edits made after REVIEW_fresh_22dec.md (reference 16 wording, abstract and results wording on the controls, a count of leave-one-out refits in Methods, class labels in Limitations) change no analysis, estimand, rule or seed. The refit count is a descriptive total computed from existing per-analysis results. Not a protocol deviation; recorded here for completeness. PROTOCOL.md and PROTOCOL.sha256 were not edited.

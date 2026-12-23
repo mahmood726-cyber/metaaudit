@@ -1,0 +1,11 @@
+{
+  "n_compared": 2851,
+  "max_abs_diff_est_RR": 4.884981308350689e-15,
+  "max_abs_diff_est_RD": 6.106226635438361e-16,
+  "verdict_mismatch_RR": 0,
+  "verdict_mismatch_RD": 0,
+  "sigx_python": 342,
+  "sigx_R": 342,
+  "dir_python": 183,
+  "dir_R": 183
+}

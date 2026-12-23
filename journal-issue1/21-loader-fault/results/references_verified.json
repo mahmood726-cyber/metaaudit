@@ -128,5 +128,55 @@
   "problems": [],
   "crossref_title": "A comparison of heterogeneity variance estimators in simulated random‐effects meta‐analyses",
   "crossref_ok": true
+ },
+ "17": {
+  "doi": "10.1016/j.jclinepi.2004.11.024",
+  "pmid": "15939227",
+  "problems": [],
+  "crossref_title": "High prevalence but low impact of data extraction and reporting errors were found in Cochrane systematic reviews",
+  "crossref_ok": true,
+  "pubmed_doi": "10.1016/j.jclinepi.2004.11.024",
+  "pubmed_title": "High prevalence but low impact of data extraction and reporting errors were found in Cochrane systematic reviews.",
+  "pubmed_ok": true
+ },
+ "18": {
+  "doi": "10.1017/S0033291721003767",
+  "pmid": "34749836",
+  "problems": [],
+  "crossref_title": "Impact of data extraction errors in meta-analyses on the association between depression and peripheral inflammatory biomarkers: an umbrella review",
+  "crossref_ok": true,
+  "pubmed_doi": "10.1017/S0033291721003767",
+  "pubmed_title": "Impact of data extraction errors in meta-analyses on the association between depression and peripheral inflammatory biomarkers: an umbrella review.",
+  "pubmed_ok": true
+ },
+ "19": {
+  "doi": "10.1186/s40359-016-0126-3",
+  "pmid": "27241618",
+  "problems": [],
+  "crossref_title": "On the reproducibility of meta-analyses: six practical recommendations",
+  "crossref_ok": true,
+  "pubmed_doi": "10.1186/s40359-016-0126-3",
+  "pubmed_title": "On the reproducibility of meta-analyses: six practical recommendations.",
+  "pubmed_ok": true
+ },
+ "20": {
+  "doi": "10.1371/journal.pone.0233107",
+  "pmid": "32459806",
+  "problems": [],
+  "crossref_title": "Reproducibility of individual effect sizes in meta-analyses in psychology",
+  "crossref_ok": true,
+  "pubmed_doi": "10.1371/journal.pone.0233107",
+  "pubmed_title": "Reproducibility of individual effect sizes in meta-analyses in psychology.",
+  "pubmed_ok": true
+ },
+ "21": {
+  "doi": "10.1186/1471-2288-11-160",
+  "pmid": "22114982",
+  "problems": [],
+  "crossref_title": "Characteristics of meta-analyses and their component studies in the Cochrane Database of Systematic Reviews: a cross-sectional, descriptive analysis",
+  "crossref_ok": true,
+  "pubmed_doi": "10.1186/1471-2288-11-160",
+  "pubmed_title": "Characteristics of meta-analyses and their component studies in the Cochrane Database of Systematic Reviews: a cross-sectional, descriptive analysis.",
+  "pubmed_ok": true
  }
 }

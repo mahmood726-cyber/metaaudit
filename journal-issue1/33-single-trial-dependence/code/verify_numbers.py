@@ -100,7 +100,7 @@ if (min(obs), max(obs)) != (se["j_k_5_or_more"]["O"], one["O"]):
     fail.append("range labels wrong")
 need(f"(median {dp['one_per_review_median_k']:.0f} studies)")
 need(f"{fe['n']} of {fe['reviews']} were significant, and {fe['dependent']} of these ({f(fe['pct'])}%, 95% CI {ci(fe['ci'])}) were dependent (post hoc).")
-need(f"the five negative controls averaged {f(ctl['negative_mean_diff'])} points.")
+need(f"the five negative controls averaged {f(ctl['negative_mean_diff'])} points, although they should have been near zero. Neither control was informative.")
 need(f"gave {f(ctl['pos']['diff'])} points ({ci(ctl['pos']['diff_ci'])}). This point estimate meets the protocol's criterion (above zero), but the interval includes zero")
 if not ctl["pos"]["diff"] < min(negd):
     fail.append("claim 'positive control below every negative control' is false")
@@ -201,6 +201,13 @@ derived = [100 * el["eligible_study_results_matching_stored_estimate"] / el["eli
            100 * fl["significant"] / el["eligible_analyses"], extreme, 100 * extreme / p["n"]]
 derived += [100 * dw["copies"]["significant"] / p["n"], max(abs(dw["all_analyses"]["strata"][g][k]["O"] - dw["one_copy"]["strata"][g][k]["O"]) for g in dw["all_analyses"]["strata"] for k in dw["all_analyses"]["strata"][g])]
 values += derived
+# leave-one-out refit count (Methods): one refit per study of each eligible analysis, plus one full fit each
+_pa = R / "per_analysis_results.csv"
+if _pa.exists():
+    _ks = [int(row["k"]) for row in csv.DictReader(open(_pa, encoding="utf-8"))]
+    assert len(_ks) == el["eligible_analyses"] and sum(_ks) == el["eligible_study_results"], "refit count inconsistent"
+    values += [sum(_ks), len(_ks) + sum(_ks)]
+    need(f"giving {n(len(_ks))} full fits and {n(sum(_ks))} leave-one-out refits ({n(len(_ks) + sum(_ks))} fits in all)")
 values += [-v for v in values]
 CONSTANTS = {  # protocol settings, versions, dates, rounded words, and numbers quoted from cited papers
     "0", "0.001", "0.01", "0.04", "0.05", "0.10", "0.5", "1", "1.0", "1.5", "2", "3", "4", "5", "6", "8", "9", "10", "11", "12", "13",
@@ -208,7 +215,7 @@ CONSTANTS = {  # protocol settings, versions, dates, rounded words, and numbers 
     "906", "1,000", "21", "98", "96", "132", "73", "1,011", "2024", "2025",  # 1,011: ref 11; 2024, 2025: public data documentation
     "501",  # 501: quoted from the public documentation of the data collection
     "43", "41363177", "163", "47", "92", "28", "71", "358", "11.5", "30",  # refs 8 and 13, abstracts
-     "16", "2,000", "6,000", "3,758", "29", "21", "6.5.1", "4.6.0", "5.0.1", "1e-10", "2026", "2017", "2015", "18:11:58"}
+     "16", "2,000", "6,000", "3,758", "29", "21", "4.6.0", "5.0.1", "1e-10", "2026", "2017", "2015", "18:11:58"}
 
 
 def body(doc):

@@ -52,7 +52,12 @@ need(A, f"from {pu['median_decay']:.2f} to {fx['median_decay']:.2f}, the share o
 check(len(M.split("## Abstract")[1].split("\n## ")[0].replace("**", "").split()) <= 350, "abstract over 350 words")
 # ---- main Methods
 need("M:Corpus and faults", f"{c(fc['review_files'])} files with {c(ex['distinct_review_ids'])} distinct Cochrane review identifiers", "ids")
-need("M:Corpus and faults", f"there are {c(tr)}", "true analyses"); need("M:Corpus and faults", "four reviews appear in two versions", "versions")
+need("M:Corpus and faults", f"there are {c(tr)}", "true analyses");
+mc_ = {m["fixed_measure"]: m["n"] for m in vs["measure_counts_fixed"] if m["fixed_type"] == "binary"}; nb_ = vs["fixed_rule_by_type"]["binary"]["analyses"]
+check(sum(mc_.values()) == nb_, "binary measure counts do not sum to binary analyses")
+need("M:First article", f"the risk ratio in {c(mc_['RR'])} of the {c(nb_)} binary analyses ({p1(mc_['RR'], nb_)}%), the odds ratio in {c(mc_['OR'])} ({p1(mc_['OR'], nb_)}%), the risk difference in {c(mc_['RD'])} and the Peto odds ratio in {c(mc_['PetoOR'])}", "stored scale")
+need("M:Abstract", "(6,305 before and 13,249 after)", "abstract denominators"); check(ho["tier1_sig_flip"]["n"] == 6305 and hn["tier1_sig_flip"]["n"] == 13249, "abstract denominators differ from result file")
+need("M:Re-analysis of the first article", "0.5 is added to all four cells of a study when at least one cell is zero", "zero-cell rule"); need("M:Corpus and faults", "four reviews appear in two versions", "versions")
 check(ex["reviews_with_two_versions"] == 4 and ex["files"] == fc["review_files"], "version counts")
 for arm in ("F", "O"):
     for t_, rec in sens[arm]["reproduces_stored_pipeline_output"].items():
@@ -62,13 +67,13 @@ check(SF["REML_HKSJ_floor"]["direction_flips"] == hn["tier2_direction_flip"]["fl
 check(t3["corrected"]["flips"] == hn["tier3_mid_flip"]["flips"] and t3["old"]["flips"] == ho["tier3_mid_flip"]["flips"], "tier 3 differs from stored")
 # ---- main Results
 T = "M:Analyses touched by the faults"
-need(T, f"{c(fc['old_analyses'])} groups from the {c(tr)} true", "groups"); need(T, f"{c(fc['old_analyses_merging_ge2_comparisons'])} ({p1(fc['old_analyses_merging_ge2_comparisons'], fc['old_analyses'])}%)", "merging"); need(T, f"{c(fc['old_analyses_mixing_types'])} combined different", "mixing")
+need(T, f"{c(fc['old_analyses'])} groups from the {c(tr)} corrected", "groups"); need(T, f"{c(fc['old_analyses_merging_ge2_comparisons'])} ({p1(fc['old_analyses_merging_ge2_comparisons'], fc['old_analyses'])}%)", "merging"); need(T, f"{c(fc['old_analyses_mixing_types'])} combined different", "mixing")
 tt = fc["true_type_counts"]; need(T, f"{c(tt['binary'])} binary, {c(tt['continuous'])} continuous and {c(tt['giv'])} generic", "types")
 need(T, f"called {c((pd.read_csv(R / "old_analyses.csv").old_type == "binary").sum())} of the {c(fc['old_analyses'])} groups binary", "old binary")
 need(T, f"| Both faults | {c(fc['true_analyses_both'])} |", "T1"); need(T, f"| Neither fault | {c(fc['true_analyses_neither'])} |", "T1")
 need(T, f"| Data type misread only | {c(fc['true_analyses_misread_type'] - fc['true_analyses_both'])} |", "T1"); need(T, f"| Merged with another comparison only | {c(fc['true_analyses_in_merged_old_group'] - fc['true_analyses_both'])} |", "T1")
 T = "M:Validation of the corrected rule"
-need(T, f"{p1(matched, rows)}% of the {c(rows)} study rows", "validation"); need(T, f"{c(vs['binary_unmatched_rows'])} binary rows did not", "unmatched")
+need(T, f"{p1(matched, rows)}% of the {c(rows)} study rows", "validation"); need(T, f"{c(vs['binary_unmatched_rows'])} binary rows ({c(vs['binary_analyses_with_unmatched_row'])} analyses) did not", "unmatched")
 T = "M:First article"
 need(T, f"{c(od['loaded'])} analyses with at least two usable studies from {boot['reviews_old']} reviews", "old denom")
 need(T, f"{c(nd['loaded'])} from {boot['reviews_new']} reviews; {c(nd['skipped'])} of the {c(tr)} ({p1(nd['skipped'], tr)}%) were skipped, {c(nd['skipped_rows_lt2'])} of them", "new denom")
@@ -130,7 +135,7 @@ for label, cell, key in (("First: significance verdict changes", "8.2%", "8.2%")
     need(T, f"| {label} | {cell} |", "Table 6 published"); check(key in found, f"Table 6 value {key} not in the articles")
 for key in ("6,386", "582", "approximately twice", "continuous small-k", "501 Cochrane reviews", "2,817", "3,062", "769 (25.1%)", "105 (3.4%)", "r=−0.002", "r=−0.19", "binary", "415 reviews"):
     check(key in found, f"value {key} not in the articles")
-for row in (f"| {hp(hn)}% (95% interval {boot['new'][0]:.1f} to {boot['new'][1]:.1f}) |", f"| 0.6% | {hp(hn, 'tier2_direction_flip')}% |", f"| 3.9% | {hp(hn, 'tier3_mid_flip')}% ({c(hn['tier3_mid_flip']['flips'])} of {c(hn['tier3_mid_flip']['n'])}) |",
+for row in (f"| {hp(hn)}% (95% interval {boot['new'][0]:.1f} to {boot['new'][1]:.1f}) |", f"| 0.6% | {hp(hn, 'tier2_direction_flip')}% ({c(hn['tier2_direction_flip']['flips'])} of {c(hn['tier2_direction_flip']['n'])}) |", f"| 3.9% | {hp(hn, 'tier3_mid_flip')}% ({c(hn['tier3_mid_flip']['flips'])} of {c(hn['tier3_mid_flip']['n'])}) |",
             f"| 6,386; 582 | {c(nd['loaded'])}; {boot['reviews_new']} |", f"| {rt['tier1_by_k_new']['k<5']['pct']:.1f}% with fewer than 5 studies, {rt['tier1_by_k_new']['20+']['pct']:.1f}% with 20 or more |",
             f"| {rt['tier1_by_type_k_new']['continuous|k<5']['pct']:.1f}% with fewer than five studies |", f"| 501 | {fx['velocity_reviews']} ({pu['velocity_reviews']} before correction) |",
             f"| 3,651 | {c(fx['velocity_trajectories'])} |", f"| 16 | {fx['median_span_years']:.0f} |", f"{c(ex_['any_nonbinary_constituent'])} of {c(ex_['n'])} old trajectories",
@@ -196,6 +201,30 @@ T = "S:Check of the stored results"
 need(T, f"{c(ic['sampled'])} analyses, {c(ic['compared'])} could be recomputed", "independent"); need(T, f"in all {c(ic['flip_agree'])} ({c(ic['my_flips'])} changes in both)", "independent")
 need("S:Comparators, matched units and benchmark", f"{t3['corrected']['flips']} of {c(t3['corrected']['assessed'])} (corrected) and {t3['old']['flips']} of {t3['old']['assessed']} (old)", "tier 3")
 need("S:Comparators, matched units and benchmark", f"{r4['headline_ci_2dp'][0]:.2f} to {r4['headline_ci_2dp'][1]:.2f}", "ci 2dp")
+# ---- added 22 December 2026: unmatched binary rows, exclusion analysis, cluster-bootstrap correlation (results/unmatched_binary.json, mem_cluster_r.json)
+ub, cr = J("unmatched_binary.json"), J("mem_cluster_r.json")
+check(ub["rows_unmatched_main"] == vs["binary_unmatched_rows"] and ub["analyses"] == vs["binary_analyses_with_unmatched_row"], "unmatched binary file disagrees with validation_summary")
+resolved = ub["rows_matched_with_peto_added"] - (ub["rows_total"] - ub["rows_unmatched_main"])
+check(resolved + ub["rows_still_unmatched"] == ub["rows_unmatched_main"], "unmatched rows do not reconcile")
+need("M:Validation of the corrected rule", f"this reproduced {c(resolved)} of the {c(ub['rows_unmatched_main'])} rows, and in {c(ub['analyses_all_rows_match_with_peto_counts'])} of the {c(ub['analyses'])} analyses every row matches a Peto odds ratio", "peto")
+need("M:Validation of the corrected rule", f"The remaining {c(ub['rows_still_unmatched'])} rows lie in {c(ub['analyses_with_row_still_unmatched'])} analyses, {c(ub['still_unmatched_with_zero_cell'])} of them with a zero cell", "peto remainder")
+cw, ow_ = ub["corrected_without"], ub["old_without"]
+need("M:Validation of the corrected rule", f"{cw['pct']:.1f}% ({c(cw['flips'])} of {c(cw['n'])}; {cw['ci'][0]:.1f} to {cw['ci'][1]:.1f}) of corrected analyses and {ow_['pct']:.1f}% ({c(ow_['flips'])} of {c(ow_['n'])}; {ow_['ci'][0]:.1f} to {ow_['ci'][1]:.1f}) of old ones, against {ub['corrected_all']['pct']:.1f}% and {ub['old_all']['pct']:.1f}% with them", "exclusion")
+need("M:Limitations", f"{c(ub['analyses_with_row_still_unmatched'])} analyses remain unexplained", "limitations peto"); need("M:Limitations", f"{c(ub['rows_still_unmatched'])} rows in", "limitations peto")
+S_ = "S:Binary rows that did not reproduce (post hoc, 22 December 2026)"
+need(S_, f"{c(ub['analyses'])} binary analyses ({c(ub['reviews'])} reviews)", "S peto"); need(S_, f"{c(ub['rows_matched_with_peto_added'])} of the {c(ub['rows_total'])} rows of these {c(ub['analyses'])} analyses matched, against {c(ub['rows_total'] - ub['rows_unmatched_main'])} before: {c(resolved)} of the {c(ub['rows_unmatched_main'])} unmatched rows", "S peto")
+need(S_, f"the other {c(ub['analyses_with_row_still_unmatched'])} analyses ({c(ub['rows_still_unmatched'])} rows still unmatched, {c(ub['still_unmatched_with_zero_cell'])} with a zero cell) matched best as a risk ratio ({ub['best_measure_counts']['RR']}) or an odds ratio ({ub['best_measure_counts']['OR']})", "S peto")
+need(S_, f"Over all binary analyses {c(ub['binary_rows_matched_with_peto_added'])} of {c(ub['binary_rows_total'])} rows then match", "S peto")
+need(S_, f"({c(ub['corrected_loaded_in_set'])} of the {c(ub['corrected_loaded_total'])} loaded corrected analyses; {c(ub['old_groups_in_set'])} of the {c(ub['old_groups_total'])} old merged groups", "S exclusion")
+oa, ca, co = ub["old_all"], ub["corrected_all"], ub["corrected_only_these"]
+need(S_, f"| Corrected | {ca['pct']:.1f} ({c(ca['flips'])}/{c(ca['n'])}) | {cw['pct']:.1f} ({c(cw['flips'])}/{c(cw['n'])}) | {cw['ci'][0]:.1f} to {cw['ci'][1]:.1f} | {co['pct']:.1f} ({c(co['flips'])}/{c(co['n'])}) |", "Table S4 corrected")
+need(S_, f"| Old | {oa['pct']:.1f} ({c(oa['flips'])}/{c(oa['n'])}) | {ow_['pct']:.1f} ({c(ow_['flips'])}/{c(ow_['n'])}) | {ow_['ci'][0]:.1f} to {ow_['ci'][1]:.1f} | not computed |", "Table S4 old")
+need(S_, f"({co['pct']:.1f}%, {c(co['flips'])} of {c(co['n'])}; {co['ci'][0]:.1f} to {co['ci'][1]:.1f})", "S only these")
+check(ca["flips"] == hn["tier1_sig_flip"]["flips"] and oa["flips"] == ho["tier1_sig_flip"]["flips"], "exclusion table baselines differ from headline")
+need("M:Second article", f"{cr['published']['cluster_ci'][0]:.3f} to {cr['published']['cluster_ci'][1]:.3f} for the published data and {cr['corrected']['cluster_ci'][0]:.3f} to {cr['corrected']['cluster_ci'][1]:.3f} for the corrected data", "cluster r")
+check(cr["published"]["pearson_r"] == mp["pearson_r"] and cr["corrected"]["pearson_r"] == mc["pearson_r"] and cr["published"]["n"] == mp["n"] and cr["corrected"]["n"] == mc["n"], "cluster r rows differ from mem_extra")
+need("M:Discussion", f"({kn_['share_of_changes_pct']:.1f}%, {c(kn_['flips'])} of {c(kn_['total_flips'])}; Supplement, Estimators and intervals)", "two thirds trace")
+check(0.60 < kn_["share_of_changes_pct"] / 100 < 0.70, "two thirds claim not supported")
 # ---- derived numbers (arithmetic on result-file values, recomputed here)
 vb = pd.read_csv(R / "validation_by_analysis.csv"); vo = vb.groupby("fixed_type")[["n_assess", "old_match"]].sum()
 fl = pd.read_csv(R / "true_analyses_fault_flags.csv"); pair = fl[fl.type_misread_in_old].groupby(["fixed_type", "old_type"]).size().to_dict()
@@ -207,6 +236,8 @@ DER += [ze["continuous"] + ze["giv"], ma, mm, tr - vs["assessable_analyses"], 10
         100 * nd["skipped"] / tr, 100 * so["n_loaded"] / nd["loaded"], 100 * (nd["loaded"] - so["n_loaded"]) / nd["loaded"], 100 * fc["old_analyses_merging_ge2_comparisons"] / fc["old_analyses"],
         100 * ex_["merge_ge2_comparisons"] / ex_["n"], 100 * ex_["any_nonbinary_constituent"] / ex_["n"], 100 * fd["lost_significance"] / fd["flips"]]
 DERIVED = {f"{v:.1f}" for v in DER} | {f"{int(round(v)):,}" for v in DER}
+DERIVED |= {p1(mc_['RR'], nb_), p1(mc_['OR'], nb_)}
+DERIVED |= {c(resolved), c(ub['rows_total'] - ub['rows_unmatched_main'])}   # 882 rows explained, 666 rows matched before the Peto check
 # ---- coverage
 def known():
     K_ = set()
@@ -226,7 +257,7 @@ ALLOW = {  # numbers that are definitions, settings or quotations, not results o
     "2,000": "bootstrap resamples (setting)", "3.13": "Python version", "501": "review count in the collection's README and in the second article's title and abstract",
     "0.001": "second article's correlation (checked in published_articles.json)", "0.002": "second article's correlation (published_articles.json)", "0.19": "second article's correlation (published_articles.json)",
     "2,650": "second article's complete-case n (published_articles.json)", "2,817": "second article (published_articles.json)",
-    "689": "IntHout et al. 2014 (quoted)", "25.1": "IntHout et al. 2014 (quoted)", "1.96": "normal critical value", "12.7": "t critical value, 1 df"}
+    "500": "Maassen et al. 2020, sampled effect sizes (quoted, ref 20)", "224": "Maassen et al. 2020, not reproduced (quoted, ref 20)", "521": "Lee et al. 2023, primary studies (quoted, ref 18)", "22.6": "Lee et al. 2023, percentage with errors (quoted, ref 18)", "689": "IntHout et al. 2014 (quoted)", "25.1": "IntHout et al. 2014 (quoted)", "1.96": "normal critical value", "12.7": "t critical value, 1 df"}
 ALLOW_RE = [(r"^(20\d\d|19\d\d)$", "calendar year"), (r"^[0-3]?\d$", "small integer: list index, count word, k, table or figure number")]
 toks = re.findall(r"(?<![\w.])\d[\d,]*\.?\d*(?![\w])", re.sub(r"`[^`]*`|\]\([^)]*\)|\|[-| ]+\||^#+ .*$|\[[\d,\s\-]+\]|\b\d\d:\d\d\b|\bk[ -]?\d+\b|https?://\S+", " ", body, flags=re.M))
 unk = {}
