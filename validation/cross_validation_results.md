@@ -3,7 +3,7 @@
 10 binary Cochrane meta-analyses (first qualifying analysis group per review) recomputed in Python (MetaAudit REML + HKSJ) and R (metafor 4.8.0 REML).  
 Two R variants compared: **normal-theory CIs** (default `rma()`) and **HKSJ CIs** (`test="knha"`).  
 Continuity correction 0.5 applied only to zero-cell studies (`to="only0"`).  
-Prediction interval: Python uses `sqrt(se_hksj² + tau²)` × t_{k-2}; R `predict()` uses `sqrt(tau²)` × t_{k-2} (no SE term in standard metafor PI).  
+Prediction interval: Python uses `sqrt(se_hksj² + tau²)` × t_{k-1}; R `predict()` uses `sqrt(tau²)` × t_{k-1} (no SE term in standard metafor PI).  
 
 ## Comparison Notes
 - **Estimate / tau² / I² / Q**: should match closely (same REML algorithm).  

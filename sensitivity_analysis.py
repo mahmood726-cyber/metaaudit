@@ -459,7 +459,7 @@ for ma_id in ma_ids_ordered:
             se_hksj = se_base * np.sqrt(max(1.0, hksj_factor))
 
             # PI with REML tau2
-            df_pi = max(1, k - 2)
+            df_pi = max(1, k - 1)  # t_{k-1}, Handbook v6.5
             t_crit_pi = stats.t.ppf(0.975, df_pi)
             pi_se_reml = math.sqrt(se_hksj ** 2 + reml_tau2)
             pi_lower_reml = estimate - t_crit_pi * pi_se_reml

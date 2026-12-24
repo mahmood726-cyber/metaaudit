@@ -234,8 +234,8 @@ def write_report(all_rows: list[dict], summary: dict, out_path: str) -> None:
         "Two R variants compared: **normal-theory CIs** (default `rma()`) and "
         "**HKSJ CIs** (`test=\"knha\"`).  \n"
         "Continuity correction 0.5 applied only to zero-cell studies (`to=\"only0\"`).  \n"
-        "Prediction interval: Python uses `sqrt(se_hksj² + tau²)` × t_{k-2}; "
-        "R `predict()` uses `sqrt(tau²)` × t_{k-2} (no SE term in standard metafor PI).  \n"
+        "Prediction interval: Python uses `sqrt(se_hksj² + tau²)` × t_{k-1}; "
+        "R `predict()` uses `sqrt(tau²)` × t_{k-1} (no SE term in standard metafor PI).  \n"
     )
     lines.append("\n## Comparison Notes\n")
     lines.append(
