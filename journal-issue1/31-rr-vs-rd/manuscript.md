@@ -13,13 +13,13 @@
 **Keywords:** Meta-Analysis as Topic; Risk; Odds Ratio; Data Interpretation, Statistical; Systematic Reviews as Topic
 
 ## Abstract
-**Background:** Trials with yes-or-no outcomes can be combined as a risk ratio (how many times more or less likely an event is) or as a risk difference (how many more or fewer people in 100 have it). The same counts can be significant on one measure only. We measured how often, and how this depends on the pooling method and the counted event.
+**Background:** Trials with yes-or-no outcomes can be combined as a risk ratio (how many times more or less likely an event is) or as a risk difference (how many more or fewer people in 100 have it). The same counts can be significant on one measure only. We measured how often, and how pooling method and counted event matter.
 
 **Methods:** We re-analysed 2,877 Cochrane meta-analyses (three or more studies each) from a collection whose selection is not documented. The main analysis used inverse-variance random-effects pooling. We also simulated data with the same true effect in every study. The plan was unregistered; later analyses are labelled post hoc.
 
 **Results:** Significance verdicts differed in 10.9% of analyses (95% interval 9.2 to 12.7), and in 9.9% without exact copies of analyses (post hoc). In 90% of disagreements at least one z statistic was within 0.5 of the significance limit (post hoc). The measures were never both significant in opposite directions. Direction differed in 6.6% (5.4 to 7.7), but in 8.2% when only the first analysis of each review was used, so that result is not stable. The importance verdict differed in 31.3% (28.1 to 34.5). Five of six pooling methods gave significance disagreement of 10.4% to 13.3%; Mantel-Haenszel fixed-effect pooling gave 0.5%. Post hoc, disagreement was 11.4% when the risk ratio always counted the rarer outcome and 2.8% when it always counted the commoner one. Simulations with a constant effect, calibrated post hoc, also produced disagreement (12.1% and 11.7%; 3.5% with no effect); added between-study variation raised it by at most 1.1 points (post hoc), so they cannot show whether effects varied.
 
-**Conclusions:** With inverse-variance random-effects pooling, 10 to 11% of analyses (one in nine to one in ten) were significant on one measure only. This depended on which outcome the risk ratio counted as much as on the pooling method. Disagreement can arise even when the simulated effect is constant, so a changed verdict is not by itself evidence that the treatment effect varies. Reviews should fix the measure, the counted outcome and the pooling method in advance.
+**Conclusions:** With inverse-variance random-effects pooling, 10 to 11% of analyses (one in nine to one in ten) were significant on one measure only. This depended on the counted outcome (about 9 points) and on the pooling method (up to 13 points). Disagreement can arise even when the simulated effect is constant, so a changed verdict is not by itself evidence that the treatment effect varies. Reviews should fix the measure, the counted outcome and the pooling method in advance.
 
 ## Introduction
 
@@ -49,9 +49,9 @@ The three primary outcomes were: (1) pooled log RR and RD have different signs; 
 
 ### Why the two measures weight studies differently
 
-Table 3 shows an invented example (not from any review) with four studies. Each study has a risk ratio and a risk difference. In inverse-variance pooling each study is weighted by the inverse of the variance of its own estimate. The variance of the log RR is 1/a - 1/n1 + 1/c - 1/n2 (a and c events among n1 treated and n2 control participants), so a study with few events has a large variance and little weight. The variance of the RD is p1(1 - p1)/n1 + p2(1 - p2)/n2, which is small when events are rare. Study D, with one event in each group, therefore carries almost no weight for the RR but about half of the weight for the RD. Here the RR is significant and the RD is not. The example uses fixed-effect pooling so that it can be followed by hand; the main analysis adds a between-study variance to each variance.
+Table 1 shows an invented example (not from any review) with four studies. Each study has a risk ratio and a risk difference. In inverse-variance pooling each study is weighted by the inverse of the variance of its own estimate. The variance of the log RR is 1/a - 1/n1 + 1/c - 1/n2 (a and c events among n1 treated and n2 control participants), so a study with few events has a large variance and little weight. The variance of the RD is p1(1 - p1)/n1 + p2(1 - p2)/n2, which is small when events are rare. Study D, with one event in each group, therefore carries almost no weight for the RR but about half of the weight for the RD. Here the RR is significant and the RD is not. The example uses fixed-effect pooling so that it can be followed by hand; the main analysis adds a between-study variance to each variance.
 
-**Table 3.** Invented example: the same four studies pooled as RR and as RD (inverse-variance, fixed effect)
+**Table 1.** Invented example: the same four studies pooled as RR and as RD (inverse-variance, fixed effect)
 
 | Study | Events/participants, treated | Events/participants, control | Study RR | Study RD (per 100) | Weight for RR, % | Weight for RD, % |
 |---|---|---|---|---|---|---|
@@ -81,9 +81,9 @@ Of 11,903 binary analyses, 4,933 had at least three informative studies and 2,87
 
 ### How often the two measures disagreed
 
-Results are in Table 1. The RR and RD had opposite signs in 190 analyses (6.6%); in none was either result significant. Significance verdicts differed in 314 analyses (10.9%): the RR alone was significant in 215 and the RD alone in 99. Of 1,163 analyses significant on at least one measure, 27.0% were significant on only one.
+Results are in Table 2. The RR and RD had opposite signs in 190 analyses (6.6%); in none was either result significant. Significance verdicts differed in 314 analyses (10.9%): the RR alone was significant in 215 and the RD alone in 99. Of 1,163 analyses significant on at least one measure, 27.0% were significant on only one.
 
-**Table 1.** Disagreement between pooled RR and pooled RD (primary analysis)
+**Table 2.** Disagreement between pooled RR and pooled RD (primary analysis)
 
 | Outcome | All 2,877 analyses, % (95% interval) | Number | First analysis per review (n = 342), % | Random analysis per review, mean % (range) | Mean of within-review proportions, % |
 |---|---|---|---|---|---|
@@ -98,9 +98,9 @@ Of the 2,877 analyses, 499 (from 72 reviews) were exact copies of an earlier ana
 
 ### The pooling method
 
-Five of the six methods gave significance disagreement of 10.4% to 13.3% (Table 2). With Mantel-Haenszel fixed-effect pooling the two measures never had opposite signs and differed in significance in 14 of 2,851 analyses (0.5%); the rest had no Mantel-Haenszel fixed-effect RR. The agreement in direction is an identity: the log RR is positive exactly when the sum over studies of (a × n2 − c × n1)/N is positive (a and c events among n1 treated and n2 control participants, N = n1 + n2), and that sum is also the numerator of the RD. Mantel-Haenszel random effects did not share this agreement (12.0%), nor did inverse-variance weighting without between-study variance (10.4%).
+Five of the six methods gave significance disagreement of 10.4% to 13.3% (Table 3). With Mantel-Haenszel fixed-effect pooling the two measures never had opposite signs and differed in significance in 14 of 2,851 analyses (0.5%); the rest had no Mantel-Haenszel fixed-effect RR. The agreement in direction is an identity: the log RR is positive exactly when the sum over studies of (a × n2 − c × n1)/N is positive (a and c events among n1 treated and n2 control participants, N = n1 + n2), and that sum is also the numerator of the RD. Mantel-Haenszel random effects did not share this agreement (12.0%), nor did inverse-variance weighting without between-study variance (10.4%).
 
-**Table 2.** Disagreement between RR and RD by pooling method
+**Table 3.** Disagreement between RR and RD by pooling method
 
 | Pooling method | Analyses | Opposite direction, % | One significant, one not, % (95% interval) |
 |---|---|---|---|
@@ -139,7 +139,7 @@ A disagreement in significance is a property of two dichotomised tests, not of t
 
 ### Collapsibility, portability and guidance
 
-The RR and RD answer different questions and behave differently when baseline risk varies between studies. A constant RR implies an RD that changes with baseline risk, and the reverse; which of them is closer to constant is an empirical question, and relative measures were on average more consistent in earlier work [4,5]. Whether a pooled relative measure can be carried to a population with another baseline risk is debated [8-10], and the odds ratio, the RR and the RD are not interchangeable for that purpose. Cochrane Handbook chapter 10, as we read it on 23 December 2026, advises against pooling risk differences by default because relative measures are on average more consistent, and the GRADE guidance pools a relative measure and applies it to baseline risk [2]. Our data cannot say which scale is closer to constant, because that would need ground truth, and we did not examine baseline-risk variation beyond the spread of control-group risk (Table S3). They show that the two measures weight the same studies differently (Table 3) and that a verdict near the threshold can then change with the scale. Differing verdicts can therefore be expected without any error in either analysis, although in our data disagreement did not rise with the spread of control-group risk (Table S3).
+The RR and RD answer different questions and behave differently when baseline risk varies between studies. A constant RR implies an RD that changes with baseline risk, and the reverse; which of them is closer to constant is an empirical question, and relative measures were on average more consistent in earlier work [4,5]. Whether a pooled relative measure can be carried to a population with another baseline risk is debated [8-10], and the odds ratio, the RR and the RD are not interchangeable for that purpose. Cochrane Handbook chapter 10, as we read it on 23 December 2026, advises against pooling risk differences by default because relative measures are on average more consistent, and the GRADE guidance pools a relative measure and applies it to baseline risk [2]. Our data cannot say which scale is closer to constant, because that would need ground truth, and we did not examine baseline-risk variation beyond the spread of control-group risk (Table S3). They show that the two measures weight the same studies differently (Table 1) and that a verdict near the threshold can then change with the scale. Differing verdicts can therefore be expected without any error in either analysis, although in our data disagreement did not rise with the spread of control-group risk (Table S3).
 
 ### Implications
 
@@ -153,7 +153,7 @@ This is a descriptive study: with no ground truth it cannot say which verdict is
 
 ## Conclusions
 
-The choice between RR and RD changed the significance verdict in 10 to 11% of inverse-variance random-effects meta-analyses (one in nine, or one in ten without exact copies), with no case of significant effects in opposite directions. This rate depended on the counted event (11.4% against 2.8%) and on the pooling method (0.5% for Mantel-Haenszel fixed effect, 10.4% to 13.3% for five others) to a similar degree; both are choices that a review makes, often without stating them. Simulated data with a constant effect also produced such differences. Measure, event and method should be fixed together and in advance.
+The choice between RR and RD changed the significance verdict in 10 to 11% of inverse-variance random-effects meta-analyses (one in nine, or one in ten without exact copies), with no case of significant effects in opposite directions. This rate depended on the counted event (11.4% against 2.8%) and on the pooling method (0.5% for Mantel-Haenszel fixed effect, 10.4% to 13.3% for five others), that is about 9 and up to 13 points; both are choices that a review makes, often without stating them. Simulated data with a constant effect also produced such differences. Measure, event and method should be fixed together and in advance.
 
 ## Declarations
 

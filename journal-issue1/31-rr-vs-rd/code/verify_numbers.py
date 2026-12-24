@@ -198,7 +198,7 @@ def build_checks():
     add(f"{100 * zshare:.0f}% of disagreements at least one z statistic was within 0.5 of the significance limit (post hoc).")
     add(f"Simulations with a constant effect, calibrated post hoc, also produced disagreement ({f(rrm.sigx)}% and {f(rdm.sigx)}%; {f(mnull.sigx)}% with no effect)")
     add("10 to 11% of analyses (one in nine to one in ten) were significant on one measure only.")
-    add("This depended on which outcome the risk ratio counted as much as on the pooling method.")
+    add("This depended on the counted outcome (about 9 points) and on the pooling method (up to 13 points).")
     add("10 to 11% of Cochrane analyses (one in nine, or one in ten without exact copies).")
     add(f"10 to 11% of inverse-variance random-effects meta-analyses (one in nine, or one in ten without exact copies)")
     add(f"This rate depended on the counted event ({pc(rar['recoded_to_rarer'])}% against {pc(rar['recoded_to_commoner'])}%) and on the pooling method ({f(mh.est)}% for Mantel-Haenszel fixed effect, {f(min(five))}% to {f(max(five))}% for five others)")
@@ -215,7 +215,7 @@ def build_checks():
     add("as we read it on 23 December 2026")
     add(f"In {100 * zshare:.0f}% of the disagreements at least one z statistic was within 0.5 of the limit (post hoc). The {f(prim.est['sigx'])}% therefore")
     add("a second implementation written by the same AI system from the same published algorithm reproduced them (Table S6)")
-    add("Table 3 shows an invented example (not from any review) with four studies.")
+    add("Table 1 shows an invented example (not from any review) with four studies.")
     add("Here the RR is significant and the RD is not.")
     planted_checks(add)
     return c
