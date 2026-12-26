@@ -167,7 +167,9 @@ def compute_prediction_interval(
     if k < 3:
         return {"pi_lower": float("-inf"), "pi_upper": float("inf"),
                 "computable": False}
-    df = k - 2
+    # t_{k-1} per Cochrane Handbook v6.5 (house standard); IntHout-2016 t_{k-2} is superseded.
+    # The k < 3 guard above is kept unchanged so the set of computable PIs does not change.
+    df = k - 1
     t_crit = stats.t.ppf(0.975, df)
     pi_se = np.sqrt(se_hksj ** 2 + tau2)
     pi_lower = estimate - t_crit * pi_se
