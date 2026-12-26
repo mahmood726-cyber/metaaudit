@@ -1,0 +1,2 @@
+Counts are manuscript/HTML/JATS (OWNER markers: HTML and JATS may be higher where a marker is also in a field).
+31-rr-vs-rd: headings 26/26/26; tables 3/3/3; table cells 100/100/100; figures 1/1/1; legends 1/1/1; alt texts 1/1/1; references 23/23/23; refs cited 23/23/23; text pieces 126/126/126; OWNER markers 19/22/19  OK

@@ -1,0 +1,8 @@
+negative control (ISSN and article number removed): Style Checker found 4 errors
+31-rr-vs-rd: DTD valid; Style Checker ran: 0 errors, 0 warnings (after replacing the string-name placeholder by <collab> by hand; the build output had 2 errors); journal's own check: 1 must, 4 should
+        journal must: The family name of [OWNER TO CONFIRM: authors] is not recorded, so the name is not split.
+    journal should: No author has an ORCID.
+    journal should: No date of receipt is recorded.
+    journal should: No date of acceptance is recorded.
+    journal should: The PDF does not say that it is PDF/A, which PubMed Central prefers.
+    package: must: The numbers in the text differ between the JATS file and the web page: 7 (2 in JATS file, 3 in web page).
